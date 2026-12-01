@@ -537,7 +537,7 @@ function resetSun() { ['m4', 'm5', 'm6'].forEach(id => { S.chk[id] = false; let 
 function addPray() { let t = document.getElementById('prIn').value.trim(); if (!t) return; S.prays.unshift({d: new Date().toLocaleDateString(), t: t, ans: false}); save(); document.getElementById('prIn').value = ''; rp(); pushCloud(false); }
 function ansPray(i) { S.prays[i].ans = !S.prays[i].ans; save(); rp(); pushCloud(false); }
 function rp() { let el = document.getElementById('prList'); if (!el) return; el.innerHTML = S.prays.length ? S.prays.map((x, i) => '<div class="chk" style="justify-content:space-between" onclick="ansPray(' + i + ')"><div><div style="' + (x.ans ? 'color:#163828;font-weight:700' : '') + '">' + x.t + '</div><div class="sm">' + x.d + '</div></div><span class="pill">' + (x.ans ? 'Answered 🙏' : 'Praying') + '</span></div>').join('') : '<div class="sm">Add your first shared family prayer request above.</div>'; }
-function updHome() { document.getElementById('kWord').textContent = S.l.length + ' Entries Saved'; let cnt = ["h1","h2","h3","h4","h5","h6","s1","s2","s3","s4","s5"].filter(k => S.chk[k]).length; document.getElementById('kDone').textContent = cnt + '/11 Milestones'; let tk = new Date().toDateString(); let dp = S.pulse[tk] || {}; ["p1", "p2", "p3"].forEach(id => { let el = document.getElementById(id); if (el) el.classList.toggle('on', !!dp[id]); }); }
+function updHome() { if (window.checkSmartReminders) setTimeout(window.checkSmartReminders, 50); document.getElementById('kWord').textContent = S.l.length + ' Entries Saved'; let cnt = ["h1","h2","h3","h4","h5","h6","s1","s2","s3","s4","s5"].filter(k => S.chk[k]).length; document.getElementById('kDone').textContent = cnt + '/11 Milestones'; let tk = new Date().toDateString(); let dp = S.pulse[tk] || {}; ["p1", "p2", "p3"].forEach(id => { let el = document.getElementById(id); if (el) el.classList.toggle('on', !!dp[id]); }); }
 function togPulse(id) { let k = new Date().toDateString(); S.pulse[k] = S.pulse[k] || {}; S.pulse[k][id] = !S.pulse[k][id]; save(); updHome(); pushCloud(false); }
 function rj() { document.getElementById('bdg').textContent = S.l.length + ' Entries'; let q = document.getElementById('jSearch') ? document.getElementById('jSearch').value.toLowerCase() : ''; let list = q ? S.l.filter(x => (x.p + ' ' + x.t + ' ' + x.a).toLowerCase().includes(q)) : S.l; document.getElementById('jl').innerHTML = list.length ? list.map(x => '<div class="ent"><b>' + x.p + (x.v ? ' (' + x.v + ')' : '') + '</b> <span class="sm">&bull; ' + x.d + (x.w ? ' &bull; Prayed w/ Naomi' : '') + '</span><div style="margin:4px 0">' + x.t + '</div><div class="sm">Focus: ' + x.a + '</div></div>').join('') : '<div class="sm">No study notes yet. Record your first Proverbs 1 wisdom tonight!</div>'; let wn = document.getElementById('wNotes'); if (wn) wn.innerHTML = S.l.slice(0, 5).map(x => '<div class="ent"><b>' + x.p + (x.v ? ' (' + x.v + ')' : '') + '</b> <span class="sm">&bull; ' + x.d + '</span><div style="margin:3px 0">' + x.t + '</div></div>').join('') || '<div class="sm">Your saved study notes will appear right here after every reading.</div>'; }
 function exp() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type: 'application/json'})); a.download = 'ashibikha_legacy_backup.json'; a.click(); }
@@ -1064,99 +1064,12 @@ setTimeout(renderDynamicSteward, 250);
   }
 
   function getPulse() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(PULSE_KEY) || "null");
-      if (raw && raw.date === todayStr()) return raw;
-    } catch (e) {}
-    return { date: todayStr(), word: false, altar: false, disc: false };
-  }
-
-  window.enableCovenantReminder = async function(e) {
-    if (e) e.stopPropagation();
-    if (!("Notification" in window)) {
-      alert("Smart reminders (6:30 AM Morning Word & 8:30 PM Family Altar) are active in-app!");
-      return;
-    }
-    const perm = await Notification.requestPermission();
-    if (perm === "granted") {
-      localStorage.setItem("ashibikha_notify_enabled", "1");
-      alert("🔔 Smart Reminders enabled! Morning Word nudge at 6:30 AM & Evening Altar nudge at 8:30 PM.");
-      checkSmartReminders();
-    } else {
-      alert("In-app Morning Word (6:30 AM) & Evening Altar (8:30 PM) banners remain active.");
-    }
-  };
-
-  function sendPhoneNotice(logKey, title, body) {
-    if (!("Notification" in window) || Notification.permission !== "granted") return;
-    if (localStorage.getItem(logKey) === todayStr()) return;
-    localStorage.setItem(logKey, todayStr());
-    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-      navigator.serviceWorker.ready.then(reg => {
-        reg.showNotification(title, { body: body, icon: "icon-192.png", badge: "icon-192.png" });
-      }).catch(() => new Notification(title, { body: body }));
-    } else {
-      new Notification(title, { body: body });
-    }
-  }
-
-  function checkSmartReminders() {
-    const now = new Date();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const isMorning = mins >= (6 * 60 + 30) && mins < (12 * 60); // 6:30 AM - 12:00 PM
-    const isEvening = mins >= (20 * 60 + 30); // After 8:30 PM
-    const st = getPulse();
-
-    const t0 = document.getElementById("t0");
-    if (!t0) return;
-
-    const hdr = Array.from(t0.querySelectorAll("div, span")).find(
-      n => n.children.length === 0 && n.textContent.toUpperCase().includes("COVENANT PULSE")
-    );
-    if (hdr && !document.getElementById("pulseBellBtn")) {
-      hdr.style.display = "flex";
-      hdr.style.justifyContent = "space-between";
-      hdr.style.alignItems = "center";
-      const bell = document.createElement("span");
-      bell.id = "pulseBellBtn";
-      bell.textContent = localStorage.getItem("ashibikha_notify_enabled") === "1" ? "🔔 AM/PM" : "🔕 Remind";
-      bell.style.cssText = "font-size:10px;background:#F5F2EA;color:#163828;padding:2px 7px;border-radius:99px;font-weight:700;cursor:pointer;";
-      bell.onclick = window.enableCovenantReminder;
-      hdr.appendChild(bell);
-    }
-
-    let nudgeText = "";
-    if (isMorning && !st.word) {
-      nudgeText = "🌅 Morning Word: Start your day in Scripture & tap Word Read.";
-      sendPhoneNotice(MORNING_LOG, "Good Morning, Edwin & Naomi 🌅", "Start your morning in the Word before the day gets busy.");
-    } else if (isEvening) {
-      const missing = [];
-      if (!st.word) missing.push("Word Read");
-      if (!st.altar) missing.push("Family Altar");
-      if (!st.disc) missing.push("Disciplined");
-      if (missing.length > 0) {
-        nudgeText = "🕯 Evening Altar: Tap to seal " + missing.join(" • ");
-        sendPhoneNotice(EVENING_LOG, "Ashibikha Family Altar 🕯", "Before rest, seal tonight's pulse: " + missing.join(", ") + ".");
-      }
-    }
-
-    let strip = document.getElementById("eveningPulseNudge");
-    if (nudgeText) {
-      if (!strip && hdr && hdr.parentElement) {
-        strip = document.createElement("div");
-        strip.id = "eveningPulseNudge";
-        strip.style.cssText = "font-size:11px;background:#fff8eb;color:#8a5a10;border:1px solid #f0d7a7;padding:4px 8px;border-radius:7px;margin-bottom:5px;font-weight:600;";
-        hdr.parentElement.insertBefore(strip, hdr.nextSibling);
-      }
-      if (strip) strip.textContent = nudgeText;
-    } else if (strip) {
-      strip.remove();
-    }
-  }
-
-  window.addEventListener("DOMContentLoaded", () => setTimeout(checkSmartReminders, 600));
-  setInterval(checkSmartReminders, 60000);
-  document.addEventListener("click", () => setTimeout(checkSmartReminders, 150));
+  try {
+    const k = new Date().toDateString();
+    const p = (typeof S !== "undefined" && S.pulse && S.pulse[k]) ? S.pulse[k] : {};
+    return { date: todayStr(), word: !!p.p1, altar: !!p.p2, disc: !!p.p3 };
+  } catch (e) {}
+  return { date: todayStr(), word: false, altar: false, disc: false };
 })();
 </script>
 <script id="ashibikhaInteractivePulse">
