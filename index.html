@@ -1141,4 +1141,108 @@ setTimeout(renderDynamicSteward, 250);
   };
 })();
 </script>
+<script id="ashibikhaInteractivePulse">
+(function() {
+  const PULSE_KEY = "ashibikha_covenant_pulse_v1";
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function getPulseState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PULSE_KEY) || "null");
+      if (raw && raw.date === todayStr()) return raw;
+    } catch (e) {}
+    return { date: todayStr(), word: false, altar: false, disc: false };
+  }
+
+  function savePulseState(st) {
+    localStorage.setItem(PULSE_KEY, JSON.stringify(st));
+    renderPulsePills();
+    if (typeof window.saveState === "function") window.saveState();
+  }
+
+  function findPulseNodes() {
+    const t0 = document.getElementById("t0");
+    if (!t0) return [];
+    const labels = ["Word Read", "Family Altar", "Disciplined"];
+    const found = [];
+    labels.forEach(lbl => {
+      const el = Array.from(t0.querySelectorAll("div, span, button")).find(
+        n => n.children.length === 0 && n.textContent.trim() === lbl
+      );
+      if (el) found.push({ key: lbl === "Word Read" ? "word" : lbl === "Family Altar" ? "altar" : "disc", label: lbl, node: el.parentElement || el });
+    });
+    return found;
+  }
+
+  function renderPulsePills() {
+    const st = getPulseState();
+    const items = findPulseNodes();
+    items.forEach(item => {
+      const active = !!st[item.key];
+      const box = item.node;
+      box.style.cursor = "pointer";
+      box.style.transition = "all 0.2s ease";
+      box.style.borderRadius = "10px";
+      box.style.padding = "5px 7px";
+      if (active) {
+        box.style.background = "#163828";
+        box.style.color = "#ffffff";
+        box.style.boxShadow = "0 2px 8px rgba(22,56,40,0.22)";
+      } else {
+        box.style.background = "#F5F2EA";
+        box.style.color = "#1e2923";
+        box.style.boxShadow = "none";
+      }
+      if (!box.dataset.pulseBound) {
+        box.dataset.pulseBound = "1";
+        box.addEventListener("click", function(e) {
+          e.stopPropagation();
+          const cur = getPulseState();
+          cur[item.key] = !cur[item.key];
+          savePulseState(cur);
+        });
+      }
+    });
+
+    // Update header badge if present
+    const t0 = document.getElementById("t0");
+    if (t0) {
+      const hdr = Array.from(t0.querySelectorAll("div, span")).find(
+        n => n.children.length === 0 && n.textContent.toUpperCase().includes("COVENANT PULSE")
+      );
+      if (hdr) {
+        const count = [st.word, st.altar, st.disc].filter(Boolean).length;
+        hdr.textContent = count === 3
+          ? "🔥 COVENANT SEALED TONIGHT (3/3)"
+          : `TONIGHT'S COVENANT PULSE (${count}/3)`;
+      }
+    }
+  }
+
+  // Include daily pulse in Spouse Sync automatically
+  const origStringify = JSON.stringify;
+  JSON.stringify = function(val) {
+    if (val && typeof val === "object" && !Array.isArray(val) && val._ashibikhaExtra) {
+      try { val._ashibikhaExtra[PULSE_KEY] = localStorage.getItem(PULSE_KEY); } catch (e) {}
+    }
+    return origStringify.apply(this, arguments);
+  };
+  const origParse = JSON.parse;
+  JSON.parse = function(text) {
+    const res = origParse.apply(this, arguments);
+    if (res && res._ashibikhaExtra && res._ashibikhaExtra[PULSE_KEY]) {
+      localStorage.setItem(PULSE_KEY, res._ashibikhaExtra[PULSE_KEY]);
+      setTimeout(renderPulsePills, 80);
+    }
+    return res;
+  };
+
+  window.addEventListener("DOMContentLoaded", renderPulsePills);
+  setTimeout(renderPulsePills, 250);
+  setTimeout(renderPulsePills, 900);
+})();
+</script>
 </body></html>
