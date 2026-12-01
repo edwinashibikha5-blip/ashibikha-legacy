@@ -1245,10 +1245,12 @@ setTimeout(renderDynamicSteward, 250);
   setTimeout(renderPulsePills, 900);
 })();
 </script>
+
 <script id="ashibikhaPulseReminder">
 (function() {
   const PULSE_KEY = "ashibikha_covenant_pulse_v1";
-  const REMIND_LOG_KEY = "ashibikha_reminded_date_v1";
+  const MORNING_LOG = "ashibikha_reminded_am_v1";
+  const EVENING_LOG = "ashibikha_reminded_pm_v1";
 
   function todayStr() {
     return new Date().toISOString().slice(0, 10);
@@ -1265,34 +1267,42 @@ setTimeout(renderDynamicSteward, 250);
   window.enableCovenantReminder = async function(e) {
     if (e) e.stopPropagation();
     if (!("Notification" in window)) {
-      alert("In-app evening reminders at 8:30 PM are active automatically!");
+      alert("Smart reminders (6:30 AM Morning Word & 8:30 PM Family Altar) are active in-app!");
       return;
     }
     const perm = await Notification.requestPermission();
     if (perm === "granted") {
       localStorage.setItem("ashibikha_notify_enabled", "1");
-      alert("🔔 Evening Covenant Reminder enabled! We will gently remind you after 8:30 PM if any pill is unsealed.");
-      checkEveningReminder();
+      alert("🔔 Smart Reminders enabled! Morning Word nudge at 6:30 AM & Evening Altar nudge at 8:30 PM.");
+      checkSmartReminders();
     } else {
-      alert("Notifications blocked in browser settings—in-app 8:30 PM banner reminders will still work.");
+      alert("In-app Morning Word (6:30 AM) & Evening Altar (8:30 PM) banners remain active.");
     }
   };
 
-  function checkEveningReminder() {
+  function sendPhoneNotice(logKey, title, body) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    if (localStorage.getItem(logKey) === todayStr()) return;
+    localStorage.setItem(logKey, todayStr());
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(reg => {
+        reg.showNotification(title, { body: body, icon: "icon-192.png", badge: "icon-192.png" });
+      }).catch(() => new Notification(title, { body: body }));
+    } else {
+      new Notification(title, { body: body });
+    }
+  }
+
+  function checkSmartReminders() {
     const now = new Date();
-    const hour = now.getHours();
-    const min = now.getMinutes();
-    const isEvening = (hour > 20) || (hour === 20 && min >= 30);
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const isMorning = mins >= (6 * 60 + 30) && mins < (12 * 60); // 6:30 AM - 12:00 PM
+    const isEvening = mins >= (20 * 60 + 30); // After 8:30 PM
     const st = getPulse();
-    const missing = [];
-    if (!st.word) missing.push("Word Read");
-    if (!st.altar) missing.push("Family Altar");
-    if (!st.disc) missing.push("Disciplined");
 
     const t0 = document.getElementById("t0");
     if (!t0) return;
 
-    // Add small bell toggle button next to Covenant Pulse header if not already added
     const hdr = Array.from(t0.querySelectorAll("div, span")).find(
       n => n.children.length === 0 && n.textContent.toUpperCase().includes("COVENANT")
     );
@@ -1302,43 +1312,44 @@ setTimeout(renderDynamicSteward, 250);
       hdr.style.alignItems = "center";
       const bell = document.createElement("span");
       bell.id = "pulseBellBtn";
-      bell.textContent = localStorage.getItem("ashibikha_notify_enabled") === "1" ? "🔔 8:30 PM" : "🔕 Remind";
+      bell.textContent = localStorage.getItem("ashibikha_notify_enabled") === "1" ? "🔔 AM/PM" : "🔕 Remind";
       bell.style.cssText = "font-size:10px;background:#F5F2EA;color:#163828;padding:2px 7px;border-radius:99px;font-weight:700;cursor:pointer;";
       bell.onclick = window.enableCovenantReminder;
       hdr.appendChild(bell);
     }
 
-    // Show gentle in-app reminder strip after 8:30 PM if any pill is missing
+    let nudgeText = "";
+    if (isMorning && !st.word) {
+      nudgeText = "🌅 Morning Word: Start your day in Scripture & tap Word Read.";
+      sendPhoneNotice(MORNING_LOG, "Good Morning, Edwin & Naomi 🌅", "Start your morning in the Word before the day gets busy.");
+    } else if (isEvening) {
+      const missing = [];
+      if (!st.word) missing.push("Word Read");
+      if (!st.altar) missing.push("Family Altar");
+      if (!st.disc) missing.push("Disciplined");
+      if (missing.length > 0) {
+        nudgeText = "🕯 Evening Altar: Tap to seal " + missing.join(" • ");
+        sendPhoneNotice(EVENING_LOG, "Ashibikha Family Altar 🕯", "Before rest, seal tonight's pulse: " + missing.join(", ") + ".");
+      }
+    }
+
     let strip = document.getElementById("eveningPulseNudge");
-    if (isEvening && missing.length > 0) {
+    if (nudgeText) {
       if (!strip && hdr && hdr.parentElement) {
         strip = document.createElement("div");
         strip.id = "eveningPulseNudge";
         strip.style.cssText = "font-size:11px;background:#fff8eb;color:#8a5a10;border:1px solid #f0d7a7;padding:4px 8px;border-radius:7px;margin-bottom:5px;font-weight:600;";
         hdr.parentElement.insertBefore(strip, hdr.nextSibling);
       }
-      if (strip) strip.textContent = "🕯 Evening Nudge: Tap to seal " + missing.join(" • ");
-
-      // Trigger once-per-evening Android Notification if permitted
-      if ("Notification" in window && Notification.permission === "granted" && localStorage.getItem(REMIND_LOG_KEY) !== todayStr()) {
-        localStorage.setItem(REMIND_LOG_KEY, todayStr());
-        const msg = "Evening Altar Reminder: " + missing.join(", ") + " still open for tonight.";
-        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-          navigator.serviceWorker.ready.then(reg => {
-            reg.showNotification("Ashibikha Family Legacy", { body: msg, icon: "icon-192.png", badge: "icon-192.png" });
-          }).catch(() => new Notification("Ashibikha Family Legacy", { body: msg }));
-        } else {
-          new Notification("Ashibikha Family Legacy", { body: msg });
-        }
-      }
+      if (strip) strip.textContent = nudgeText;
     } else if (strip) {
       strip.remove();
     }
   }
 
-  window.addEventListener("DOMContentLoaded", () => setTimeout(checkEveningReminder, 600));
-  setInterval(checkEveningReminder, 60000);
-  document.addEventListener("click", () => setTimeout(checkEveningReminder, 150));
+  window.addEventListener("DOMContentLoaded", () => setTimeout(checkSmartReminders, 600));
+  setInterval(checkSmartReminders, 60000);
+  document.addEventListener("click", () => setTimeout(checkSmartReminders, 150));
 })();
 </script>
 </body></html>
