@@ -65,24 +65,12 @@ textarea{min-height:80px}
 </style>
 
 
-<style id="homeZeroScrollFix">
-  #t0 {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    height: calc(100dvh - 118px) !important;
-    max-height: calc(100dvh - 118px) !important;
-    overflow: hidden !important;
-    padding: 2px 0 4px !important;
-    gap: 6px !important;
-  }
-  #t0 > * { margin-top: 0 !important; margin-bottom: 0 !important; flex-shrink: 1 !important; }
-  #t0 h1, #t0 h2 { font-size: 18px !important; line-height: 1.15 !important; }
-  #t0 .hero, #t0 [style*="linear-gradient"] { padding: 10px 13px !important; }
-  #t0 .hero button, #t0 [style*="linear-gradient"] button { padding: 6px 12px !important; font-size: 12px !important; margin-top: 6px !important; }
-  #t0 [style*="grid-template-columns"] { gap: 6px !important; }
-  #t0 [style*="grid-template-columns"] > div { padding: 7px 9px !important; }
-  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] { padding: 9px 11px !important; font-size: 12px !important; }
+
+<style id="homeCleanBalance">
+  #t0 .hero, #t0 [class*="banner"] { padding: 12px 15px !important; margin-bottom: 8px !important; }
+  #t0 [style*="grid-template-columns"] { gap: 8px !important; margin-bottom: 8px !important; }
+  #t0 [style*="grid-template-columns"] > div { padding: 9px 10px !important; }
+  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] { padding: 11px 13px !important; margin-bottom: 0 !important; }
 </style>
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=4" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
@@ -964,5 +952,86 @@ function renderAvailableAssets() {
 
 window.addEventListener("DOMContentLoaded", renderAvailableAssets);
 setTimeout(renderAvailableAssets, 350);
+
+
+let currentWealthFilter = "all";
+const DEFAULT_WEALTH_TRACKS = [
+  { id: "wt_mmf", title: "🇰🇪 MMF & Family Emergency Buffer", category: "Reserve", current: 10000, target: 100000, note: "Liquid cushion & SACCO growth" },
+  { id: "wt_home", title: "🏡 Quarter-Acre Homestead Equity", category: "Asset", current: 0, target: 500000, note: "Land, construction & home improvements" },
+  { id: "wt_tailor", title: "🧵 Naomi Tailoring Hub Capital", category: "Asset", current: 0, target: 150000, note: "Machines, studio tools & inventory" },
+  { id: "wt_kids", title: "🎓 Children & Generational Fund", category: "Future", current: 0, target: 250000, note: "Long-term education & inheritance seed" }
+];
+function getDynamicWealth() {
+  try {
+    const d = JSON.parse(localStorage.getItem("ashibikha_dynamic_wealth_v1") || "null");
+    if (d && Array.isArray(d.tracks)) return d;
+  } catch (e) {}
+  return { tracks: JSON.parse(JSON.stringify(DEFAULT_WEALTH_TRACKS)), logs: [] };
+}
+function saveDynamicWealth(d) {
+  localStorage.setItem("ashibikha_dynamic_wealth_v1", JSON.stringify(d));
+  renderDynamicSteward();
+  if (typeof saveState === "function") saveState();
+}
+function setWealthFilter(f) {
+  currentWealthFilter = f;
+  ["all", "Reserve", "Asset", "Future"].forEach(k => {
+    const btn = document.getElementById("wf" + k.charAt(0).toUpperCase() + k.slice(1));
+    if (btn) { btn.style.background = k === f ? "#163828" : "#fff"; btn.style.color = k === f ? "#fff" : "#163828"; }
+  });
+  renderDynamicSteward();
+}
+function boostWealthTrack(idx, preset) {
+  const d = getDynamicWealth();
+  const tr = d.tracks[idx];
+  if (!tr) return;
+  let addVal = preset;
+  if (addVal === null) {
+    const raw = prompt("Add growth/deposit amount in KES for " + tr.title + ":", "2000");
+    if (!raw) return;
+    addVal = Number(raw.replace(/,/g, "").trim());
+    if (isNaN(addVal) || addVal === 0) return;
+  }
+  tr.current = Math.max(0, (Number(tr.current) || 0) + addVal);
+  if (tr.current >= tr.target) tr.target = Math.round(tr.target * 1.5);
+  d.logs.unshift({ date: new Date().toLocaleDateString("en-KE", { month: "short", day: "numeric", year: "numeric" }), text: `${addVal > 0 ? "+" : ""}${addVal.toLocaleString()} KES → ${tr.title}` });
+  d.logs = d.logs.slice(0, 15);
+  saveDynamicWealth(d);
+}
+function openNewWealthGoal() {
+  const title = prompt("New Goal or Asset Name:");
+  if (!title || !title.trim()) return;
+  const cat = prompt("Category: Reserve, Asset, or Future", "Asset") || "Asset";
+  const tgt = Math.max(1000, Number((prompt("Target in KES:", "100000") || "100000").replace(/,/g, "")) || 100000);
+  const cur = Math.max(0, Number((prompt("Starting amount (KES):", "0") || "0").replace(/,/g, "")) || 0);
+  const d = getDynamicWealth();
+  d.tracks.unshift({ id: "wt_" + Date.now(), title: "✨ " + title.trim(), category: ["Reserve", "Asset", "Future"].includes(cat.trim()) ? cat.trim() : "Asset", current: cur, target: tgt, note: "Custom family wealth milestone" });
+  saveDynamicWealth(d);
+}
+function renderDynamicSteward() {
+  const d = getDynamicWealth();
+  const totalCur = d.tracks.reduce((s, t) => s + (Number(t.current) || 0), 0);
+  const totalTgt = d.tracks.reduce((s, t) => s + (Number(t.target) || 1), 0);
+  const overallPct = Math.min(100, Math.round((totalCur / totalTgt) * 100));
+  const ring = document.getElementById("wealthRingCircle");
+  if (ring) ring.style.strokeDashoffset = String(163.36 - (163.36 * overallPct) / 100);
+  if (document.getElementById("wealthRingPct")) document.getElementById("wealthRingPct").textContent = overallPct + "%";
+  if (document.getElementById("totalFamilyWealthVal")) document.getElementById("totalFamilyWealthVal").textContent = totalCur.toLocaleString() + " KES";
+  if (document.getElementById("wealthActiveSummary")) document.getElementById("wealthActiveSummary").textContent = `${d.tracks.length} Active Tracks • Target ${totalTgt.toLocaleString()} KES`;
+  const box = document.getElementById("dynamicWealthCards");
+  if (box) {
+    const filtered = d.tracks.map((t, idx) => ({ ...t, idx })).filter(t => currentWealthFilter === "all" || t.category === currentWealthFilter);
+    box.innerHTML = filtered.map(t => {
+      const pct = Math.min(100, Math.round(((Number(t.current) || 0) / (Number(t.target) || 1)) * 100));
+      return `<div class="card" style="margin:0;padding:13px;border-radius:14px;border:1px solid #e2ddd2;"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;"><div><div style="font-size:14px;font-weight:800;color:#163828;">${t.title}</div><div style="font-size:11px;color:#5a655e;">${t.note}</div></div><span style="background:#F5F2EA;color:#1D4E6E;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;">${pct}%</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;"><span style="font-size:17px;font-weight:800;color:#1D4E6E;">${Number(t.current).toLocaleString()} KES</span><span style="font-size:11px;color:#777;">of ${Number(t.target).toLocaleString()} KES</span></div><div style="width:100%;height:8px;background:#ece8de;border-radius:99px;overflow:hidden;margin-bottom:10px;"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#163828,#C98A2C);border-radius:99px;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><button onclick="boostWealthTrack(${t.idx}, 1000)" style="padding:7px;border-radius:8px;border:1px solid #d5cfc2;background:#F5F2EA;color:#163828;font-weight:700;font-size:12px;">+1,000</button><button onclick="boostWealthTrack(${t.idx}, 5000)" style="padding:7px;border-radius:8px;border:1px solid #d5cfc2;background:#F5F2EA;color:#163828;font-weight:700;font-size:12px;">+5,000</button><button onclick="boostWealthTrack(${t.idx}, null)" style="padding:7px;border-radius:8px;border:none;background:#163828;color:#fff;font-weight:700;font-size:12px;">+ Custom</button></div></div>`;
+    }).join("");
+  }
+  const logBox = document.getElementById("wealthGrowthTimeline");
+  if (logBox && d.logs.length) {
+    logBox.innerHTML = d.logs.slice(0, 4).map(l => `<div style="padding:5px 0;border-bottom:1px dashed #e5e0d5;display:flex;justify-content:space-between;"><span style="color:#1e2923;font-weight:600;">${l.text}</span><span style="color:#C98A2C;font-size:11px;font-weight:700;">${l.date}</span></div>`).join("");
+  }
+}
+window.addEventListener("DOMContentLoaded", renderDynamicSteward);
+setTimeout(renderDynamicSteward, 250);
 
 </script></body></html>
