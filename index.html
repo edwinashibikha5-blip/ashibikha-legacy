@@ -186,7 +186,7 @@ textarea{min-height:80px}
   <div class="sm" style="margin-bottom:8px">Enter the exact same secret Family Passcode on both phones for instant live sync:</div>
   <div class="row"><input id="syncCode" placeholder="e.g. ashibikha-covenant-26" style="flex:1;padding:9px;border-radius:9px;border:1px solid #C5D4CE;font-size:.9rem"><button class="btn-s" style="background:#163828;color:#fff" onclick="setSyncCode()">Connect</button></div>
   <div class="row" style="justify-content:space-between;margin-top:8px"><span class="sm" id="syncStat">Offline Mode (Local Only)</span><button class="btn-s" onclick="pushCloud(true)">Push Now &uarr;</button></div>
-</div><div class="card"><div class="row" style="justify-content:space-between"><button class="btn-s" onclick="exp()">Backup JSON</button><button class="btn-s" onclick="document.getElementById('impF').click()">Restore JSON</button><button class="btn-s" style="background:#163828;color:#fff" onclick="document.getElementById('pb').classList.toggle('hide')">Plan B</button><input type="file" id="impF" accept=".json" class="hide" onchange="imp(event)"></div><div id="pb" class="verse-card hide" style="margin-top:10px"><strong>Season Resilience Protocol (Plan B):</strong><br>1. Guard the Four Walls first (Shelter, Food, Power, Work Transport).<br>2. Pause extra capital acceleration for 30 days.<br>3. Bridge needs via Reserve/Chama—never external credit.<br>4. Trim non-essentials &amp; activate fast studio/homestead cash flow.</div></div><div class="card"><label>Family Prayer Wall (Edwin &amp; Naomi)</label>
+</div><div class="card"><div class="row" style="justify-content:space-between"><span style="font-size:11px;color:#163828;font-weight:700;">🛡 Auto-Backup Active</span><button class="btn-s" style="background:#163828;color:#fff" onclick="document.getElementById('pb').classList.toggle('hide')">Plan B</button><input type="file" id="impF" accept=".json" class="hide" onchange="imp(event)"></div><div id="pb" class="verse-card hide" style="margin-top:10px"><strong>Season Resilience Protocol (Plan B):</strong><br>1. Guard the Four Walls first (Shelter, Food, Power, Work Transport).<br>2. Pause extra capital acceleration for 30 days.<br>3. Bridge needs via Reserve/Chama—never external credit.<br>4. Trim non-essentials &amp; activate fast studio/homestead cash flow.</div></div><div class="card"><label>Family Prayer Wall (Edwin &amp; Naomi)</label>
   <div class="row" style="margin-bottom:8px"><input id="prIn" placeholder="Write a prayer request for family, kids, work..." style="flex:1;padding:9px;border-radius:9px;border:1px solid #C5D4CE;font-size:.88rem"><button class="btn-s" style="background:#163828;color:#fff" onclick="addPray()">Pray</button></div>
   <div id="prList"></div>
 </div><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label style="margin:0">Generational Records &amp; Journal</label><span class="sm" id="recCap">IndexedDB Active</span></div><input id="jSearch" oninput="rj()" placeholder="Search records, Bible books, prayers..." style="width:100%;padding:9px;border-radius:9px;border:1px solid #C5D4CE;margin-bottom:8px;font-size:.88rem"><div id="jl"></div></div></div>
@@ -566,5 +566,65 @@ function renderGrowthCard() {
 }
 window.addEventListener("DOMContentLoaded", renderGrowthCard);
 setTimeout(renderGrowthCard, 350);
+
+
+(function initSilentAutoBackup() {
+  const DB_NAME = "AshibikhaLegacyDB";
+  const STORE_NAME = "auto_snapshots";
+
+  function collectFullFamilySnapshot() {
+    const dump = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith("ashibikha") || k.startsWith("legacy") || k.startsWith("dev_") || k.startsWith("steward") || k.startsWith("gr_"))) {
+        dump[k] = localStorage.getItem(k);
+      }
+    }
+    return {
+      timestamp: Date.now(),
+      date: new Date().toISOString(),
+      data: dump
+    };
+  }
+
+  function saveSnapshotToIndexedDB(snap) {
+    try {
+      const req = indexedDB.open(DB_NAME, 2);
+      req.onupgradeneeded = function(e) {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = function(e) {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) return;
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        store.put({ id: "latest", ...snap });
+        store.put({ id: "daily_" + new Date().toISOString().slice(0, 10), ...snap });
+      };
+    } catch (err) {}
+  }
+
+  function runSilentBackup() {
+    const snap = collectFullFamilySnapshot();
+    saveSnapshotToIndexedDB(snap);
+    try {
+      localStorage.setItem("ashibikha_auto_vault_ts", String(snap.timestamp));
+    } catch (e) {}
+  }
+
+  // Hook into saveState so every change triggers an automatic silent backup
+  const origSaveState = window.saveState;
+  window.saveState = function() {
+    if (typeof origSaveState === "function") origSaveState.apply(this, arguments);
+    runSilentBackup();
+  };
+
+  // Run automatically on app open and every 60 seconds while active
+  window.addEventListener("DOMContentLoaded", () => setTimeout(runSilentBackup, 1200));
+  setInterval(runSilentBackup, 60000);
+})();
 
 </script></body></html>
