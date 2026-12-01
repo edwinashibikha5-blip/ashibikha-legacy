@@ -656,4 +656,74 @@ setTimeout(renderGrowthCard, 350);
   setInterval(runSilentBackup, 60000);
 })();
 
+
+const DEFAULT_KE_ASSETS = [
+  { name: "Quarter-Acre Homestead", category: "Land & Home", status: "Building", value: 0 },
+  { name: "Naomi Tailoring Hub Studio", category: "Enterprise", status: "Active", value: 0 }
+];
+
+function getKeAssets() {
+  try {
+    const a = JSON.parse(localStorage.getItem("ashibikha_assets_portfolio_v1") || "null");
+    if (Array.isArray(a)) return a;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_KE_ASSETS));
+}
+
+function saveKeAssets(list) {
+  localStorage.setItem("ashibikha_assets_portfolio_v1", JSON.stringify(list));
+  renderKeAssets();
+  if (typeof saveState === "function") saveState();
+}
+
+function addFamilyAsset() {
+  const name = prompt("Asset or Acquisition Name (e.g., 1/4 Acre Plot, Overlock Machine, SACCO Shares, Dairy Cow):");
+  if (!name || !name.trim()) return;
+  const cat = prompt("Category (Land & Home, Enterprise, Savings/MMF, Agribusiness, Mobility):", "Land & Home") || "Asset";
+  const valStr = prompt("Current Estimated Value or Capital Invested in KES (optional, e.g. 50000):", "0");
+  const val = Math.max(0, Number((valStr || "0").replace(/,/g, "").trim()) || 0);
+  const list = getKeAssets();
+  list.unshift({ name: name.trim(), category: cat.trim(), status: "Acquired", value: val });
+  saveKeAssets(list);
+}
+
+function updateAssetValue(idx) {
+  const list = getKeAssets();
+  const item = list[idx];
+  if (!item) return;
+  const valStr = prompt("Update value/equity for " + item.name + " (KES):", String(item.value || 0));
+  if (valStr === null) return;
+  const val = Math.max(0, Number(valStr.replace(/,/g, "").trim()) || 0);
+  const st = prompt("Status (Building, Active, Acquired, Expanding):", item.status || "Active");
+  item.value = val;
+  if (st && st.trim()) item.status = st.trim();
+  saveKeAssets(list);
+}
+
+function renderKeAssets() {
+  const list = getKeAssets();
+  const box = document.getElementById("keAssetList");
+  const sum = document.getElementById("keAssetSummary");
+  if (!box) return;
+  const totalVal = list.reduce((acc, x) => acc + (Number(x.value) || 0), 0);
+  if (sum) {
+    sum.innerHTML = `<span>Tracked Assets: ${list.length}</span><span>Est. Value: ${totalVal.toLocaleString()} KES</span>`;
+  }
+  box.innerHTML = list.map((a, i) => `
+    <div onclick="updateAssetValue(${i})" style="display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid #e0dcd2;border-radius:10px;margin-bottom:6px;background:#fff;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#1e2923;">${a.name}</div>
+        <div style="font-size:11px;color:#5a655e;">${a.category} • <span style="color:#163828;font-weight:700;">${a.status}</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:13px;font-weight:800;color:#1D4E6E;">${Number(a.value || 0).toLocaleString()} KES</div>
+        <div style="font-size:10px;color:#C98A2C;font-weight:700;">Tap to update</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+window.addEventListener("DOMContentLoaded", renderKeAssets);
+setTimeout(renderKeAssets, 350);
+
 </script></body></html>
