@@ -406,7 +406,7 @@ async function pullLatest() { if (!S.code) return; try { let r = await fetch("ht
 function startLiveSync() { if (!S.code) return; let scEl = document.getElementById("syncCode"); if (scEl) scEl.value = S.code; let sbEl = document.getElementById("syncBtn"); if (sbEl) sbEl.innerHTML = "&#9889; Live"; let stEl = document.getElementById("syncStat"); if (stEl) stEl.textContent = "Connected: " + S.code; pullLatest(); try { const es = new EventSource("https://ntfy.sh" + S.code + "/sse"); es.onmessage = e => { try { let msg = JSON.parse(e.data); if (msg.message) { let remote = JSON.parse(msg.message); if (remote.ts && remote.ts > (S.ts || 0)) { S = remote; normState(); save(); refreshUI(); } } } catch(err) {} }; } catch(e) {} }
 
 function setAvatar(ev){
-  let f=ev.target.files;if(!f||!f)return;
+  let f=ev.target.files&&ev.target.files[0];if(!f)return;
   let r=new FileReader();
   r.onload=e=>{
     let img=new Image();
