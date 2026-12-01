@@ -63,34 +63,27 @@ textarea{min-height:80px}
 .pbtn{font-size:.71rem;padding:7px 3px}
 .tab{font-size:.69rem}
 </style>
+
+
 <style id="homeZeroScrollFix">
   #t0 {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: calc(100dvh - 122px);
-    padding-top: 4px !important;
-    padding-bottom: 6px !important;
-    gap: 8px;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: calc(100dvh - 118px) !important;
+    max-height: calc(100dvh - 118px) !important;
+    overflow: hidden !important;
+    padding: 2px 0 4px !important;
+    gap: 6px !important;
   }
-  #t0 > div, #t0 > section {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-  }
-  #t0 .hero, #t0 [class*="covenant"], #t0 [class*="banner"] {
-    padding: 13px 15px !important;
-  }
-  #t0 .grid-2, #t0 [style*="grid-template-columns"] {
-    gap: 8px !important;
-  }
-  #t0 .grid-2 > div, #t0 [style*="grid-template-columns"] > div {
-    padding: 9px 10px !important;
-  }
-  #t0 .pillars-card, #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] {
-    padding: 11px 13px !important;
-  }
+  #t0 > * { margin-top: 0 !important; margin-bottom: 0 !important; flex-shrink: 1 !important; }
+  #t0 h1, #t0 h2 { font-size: 18px !important; line-height: 1.15 !important; }
+  #t0 .hero, #t0 [style*="linear-gradient"] { padding: 10px 13px !important; }
+  #t0 .hero button, #t0 [style*="linear-gradient"] button { padding: 6px 12px !important; font-size: 12px !important; margin-top: 6px !important; }
+  #t0 [style*="grid-template-columns"] { gap: 6px !important; }
+  #t0 [style*="grid-template-columns"] > div { padding: 7px 9px !important; }
+  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] { padding: 9px 11px !important; font-size: 12px !important; }
 </style>
-
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=4" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
@@ -175,6 +168,38 @@ textarea{min-height:80px}
     <div><div id="dynAssetProjectCount" style="font-size:17px;font-weight:800;">2</div><div style="font-size:10px;color:#d6e4de;">Projects</div></div>
   </div>
 </div>
+
+<!-- Available Family Assets Inventory -->
+<div class="card" style="border-top:4px solid #C98A2C;margin-bottom:11px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <div>
+      <div style="font-size:15px;font-weight:800;color:#163828;">📦 Available Family Assets</div>
+      <div style="font-size:11px;color:#5a655e;">Current equipment, land &amp; productive tools we own</div>
+    </div>
+    <button onclick="addAvailableAssetItem()" style="background:#163828;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;">+ Add Item</button>
+  </div>
+  <div id="availableAssetsList" style="display:flex;flex-direction:column;gap:7px;"></div>
+</div>
+
+<!-- Asset Management & Utilization Playbook -->
+<div class="card" style="background:#F5F2EA;border:1px solid #dfd8c8;margin-bottom:11px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <div style="font-size:14px;font-weight:800;color:#1D4E6E;">💡 Smart Utilization &amp; Management</div>
+    <span style="font-size:10px;background:#163828;color:#fff;padding:2px 7px;border-radius:99px;font-weight:700;">Action Guide</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:#1e2923;">
+    <div style="background:#fff;padding:9px 10px;border-radius:9px;border-left:3px solid #163828;">
+      <strong>🧵 3 Sewing Machines Strategy:</strong> Dedicate Machine 1 to heavy/uniform work, Machine 2 to fine bespoke outfits, and Machine 3 for surge orders or training an apprentice/assistant. Oil &amp; service every 90 days.
+    </div>
+    <div style="background:#fff;padding:9px 10px;border-radius:9px;border-left:3px solid #C98A2C;">
+      <strong>🌱 Quarter-Acre Land Zoning:</strong> Divide into 3 zones—(1) Family Homestead Core, (2) Rainwater Tanks &amp; Kitchen Garden (sukuma, managu, onions, fruit trees) to cut food bills, and (3) Small Poultry/Agribusiness corner.
+    </div>
+    <div style="background:#fff;padding:9px 10px;border-radius:9px;border-left:3px solid #1D4E6E;">
+      <strong>🛡 Protection &amp; Records:</strong> Keep serial numbers, land title/agreement copies, and maintenance dates logged below so every asset grows in value.
+    </div>
+  </div>
+</div>
+
 <div id="dynamicAssetProjectsList" style="display:flex;flex-direction:column;gap:11px;margin-bottom:11px;"></div>
 <div class="card" style="border-left:4px solid #C98A2C;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="font-size:13px;font-weight:800;color:#163828;">📒 Site &amp; Studio Field Logbook</div><button onclick="addAssetFieldLog()" style="background:#163828;color:#fff;border:none;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:700;">+ Log</button></div><div id="assetFieldLogList" style="font-size:12px;color:#5a655e;">Record material deliveries, fundi contacts, or machine servicing.</div></div>
 
@@ -874,5 +899,70 @@ document.addEventListener("change", (e) => {
 });
 window.addEventListener("DOMContentLoaded", renderCustomAssetProjects);
 setTimeout(renderCustomAssetProjects, 400);
+
+
+const DEFAULT_AVAILABLE_ASSETS = [
+  { name: "Sewing Machines (3 Units)", qty: "3 Machines", status: "Active & Producing", detail: "Primary tailoring & garment production fleet" },
+  { name: "Quarter-Acre Piece of Land", qty: "0.25 Acres", status: "Homestead & Agribusiness", detail: "Permanent family land asset & garden zone" },
+  { name: "Tailoring Cutting & Pressing Setup", qty: "1 Studio Set", status: "In Use", detail: "Cutting tools, irons & studio essentials" }
+];
+
+function getAvailableAssets() {
+  try {
+    const a = JSON.parse(localStorage.getItem("ashibikha_available_assets_v1") || "null");
+    if (Array.isArray(a)) return a;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_AVAILABLE_ASSETS));
+}
+
+function saveAvailableAssets(list) {
+  localStorage.setItem("ashibikha_available_assets_v1", JSON.stringify(list));
+  renderAvailableAssets();
+  if (typeof saveState === "function") saveState();
+}
+
+function addAvailableAssetItem() {
+  const name = prompt("Asset Name (e.g., Overlock Machine, Water Tank 5000L, Solar Kit, Dairy Cow):");
+  if (!name || !name.trim()) return;
+  const qty = prompt("Quantity / Size (e.g., 1 Unit, 5000L, 1/4 Acre):", "1 Unit") || "1 Unit";
+  const status = prompt("Current Status (Active, In Use, Maintenance, Developing):", "Active") || "Active";
+  const detail = prompt("Utilization / Serial / Location note:", "Productive family asset") || "";
+  const list = getAvailableAssets();
+  list.unshift({ name: name.trim(), qty: qty.trim(), status: status.trim(), detail: detail.trim() });
+  saveAvailableAssets(list);
+}
+
+function editAvailableAssetItem(idx) {
+  const list = getAvailableAssets();
+  const it = list[idx];
+  if (!it) return;
+  const st = prompt("Update status for " + it.name + " (e.g., Active, Serviced, Expanding):", it.status);
+  if (st === null) return;
+  const det = prompt("Update utilization / maintenance note:", it.detail);
+  if (det !== null) it.detail = det.trim();
+  if (st.trim()) it.status = st.trim();
+  saveAvailableAssets(list);
+}
+
+function renderAvailableAssets() {
+  const box = document.getElementById("availableAssetsList");
+  if (!box) return;
+  const list = getAvailableAssets();
+  box.innerHTML = list.map((it, i) => `
+    <div onclick="editAvailableAssetItem(${i})" style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;border:1px solid #e2ddd2;background:#fff;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;font-weight:800;color:#163828;">${it.name}</div>
+        <div style="font-size:11px;color:#5a655e;">${it.detail}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;margin-left:8px;">
+        <div style="font-size:11px;font-weight:800;color:#1D4E6E;">${it.qty}</div>
+        <div style="font-size:10px;color:#C98A2C;font-weight:700;">${it.status}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+window.addEventListener("DOMContentLoaded", renderAvailableAssets);
+setTimeout(renderAvailableAssets, 350);
 
 </script></body></html>
