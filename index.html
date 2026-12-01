@@ -203,6 +203,24 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
 #t0 .pulse-row { gap: 7px !important; margin-top: 7px !important; padding-top: 6px !important; }
 #t0 .pbtn { padding: 6px 4px !important; font-size: 11px !important; border-radius: 10px !important; }
 </style>
+<style id="ashibikhaDrawerCss">
+#altarDrawersWrap { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+#altarDrawersWrap .dr-title { font-size: 13px; font-weight: 800; color: #163828; letter-spacing: .3px; margin: 2px 0; }
+details.altar-dr { background: #fff; border: 1px solid #E2DDD2; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(22,56,40,.05); }
+details.altar-dr summary { list-style: none; padding: 11px 13px; font-size: 13px; font-weight: 700; color: #163828; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+details.altar-dr summary::-webkit-details-marker { display: none; }
+details.altar-dr summary::after { content: "▾"; font-size: 14px; color: #C98A2C; transition: transform .2s; }
+details.altar-dr[open] summary::after { transform: rotate(180deg); }
+details.altar-dr[open] summary { background: #F7F5EE; border-bottom: 1px solid #EAE5D9; }
+.dr-body { padding: 11px 13px; font-size: 12.5px; color: #2C3A32; line-height: 1.45; }
+.dr-input, .dr-sel { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #D5CFC2; border-radius: 9px; font-size: 12.5px; margin-bottom: 7px; background: #FDFCF9; }
+.dr-btn { background: #163828; color: #FFFDF9; border: none; border-radius: 9px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.dr-btn-gold { background: #C98A2C; color: #fff; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.dr-item { background: #F8F6F0; border-left: 3px solid #163828; border-radius: 8px; padding: 8px 10px; margin-top: 7px; font-size: 12px; }
+.dr-item.ans { border-left-color: #C98A2C; background: #FFFBEB; }
+.dr-chip { display: inline-block; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #E9EFEA; color: #163828; margin-bottom: 6px; }
+.dr-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+</style>
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796155277" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
@@ -389,7 +407,15 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   <div class="row" style="margin-bottom:8px"><input id="prIn" placeholder="Write a prayer request for family, kids, work..." style="flex:1;padding:9px;border-radius:9px;border:1px solid #C5D4CE;font-size:.88rem"><button class="btn-s" style="background:#163828;color:#fff" onclick="addPray()">Pray</button></div>
   <div id="prList"></div>
 </div><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label style="margin:0">Generational Records &amp; Journal</label><span class="sm" id="recCap">IndexedDB Active</span></div><input id="jSearch" oninput="rj()" placeholder="Search records, Bible books, prayers..." style="width:100%;padding:9px;border-radius:9px;border:1px solid #C5D4CE;margin-bottom:8px;font-size:.88rem"><div id="jl"></div></div></div>
-</div><nav class="nav"><button class="tab active" onclick="goTab('t0',0)"><i>&#127968;</i>Home</button><button class="tab" onclick="goTab('t1',1)"><i>&#128214;</i>Word</button><button class="tab" onclick="goTab('t2',2)"><i>&#128176;</i>Steward</button><button class="tab" onclick="goTab('t3',3)"><i>&#127959;</i>Assets</button><button class="tab" onclick="goTab('t4',4)"><i>&#128220;</i>Legacy</button></nav>
+<div id="altarDrawersWrap">
+  <div class="dr-title">🕯️ FAMILY ALTAR &amp; COVENANT DRAWERS</div>
+  <details class="altar-dr"><summary><span>🕯️ 10-Min Family Altar &amp; Weekly Themes</span></summary><div class="dr-body"><div class="dr-chip" id="drTodayTheme">Today's Theme</div><div><b>1. Min 1–2:</b> Pause phones, hold hands, share 1 gratitude each.</div><div><b>2. Min 3–6:</b> Read today's chapter aloud &amp; share 1 key verse.</div><div><b>3. Min 7–9:</b> Pray for marriage, work, homestead &amp; people served.</div><div style="margin-bottom:7px;"><b>4. Min 10:</b> Speak a blessing over your home &amp; seal Family Altar.</div><div style="border-top:1px dashed #DDD;padding-top:6px;font-size:11.5px;"><b>Sun:</b> Worship (Ps 103) • <b>Mon:</b> Wisdom (Prov 1–4) • <b>Tue:</b> Unity (1 Cor 13) • <b>Wed:</b> Stewardship (Prov 21:5) • <b>Thu:</b> Discipline (Col 3:23) • <b>Fri:</b> Legacy (Deut 6:4–9) • <b>Sat:</b> Rest &amp; Service (Ps 23)</div></div></details>
+  <details class="altar-dr"><summary><span>💬 3-1-1 Evening Check-In</span></summary><div class="dr-body"><input class="dr-input" id="dr311G" placeholder="3 Gratitudes from today..."><input class="dr-input" id="dr311H" placeholder="1 Heavy thing or challenge..."><input class="dr-input" id="dr311P" placeholder="1 Prayer for tomorrow..."><button class="dr-btn" onclick="drSave311()">Save 3-1-1 Check-In</button><div id="dr311List"></div></div></details>
+  <details class="altar-dr"><summary><span>🙏 Prayer Wall &amp; Answered Log</span></summary><div class="dr-body"><input class="dr-input" id="drPrayIn" placeholder="Write a family prayer request..."><button class="dr-btn" onclick="drAddPrayer()">Add to Prayer Wall</button><div id="drPrayList"></div></div></details>
+  <details class="altar-dr"><summary><span>📖 Memory Verse of the Month</span></summary><div class="dr-body"><select class="dr-sel" onchange="if(this.value) document.getElementById('drVerseIn').value=this.value"><option value="">-- Choose Preset or Type Below --</option><option value="Joshua 24:15 — As for me and my house, we will serve the Lord.">Joshua 24:15 (House Covenant)</option><option value="Proverbs 3:5-6 — Trust in the Lord with all your heart.">Proverbs 3:5–6 (Guidance)</option><option value="Psalm 127:1 — Unless the Lord builds the house, the builders labor in vain.">Psalm 127:1 (Homestead)</option><option value="Ecclesiastes 4:12 — A cord of three strands is not quickly broken.">Ecclesiastes 4:12 (Unity)</option></select><input class="dr-input" id="drVerseIn" placeholder="Enter monthly memory verse..."><button class="dr-btn" onclick="drSaveVerse()">Set Monthly Verse</button><div id="drVerseCard"></div></div></details>
+  <details class="altar-dr"><summary><span>🏛️ Monthly 5-Pillar Checkup</span></summary><div class="dr-body"><div class="dr-row"><span>1. Prayer &amp; Word</span><input type="range" min="1" max="5" value="4" id="drP1"></div><div class="dr-row"><span>2. Love &amp; Unity</span><input type="range" min="1" max="5" value="4" id="drP2"></div><div class="dr-row"><span>3. Money &amp; Home</span><input type="range" min="1" max="5" value="4" id="drP3"></div><div class="dr-row"><span>4. Smart Work</span><input type="range" min="1" max="5" value="4" id="drP4"></div><div class="dr-row"><span>5. Serving Others</span><input type="range" min="1" max="5" value="4" id="drP5"></div><button class="dr-btn" onclick="drSavePillars()">Log Monthly Checkup</button><div id="drPillarList"></div></div></details>
+  <details class="altar-dr"><summary><span>✨ Spoken Family &amp; Home Blessings</span></summary><div class="dr-body"><div class="dr-item"><b>Marriage:</b> "Lord, keep Edwin &amp; Naomi united in patience, wisdom, joy, and unshakable love."</div><div class="dr-item"><b>Generations:</b> "Our children are taught by the Lord, and great is their peace, courage, and purpose."</div><div class="dr-item"><b>Homestead:</b> "Bless the work of our hands, establish our home in righteousness, and make us a blessing."</div></div></details>
+</div><!-- END ALTAR DRAWERS --></div><nav class="nav"><button class="tab active" onclick="goTab('t0',0)"><i>&#127968;</i>Home</button><button class="tab" onclick="goTab('t1',1)"><i>&#128214;</i>Word</button><button class="tab" onclick="goTab('t2',2)"><i>&#128176;</i>Steward</button><button class="tab" onclick="goTab('t3',3)"><i>&#127959;</i>Assets</button><button class="tab" onclick="goTab('t4',4)"><i>&#128220;</i>Legacy</button></nav>
 
 
 <script id="ashibikhaAvatarPersist">
@@ -473,6 +499,28 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   });
   updateLiveDateAndGreeting();
   setInterval(updateLiveDateAndGreeting, 60000);
+})();
+</script>
+<script id="ashibikhaDrawerJs">
+(function(){
+  const DKEY = "ashibikha_altar_drawers_v1";
+  const themes = ["Sunday: Worship (Ps 103)","Monday: Wisdom (Prov 1–4)","Tuesday: Unity (1 Cor 13)","Wednesday: Stewardship (Prov 21:5)","Thursday: Discipline (Col 3:23)","Friday: Legacy (Deut 6:4–9)","Saturday: Rest & Service (Ps 23)"];
+  function getD(){ if(typeof S!=="undefined"&&S.altarDrawers) return S.altarDrawers; try{return JSON.parse(localStorage.getItem(DKEY))||{c311:[],prayers:[],verse:"",pillars:[]};}catch(e){return{c311:[],prayers:[],verse:"",pillars:[]};} }
+  function setD(d){ try{localStorage.setItem(DKEY,JSON.stringify(d));}catch(e){} if(typeof S!=="undefined"){S.altarDrawers=d;if(typeof save==="function")save();if(typeof pushCloud==="function")pushCloud(false);} renderDrawers(); }
+  window.drSave311=function(){ const g=document.getElementById("dr311G").value.trim(),h=document.getElementById("dr311H").value.trim(),p=document.getElementById("dr311P").value.trim(); if(!g&&!h&&!p)return; const d=getD(); d.c311.unshift({dt:new Date().toLocaleDateString(),g,h,p}); d.c311=d.c311.slice(0,15); document.getElementById("dr311G").value=""; document.getElementById("dr311H").value=""; document.getElementById("dr311P").value=""; setD(d); };
+  window.drAddPrayer=function(){ const txt=document.getElementById("drPrayIn").value.trim(); if(!txt)return; const d=getD(); d.prayers.unshift({id:Date.now(),dt:new Date().toLocaleDateString(),txt,ans:false,ansDt:""}); document.getElementById("drPrayIn").value=""; setD(d); };
+  window.drToggleAns=function(id){ const d=getD(),it=d.prayers.find(x=>x.id===id); if(it){it.ans=!it.ans;it.ansDt=it.ans?new Date().toLocaleDateString():"";setD(d);} };
+  window.drSaveVerse=function(){ const v=document.getElementById("drVerseIn").value.trim(); if(!v)return; const d=getD(); d.verse=v; setD(d); };
+  window.drSavePillars=function(){ const vals=[1,2,3,4,5].map(i=>document.getElementById("drP"+i).value); const d=getD(); d.pillars.unshift({dt:new Date().toLocaleDateString(),vals}); d.pillars=d.pillars.slice(0,12); setD(d); };
+  function renderDrawers(){
+    const tEl=document.getElementById("drTodayTheme"); if(tEl) tEl.textContent=themes[new Date().getDay()];
+    const d=getD();
+    const l311=document.getElementById("dr311List"); if(l311) l311.innerHTML=d.c311.slice(0,3).map(x=>`<div class="dr-item"><b>${x.dt}</b><br>🙏 ${x.g||"-"} | ⚖️ ${x.h||"-"} | 🎯 ${x.p||"-"}</div>`).join("");
+    const lp=document.getElementById("drPrayList"); if(lp) lp.innerHTML=d.prayers.map(x=>`<div class="dr-item ${x.ans?'ans':''}"><div class="dr-row"><span>${x.ans?'✅':'🙏'} <b>${x.dt}</b></span><button class="dr-btn-gold" onclick="drToggleAns(${x.id})">${x.ans?'Answered '+x.ansDt:'Mark Answered ✓'}</button></div><div>${x.txt}</div></div>`).join("");
+    const vc=document.getElementById("drVerseCard"); if(vc) vc.innerHTML=d.verse?`<div class="dr-item ans"><b>Active Memory Verse:</b><br>${d.verse}</div>`:"";
+    const pl=document.getElementById("drPillarList"); if(pl) pl.innerHTML=d.pillars.slice(0,3).map(x=>`<div class="dr-item"><b>${x.dt}:</b> Word ${x.vals[0]}/5 • Unity ${x.vals[1]}/5 • Money ${x.vals[2]}/5 • Work ${x.vals[3]}/5 • Serve ${x.vals[4]}/5</div>`).join("");
+  }
+  document.addEventListener("DOMContentLoaded",renderDrawers); setTimeout(renderDrawers,500);
 })();
 </script>
 </body></html>
