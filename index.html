@@ -1198,6 +1198,366 @@ window.addEventListener("DOMContentLoaded", renderDynamicSteward);
 setTimeout(renderDynamicSteward, 250);
 
 </script>
+
+
+<script id="ashibikhaPulseReminder">
+(function() {
+  const PULSE_KEY = "ashibikha_covenant_pulse_v1";
+  const MORNING_LOG = "ashibikha_reminded_am_v1";
+  const EVENING_LOG = "ashibikha_reminded_pm_v1";
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function getPulse() {
+  try {
+    const k = new Date().toDateString();
+    const p = (typeof S !== "undefined" && S.pulse && S.pulse[k]) ? S.pulse[k] : {};
+    return { date: todayStr(), word: !!p.p1, altar: !!p.p2, disc: !!p.p3 };
+  } catch (e) {}
+  return { date: todayStr(), word: false, altar: false, disc: false };
+})();
+</script>
+<script id="ashibikhaInteractivePulse">
+(function() {
+  const PULSE_KEY = "ashibikha_covenant_pulse_v1";
+  const HISTORY_KEY = "ashibikha_covenant_history_v1";
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function nowTimeStr() {
+    return new Date().toLocaleTimeString("en-KE", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function getPulseState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PULSE_KEY) || "null");
+      if (raw && raw.date === todayStr()) return raw;
+    } catch (e) {}
+    return { date: todayStr(), word: false, wordAt: "", altar: false, altarAt: "", disc: false, discAt: "", sealed: false };
+  }
+
+  function recordDailyCompletion(st) {
+    let hist = [];
+    try { hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) {}
+    const idx = hist.findIndex(h => h.date === st.date);
+    const entry = {
+      date: st.date,
+      word: st.word,
+      wordAt: st.wordAt,
+      altar: st.altar,
+      altarAt: st.altarAt,
+      disc: st.disc,
+      discAt: st.discAt,
+      sealed: st.word && st.altar && st.disc
+    };
+    if (idx >= 0) hist[idx] = entry;
+    else hist.unshift(entry);
+    hist = hist.slice(0, 90);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(hist));
+    return hist.filter(h => h.sealed).length;
+  }
+
+  function savePulseState(st) {
+    st.sealed = !!(st.word && st.altar && st.disc);
+    localStorage.setItem(PULSE_KEY, JSON.stringify(st));
+    recordDailyCompletion(st);
+    renderPulsePills();
+    if (typeof window.saveState === "function") window.saveState();
+  }
+
+  function findPulseNodes() {
+  const t0 = document.getElementById("t0");
+  if (!t0) return [];
+  const defs = [
+    { key: "word", id: "p1", base: "Word Read" },
+    { key: "altar", id: "p2", base: "Family Altar" },
+    { key: "disc", id: "p3", base: "Disciplined" }
+  ];
+  const found = [];
+  defs.forEach(d => {
+    const el = document.getElementById(d.id) || Array.from(t0.querySelectorAll(".pbtn, div, span, button")).find(
+      n => n.textContent.trim().endsWith(d.base)
+    );
+    if (el) found.push({ key: d.key, base: d.base, labelEl: el, box: el });
+  });
+  return found;
+}
+
+  function renderPulsePills() {
+    const st = getPulseState();
+    const items = findPulseNodes();
+    items.forEach(item => {
+      const active = !!st[item.key];
+      const box = item.box;
+      box.style.cursor = "pointer";
+      box.style.transition = "all 0.2s ease";
+      box.style.borderRadius = "9px";
+      box.style.padding = "4px 6px";
+      box.style.border = active ? "1.5px solid #163828" : "1.5px solid #dcd6c8";
+
+      // Show clear tick mark when active
+      item.labelEl.textContent = (active ? "✓ " : "○ ") + item.base;
+
+      if (active) {
+        box.style.background = "#163828";
+        box.style.color = "#ffffff";
+      } else {
+        box.style.background = "#F5F2EA";
+        box.style.color = "#1e2923";
+      }
+
+      if (!box.dataset.pulseBound) {
+        box.dataset.pulseBound = "1";
+        box.addEventListener("click", function(e) {
+          e.stopPropagation();
+          const cur = getPulseState();
+          cur[item.key] = !cur[item.key];
+          cur[item.key + "At"] = cur[item.key] ? nowTimeStr() : "";
+          savePulseState(cur);
+        });
+      }
+    });
+
+    // Update header with live completion count & streak
+    const t0 = document.getElementById("t0");
+    if (t0) {
+      const hdr = t0.querySelector(".pillar-box h4") || Array.from(t0.querySelectorAll("h4, div, span")).find(
+    n => { const t = n.textContent.toUpperCase(); return t.includes("COVENANT PULSE") || t.includes("FAMILY PILLARS") || t.includes("DAY SEALED"); }
+  );
+      if (hdr) {
+        let hist = [];
+        try { hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) {}
+        const sealedDays = hist.filter(h => h.sealed).length;
+        const count = [st.word, st.altar, st.disc].filter(Boolean).length;
+        const bell = document.getElementById("pulseBellBtn");
+        const titleText = count === 3
+          ? `🔥 DAY SEALED (3/3) • ${sealedDays}d Streak`
+          : `COVENANT PULSE (${count}/3) • ${sealedDays}d`;
+        if (bell) {
+          if (hdr.firstChild && hdr.firstChild.nodeType === 3) { hdr.firstChild.nodeValue = titleText + " "; } else { hdr.insertBefore(document.createTextNode(titleText + " "), bell); }
+        } else {
+          hdr.textContent = titleText;
+        }
+      }
+    }
+  }
+
+  // Also auto-tick "Word Read" when user checks "I have read the full chapter" in Word tab
+  document.addEventListener("change", function(e) {
+    if (e.target && e.target.type === "checkbox" && e.target.checked) {
+      const lbl = (e.target.parentElement ? e.target.parentElement.textContent : "").toLowerCase();
+      if (lbl.includes("read the full chapter")) {
+        const cur = getPulseState();
+        if (!cur.word) {
+          cur.word = true;
+          cur.wordAt = nowTimeStr();
+          savePulseState(cur);
+        }
+      }
+    }
+  });
+
+  // Sync pulse & history across both phones
+  const origStringify = JSON.stringify;
+  JSON.stringify = function(val) {
+    if (val && typeof val === "object" && !Array.isArray(val) && val._ashibikhaExtra) {
+      try {
+        val._ashibikhaExtra[PULSE_KEY] = localStorage.getItem(PULSE_KEY);
+        val._ashibikhaExtra[HISTORY_KEY] = localStorage.getItem(HISTORY_KEY);
+      } catch (e) {}
+    }
+    return origStringify.apply(this, arguments);
+  };
+  const origParse = JSON.parse;
+  JSON.parse = function(text) {
+    const res = origParse.apply(this, arguments);
+    if (res && res._ashibikhaExtra) {
+      if (res._ashibikhaExtra[PULSE_KEY]) localStorage.setItem(PULSE_KEY, res._ashibikhaExtra[PULSE_KEY]);
+      if (res._ashibikhaExtra[HISTORY_KEY]) localStorage.setItem(HISTORY_KEY, res._ashibikhaExtra[HISTORY_KEY]);
+      setTimeout(renderPulsePills, 80);
+    }
+    return res;
+  };
+
+  window.addEventListener("DOMContentLoaded", renderPulsePills);
+  setTimeout(renderPulsePills, 250);
+  setTimeout(renderPulsePills, 900);
+})();
+</script>
+<script id="ashibikhaLockFitSync">
+(function() {
+  const LOCKED_PHOTO = "couple.jpg?v=1796155277";
+  const SYNC_TOPIC = "ashibikha-covenant-2026";
+  const SYNC_KEYS = [
+    "ashibikha_dynamic_wealth_v1",
+    "ashibikha_available_assets_v1",
+    "ashibikha_dynamic_assets_v2",
+    "ashibikha_growth_v2",
+    "ashibikha_child_letters",
+    "ashibikha_covenant_pulse_v1",
+    "ashibikha_covenant_history_v1"
+  ];
+
+  // 1. LOCK COUPLE PHOTO (honors user's custom picked photo if saved, otherwise locks LOCKED_PHOTO)
+  function enforceCouplePhoto() {
+    const custom = localStorage.getItem("ashibikha_locked_avatar_v1");
+    document.querySelectorAll("img").forEach(img => {
+      if (img.src && (img.src.includes("couple.jpg?v=1796155277") || img.closest("header") || img.width <= 64)) {
+        const target = custom || LOCKED_PHOTO;
+        if (!img.src.endsWith(target)) img.src = target;
+        img.style.objectFit = "cover";
+      }
+    });
+  }
+
+  // Watch file inputs so if you ever pick a new photo in-app, it locks permanently
+  document.addEventListener("change", function(e) {
+    if (e.target && e.target.type === "file" && e.target.files && e.target.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        if (ev.target && ev.target.result) {
+          try { localStorage.setItem("ashibikha_locked_avatar_v1", ev.target.result); } catch (err) {}
+          setTimeout(enforceCouplePhoto, 100);
+        }
+      };
+      reader.readAsDataURL(e.target.files[0]);
+    }
+  });
+
+  // 2. DYNAMIC RUNTIME VIEWPORT FITTER FOR ZERO-SCROLL HOME (#t0)
+  function fitHomeToScreen() {
+    const t0 = document.getElementById("t0");
+    if (!t0 || getComputedStyle(t0).display === "none") return;
+
+    const nav = document.querySelector("nav, .bottom-nav, [class*='nav']");
+    const navH = nav ? nav.offsetHeight : 64;
+    const topOffset = t0.getBoundingClientRect().top;
+    const availH = window.innerHeight - topOffset - navH - 8;
+
+    // Tighten children spacing dynamically until #t0 fits 100% inside availH
+    const blocks = Array.from(t0.children);
+    blocks.forEach((el, idx) => {
+      el.style.marginTop = "0px";
+      el.style.marginBottom = (idx === blocks.length - 1) ? "0px" : "6px";
+    });
+
+    if (t0.scrollHeight > availH) {
+      blocks.forEach((el, idx) => {
+        el.style.marginBottom = (idx === blocks.length - 1) ? "0px" : "4px";
+        el.style.paddingTop = "7px";
+        el.style.paddingBottom = "7px";
+      });
+      t0.querySelectorAll("p").forEach(p => {
+        p.style.margin = "2px 0 4px 0";
+        p.style.lineHeight = "1.2";
+      });
+      t0.querySelectorAll("[style*='grid-template-columns'] > div, .grid > div, .card").forEach(c => {
+        c.style.paddingTop = "6px";
+        c.style.paddingBottom = "6px";
+      });
+    }
+  }
+
+  // 3. DIRECT TWO-PHONE LIVE SYNC ENGINE (ntfy.sh)
+  let isApplyingRemote = false;
+  const DEVICE_ID = localStorage.getItem("ashibikha_dev_id") || ("dev_" + Math.random().toString(36).slice(2, 9));
+  localStorage.setItem("ashibikha_dev_id", DEVICE_ID);
+
+  window.pushAllModulesToSpouse = async function(silent) {
+    if (isApplyingRemote) return;
+    const payload = {};
+    SYNC_KEYS.forEach(k => {
+      const v = localStorage.getItem(k);
+      if (v) payload[k] = v;
+    });
+    try {
+      await fetch("https://ntfy.sh" + SYNC_TOPIC, {
+        method: "POST",
+        headers: { "Title": "AshibikhaSync", "Tags": "family" },
+        body: JSON.stringify({ sender: DEVICE_ID, ts: Date.now(), modules: payload })
+      });
+      if (!silent) {
+        const pill = Array.from(document.querySelectorAll("span, div, button")).find(el => el.textContent.includes("Live Sync"));
+        if (pill) {
+          const orig = pill.innerHTML;
+          pill.innerHTML = "☁️ Synced ✓";
+          setTimeout(() => { pill.innerHTML = orig; }, 1800);
+        }
+      }
+    } catch (e) {}
+  };
+
+  function applyRemoteModules(msgText) {
+    try {
+      const data = JSON.parse(msgText);
+      const inner = data.message ? JSON.parse(data.message) : data;
+      if (!inner || !inner.modules || inner.sender === DEVICE_ID) return;
+      isApplyingRemote = true;
+      let updated = false;
+      SYNC_KEYS.forEach(k => {
+        if (inner.modules[k] && localStorage.getItem(k) !== inner.modules[k]) {
+          localStorage.setItem(k, inner.modules[k]);
+          updated = true;
+        }
+      });
+      if (updated) {
+        if (typeof window.renderAllDynamicHubs === "function") window.renderAllDynamicHubs();
+        if (typeof window.renderGrowthCard === "function") window.renderGrowthCard();
+        if (typeof window.renderChildLetters === "function") window.renderChildLetters();
+      }
+    } catch (e) {}
+    finally { isApplyingRemote = false; }
+  }
+
+  // Catch-up poll + real-time SSE stream for Naomi's updates
+  async function startTwoPhoneSync() {
+    try {
+      const res = await fetch("https://ntfy.sh" + SYNC_TOPIC + "/json?poll=1&since=24h");
+      const txt = await res.text();
+      txt.trim().split("\n").forEach(line => { if (line) applyRemoteModules(line); });
+    } catch (e) {}
+
+    try {
+      const es = new EventSource("https://ntfy.sh" + SYNC_TOPIC + "/sse");
+      es.onmessage = function(ev) { if (ev && ev.data) applyRemoteModules(ev.data); };
+    } catch (e) {}
+  }
+
+  // Hook into saveState so every edit pushes immediately to Naomi's phone
+  const origSave = window.saveState;
+  window.saveState = function() {
+    if (typeof origSave === "function") origSave.apply(this, arguments);
+    window.pushAllModulesToSpouse(true);
+  };
+
+  // Make the top "Live Sync" pill clickable for instant manual sync anytime
+  function bindLiveSyncPill() {
+    const pill = Array.from(document.querySelectorAll("span, div, button")).find(
+      el => el.children.length === 0 && el.textContent.includes("Live Sync")
+    );
+    if (pill && !pill.dataset.syncBound) {
+      pill.dataset.syncBound = "1";
+      pill.style.cursor = "pointer";
+      pill.addEventListener("click", () => window.pushAllModulesToSpouse(false));
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    enforceCouplePhoto();
+    fitHomeToScreen();
+    bindLiveSyncPill();
+    startTwoPhoneSync();
+  });
+  window.addEventListener("resize", fitHomeToScreen);
+  setTimeout(() => { enforceCouplePhoto(); fitHomeToScreen(); bindLiveSyncPill(); }, 250);
+  setTimeout(() => { enforceCouplePhoto(); fitHomeToScreen(); }, 800);
+})();
+</script>
+
 <script id="ashibikhaAvatarPersist">
 (function(){
   const KEY = "ashibikha_custom_av";
