@@ -88,6 +88,15 @@ textarea{min-height:80px}
   #t0 .pulse-row { gap: 6px !important; margin-top: 0 !important; }
   #t0 .pbtn { padding: 6px 4px !important; font-size: 11px !important; line-height: 1.2 !important; }
 </style>
+<style id="ashibikhaCompactHome">
+#t0 { padding-top: 4px !important; padding-bottom: 4px !important; }
+#t0 .hero-card, #t0 [class*="hero"], #t0 [class*="covenant"] { margin-top: 6px !important; margin-bottom: 8px !important; padding: 12px 14px !important; }
+#t0 .grid-2, #t0 [class*="grid"] { gap: 7px !important; margin-bottom: 8px !important; }
+#t0 .pillar-box { padding: 10px 12px !important; margin-bottom: 0 !important; }
+#t0 .pillar-box h4 { margin-bottom: 6px !important; }
+#t0 .pulse-row { margin-top: 6px !important; padding-top: 6px !important; }
+#t0 .pbtn { padding: 6px 4px !important; }
+</style>
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796155277" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
@@ -276,26 +285,60 @@ textarea{min-height:80px}
 </div><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label style="margin:0">Generational Records &amp; Journal</label><span class="sm" id="recCap">IndexedDB Active</span></div><input id="jSearch" oninput="rj()" placeholder="Search records, Bible books, prayers..." style="width:100%;padding:9px;border-radius:9px;border:1px solid #C5D4CE;margin-bottom:8px;font-size:.88rem"><div id="jl"></div></div></div>
 </div><nav class="nav"><button class="tab active" onclick="goTab('t0',0)"><i>&#127968;</i>Home</button><button class="tab" onclick="goTab('t1',1)"><i>&#128214;</i>Word</button><button class="tab" onclick="goTab('t2',2)"><i>&#128176;</i>Steward</button><button class="tab" onclick="goTab('t3',3)"><i>&#127959;</i>Assets</button><button class="tab" onclick="goTab('t4',4)"><i>&#128220;</i>Legacy</button></nav>
 
+
 <script id="ashibikhaAvatarPersist">
 (function(){
   const KEY = "ashibikha_custom_av";
   function applySavedAvatar() {
-    const saved = (typeof S !== "undefined" && S.av) || localStorage.getItem(KEY);
-    const img = document.getElementById("avImg");
-    if (saved && img && img.src !== saved) img.src = saved;
-  }
-  const origSet = window.setAvatar;
-  window.setAvatar = function(e) {
-    if (typeof origSet === "function") origSet(e);
-    setTimeout(() => {
+    try {
+      const saved = localStorage.getItem(KEY) || (typeof S !== "undefined" && S.av);
       const img = document.getElementById("avImg");
-      if (img && img.src && img.src.startsWith("data:image")) {
-        try { localStorage.setItem(KEY, img.src); } catch (err) {}
-      }
-    }, 300);
+      if (saved && img && img.src !== saved) img.src = saved;
+    } catch (e) {}
+  }
+  function saveCompressed(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const temp = new Image();
+      temp.onload = function() {
+        const size = 256;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const minSide = Math.min(temp.width, temp.height);
+        const sx = (temp.width - minSide) / 2;
+        const sy = (temp.height - minSide) / 2;
+        ctx.drawImage(temp, sx, sy, minSide, minSide, 0, 0, size, size);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        try { localStorage.setItem(KEY, dataUrl); } catch (e) {}
+        const img = document.getElementById("avImg");
+        if (img) img.src = dataUrl;
+        if (typeof S !== "undefined") {
+          S.av = dataUrl;
+          if (typeof save === "function") save();
+          if (typeof pushCloud === "function") pushCloud(false);
+        }
+      };
+      temp.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  window.setAvatar = function(e) {
+    const file = e && e.target && e.target.files && e.target.files[0];
+    if (file) saveCompressed(file);
   };
-  document.addEventListener("DOMContentLoaded", applySavedAvatar);
-  setTimeout(applySavedAvatar, 200);
+  document.addEventListener("DOMContentLoaded", () => {
+    applySavedAvatar();
+    const inp = document.getElementById("avIn");
+    if (inp) inp.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) saveCompressed(file);
+    });
+  });
+  setTimeout(applySavedAvatar, 150);
+  setTimeout(applySavedAvatar, 800);
 })();
 </script>
 </body></html>
