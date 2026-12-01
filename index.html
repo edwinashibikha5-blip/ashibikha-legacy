@@ -68,44 +68,53 @@ textarea{min-height:80px}
 
 
 
+
 <style id="homeCleanBalance">
+  body:has(#t0.active), body:has(#t0[style*="display: block"]), body:has(#t0:not([style*="display: none"])) {
+    overflow-x: hidden;
+  }
   #t0 {
+    max-height: calc(100dvh - 114px) !important;
+    overflow: hidden !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
   }
   #t0 > div:first-child, #t0 .greeting, #t0 header {
-    margin-bottom: 6px !important;
+    margin-bottom: 4px !important;
   }
   #t0 h1, #t0 h2 {
-    font-size: 18px !important;
-    margin-bottom: 1px !important;
+    font-size: 17px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 0 !important;
   }
   #t0 .hero, #t0 [class*="banner"], #t0 [style*="linear-gradient"] {
-    padding: 10px 13px !important;
-    margin-bottom: 7px !important;
-  }
-  #t0 .hero p, #t0 [style*="linear-gradient"] p {
-    margin: 3px 0 6px !important;
-    font-size: 12.5px !important;
-    line-height: 1.25 !important;
-  }
-  #t0 .hero button, #t0 [style*="linear-gradient"] button {
-    padding: 5px 12px !important;
-    font-size: 11.5px !important;
-  }
-  #t0 [style*="grid-template-columns"] {
-    gap: 6px !important;
-    margin-bottom: 7px !important;
-  }
-  #t0 [style*="grid-template-columns"] > div {
-    padding: 6px 9px !important;
-  }
-  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] {
-    padding: 8px 11px !important;
+    padding: 9px 12px !important;
     margin-bottom: 6px !important;
   }
+  #t0 .hero p, #t0 [style*="linear-gradient"] p {
+    margin: 2px 0 5px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+  #t0 .hero button, #t0 [style*="linear-gradient"] button {
+    padding: 4px 11px !important;
+    font-size: 11px !important;
+    margin-top: 2px !important;
+  }
+  #t0 [style*="grid-template-columns"] {
+    gap: 5px !important;
+    margin-bottom: 6px !important;
+  }
+  #t0 [style*="grid-template-columns"] > div {
+    padding: 6px 8px !important;
+  }
+  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] {
+    padding: 7px 10px !important;
+    margin-bottom: 5px !important;
+  }
   #t0 [style*="background:#163828"] > div, #t0 [style*="background: #163828"] > div {
-    margin-bottom: 3px !important;
+    margin-bottom: 2px !important;
+    font-size: 12px !important;
   }
 </style>
 </head><body><div class="wrap">
@@ -1141,110 +1150,7 @@ setTimeout(renderDynamicSteward, 250);
   };
 })();
 </script>
-<script id="ashibikhaInteractivePulse">
-(function() {
-  const PULSE_KEY = "ashibikha_covenant_pulse_v1";
 
-  function todayStr() {
-    return new Date().toISOString().slice(0, 10);
-  }
-
-  function getPulseState() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(PULSE_KEY) || "null");
-      if (raw && raw.date === todayStr()) return raw;
-    } catch (e) {}
-    return { date: todayStr(), word: false, altar: false, disc: false };
-  }
-
-  function savePulseState(st) {
-    localStorage.setItem(PULSE_KEY, JSON.stringify(st));
-    renderPulsePills();
-    if (typeof window.saveState === "function") window.saveState();
-  }
-
-  function findPulseNodes() {
-    const t0 = document.getElementById("t0");
-    if (!t0) return [];
-    const labels = ["Word Read", "Family Altar", "Disciplined"];
-    const found = [];
-    labels.forEach(lbl => {
-      const el = Array.from(t0.querySelectorAll("div, span, button")).find(
-        n => n.children.length === 0 && n.textContent.trim() === lbl
-      );
-      if (el) found.push({ key: lbl === "Word Read" ? "word" : lbl === "Family Altar" ? "altar" : "disc", label: lbl, node: el.parentElement || el });
-    });
-    return found;
-  }
-
-  function renderPulsePills() {
-    const st = getPulseState();
-    const items = findPulseNodes();
-    items.forEach(item => {
-      const active = !!st[item.key];
-      const box = item.node;
-      box.style.cursor = "pointer";
-      box.style.transition = "all 0.2s ease";
-      box.style.borderRadius = "10px";
-      box.style.padding = "5px 7px";
-      if (active) {
-        box.style.background = "#163828";
-        box.style.color = "#ffffff";
-        box.style.boxShadow = "0 2px 8px rgba(22,56,40,0.22)";
-      } else {
-        box.style.background = "#F5F2EA";
-        box.style.color = "#1e2923";
-        box.style.boxShadow = "none";
-      }
-      if (!box.dataset.pulseBound) {
-        box.dataset.pulseBound = "1";
-        box.addEventListener("click", function(e) {
-          e.stopPropagation();
-          const cur = getPulseState();
-          cur[item.key] = !cur[item.key];
-          savePulseState(cur);
-        });
-      }
-    });
-
-    // Update header badge if present
-    const t0 = document.getElementById("t0");
-    if (t0) {
-      const hdr = Array.from(t0.querySelectorAll("div, span")).find(
-        n => n.children.length === 0 && n.textContent.toUpperCase().includes("COVENANT PULSE")
-      );
-      if (hdr) {
-        const count = [st.word, st.altar, st.disc].filter(Boolean).length;
-        hdr.textContent = count === 3
-          ? "🔥 COVENANT SEALED TONIGHT (3/3)"
-          : `TONIGHT'S COVENANT PULSE (${count}/3)`;
-      }
-    }
-  }
-
-  // Include daily pulse in Spouse Sync automatically
-  const origStringify = JSON.stringify;
-  JSON.stringify = function(val) {
-    if (val && typeof val === "object" && !Array.isArray(val) && val._ashibikhaExtra) {
-      try { val._ashibikhaExtra[PULSE_KEY] = localStorage.getItem(PULSE_KEY); } catch (e) {}
-    }
-    return origStringify.apply(this, arguments);
-  };
-  const origParse = JSON.parse;
-  JSON.parse = function(text) {
-    const res = origParse.apply(this, arguments);
-    if (res && res._ashibikhaExtra && res._ashibikhaExtra[PULSE_KEY]) {
-      localStorage.setItem(PULSE_KEY, res._ashibikhaExtra[PULSE_KEY]);
-      setTimeout(renderPulsePills, 80);
-    }
-    return res;
-  };
-
-  window.addEventListener("DOMContentLoaded", renderPulsePills);
-  setTimeout(renderPulsePills, 250);
-  setTimeout(renderPulsePills, 900);
-})();
-</script>
 
 <script id="ashibikhaPulseReminder">
 (function() {
@@ -1350,6 +1256,175 @@ setTimeout(renderDynamicSteward, 250);
   window.addEventListener("DOMContentLoaded", () => setTimeout(checkSmartReminders, 600));
   setInterval(checkSmartReminders, 60000);
   document.addEventListener("click", () => setTimeout(checkSmartReminders, 150));
+})();
+</script>
+<script id="ashibikhaInteractivePulse">
+(function() {
+  const PULSE_KEY = "ashibikha_covenant_pulse_v1";
+  const HISTORY_KEY = "ashibikha_covenant_history_v1";
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function nowTimeStr() {
+    return new Date().toLocaleTimeString("en-KE", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function getPulseState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PULSE_KEY) || "null");
+      if (raw && raw.date === todayStr()) return raw;
+    } catch (e) {}
+    return { date: todayStr(), word: false, wordAt: "", altar: false, altarAt: "", disc: false, discAt: "", sealed: false };
+  }
+
+  function recordDailyCompletion(st) {
+    let hist = [];
+    try { hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) {}
+    const idx = hist.findIndex(h => h.date === st.date);
+    const entry = {
+      date: st.date,
+      word: st.word,
+      wordAt: st.wordAt,
+      altar: st.altar,
+      altarAt: st.altarAt,
+      disc: st.disc,
+      discAt: st.discAt,
+      sealed: st.word && st.altar && st.disc
+    };
+    if (idx >= 0) hist[idx] = entry;
+    else hist.unshift(entry);
+    hist = hist.slice(0, 90);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(hist));
+    return hist.filter(h => h.sealed).length;
+  }
+
+  function savePulseState(st) {
+    st.sealed = !!(st.word && st.altar && st.disc);
+    localStorage.setItem(PULSE_KEY, JSON.stringify(st));
+    recordDailyCompletion(st);
+    renderPulsePills();
+    if (typeof window.saveState === "function") window.saveState();
+  }
+
+  function findPulseNodes() {
+    const t0 = document.getElementById("t0");
+    if (!t0) return [];
+    const defs = [
+      { key: "word", base: "Word Read" },
+      { key: "altar", base: "Family Altar" },
+      { key: "disc", base: "Disciplined" }
+    ];
+    const found = [];
+    defs.forEach(d => {
+      const el = Array.from(t0.querySelectorAll("div, span, button")).find(
+        n => n.children.length === 0 && (n.textContent.trim() === d.base || n.textContent.trim().endsWith(d.base))
+      );
+      if (el) found.push({ key: d.key, base: d.base, labelEl: el, box: el.parentElement || el });
+    });
+    return found;
+  }
+
+  function renderPulsePills() {
+    const st = getPulseState();
+    const items = findPulseNodes();
+    items.forEach(item => {
+      const active = !!st[item.key];
+      const box = item.box;
+      box.style.cursor = "pointer";
+      box.style.transition = "all 0.2s ease";
+      box.style.borderRadius = "9px";
+      box.style.padding = "4px 6px";
+      box.style.border = active ? "1.5px solid #163828" : "1.5px solid #dcd6c8";
+
+      // Show clear tick mark when active
+      item.labelEl.textContent = (active ? "✓ " : "○ ") + item.base;
+
+      if (active) {
+        box.style.background = "#163828";
+        box.style.color = "#ffffff";
+      } else {
+        box.style.background = "#F5F2EA";
+        box.style.color = "#1e2923";
+      }
+
+      if (!box.dataset.pulseBound) {
+        box.dataset.pulseBound = "1";
+        box.addEventListener("click", function(e) {
+          e.stopPropagation();
+          const cur = getPulseState();
+          cur[item.key] = !cur[item.key];
+          cur[item.key + "At"] = cur[item.key] ? nowTimeStr() : "";
+          savePulseState(cur);
+        });
+      }
+    });
+
+    // Update header with live completion count & streak
+    const t0 = document.getElementById("t0");
+    if (t0) {
+      const hdr = Array.from(t0.querySelectorAll("div, span")).find(
+        n => n.children.length === 0 && n.textContent.toUpperCase().includes("COVENANT")
+      );
+      if (hdr) {
+        let hist = [];
+        try { hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) {}
+        const sealedDays = hist.filter(h => h.sealed).length;
+        const count = [st.word, st.altar, st.disc].filter(Boolean).length;
+        const bell = document.getElementById("pulseBellBtn");
+        const titleText = count === 3
+          ? `🔥 DAY SEALED (3/3) • ${sealedDays}d Streak`
+          : `COVENANT PULSE (${count}/3) • ${sealedDays}d`;
+        if (bell) {
+          hdr.childNodes[0].textContent = titleText + " ";
+        } else {
+          hdr.textContent = titleText;
+        }
+      }
+    }
+  }
+
+  // Also auto-tick "Word Read" when user checks "I have read the full chapter" in Word tab
+  document.addEventListener("change", function(e) {
+    if (e.target && e.target.type === "checkbox" && e.target.checked) {
+      const lbl = (e.target.parentElement ? e.target.parentElement.textContent : "").toLowerCase();
+      if (lbl.includes("read the full chapter")) {
+        const cur = getPulseState();
+        if (!cur.word) {
+          cur.word = true;
+          cur.wordAt = nowTimeStr();
+          savePulseState(cur);
+        }
+      }
+    }
+  });
+
+  // Sync pulse & history across both phones
+  const origStringify = JSON.stringify;
+  JSON.stringify = function(val) {
+    if (val && typeof val === "object" && !Array.isArray(val) && val._ashibikhaExtra) {
+      try {
+        val._ashibikhaExtra[PULSE_KEY] = localStorage.getItem(PULSE_KEY);
+        val._ashibikhaExtra[HISTORY_KEY] = localStorage.getItem(HISTORY_KEY);
+      } catch (e) {}
+    }
+    return origStringify.apply(this, arguments);
+  };
+  const origParse = JSON.parse;
+  JSON.parse = function(text) {
+    const res = origParse.apply(this, arguments);
+    if (res && res._ashibikhaExtra) {
+      if (res._ashibikhaExtra[PULSE_KEY]) localStorage.setItem(PULSE_KEY, res._ashibikhaExtra[PULSE_KEY]);
+      if (res._ashibikhaExtra[HISTORY_KEY]) localStorage.setItem(HISTORY_KEY, res._ashibikhaExtra[HISTORY_KEY]);
+      setTimeout(renderPulsePills, 80);
+    }
+    return res;
+  };
+
+  window.addEventListener("DOMContentLoaded", renderPulsePills);
+  setTimeout(renderPulsePills, 250);
+  setTimeout(renderPulsePills, 900);
 })();
 </script>
 </body></html>
