@@ -71,49 +71,9 @@ textarea{min-height:80px}
 
 
 
-<style id="homeCleanBalance">
-  #t0 * {
-    margin-top: 0 !important;
-  }
-  #t0 > div, #t0 > section {
-    margin-bottom: 6px !important;
-  }
-  #t0 h1, #t0 h2 {
-    font-size: 17px !important;
-    line-height: 1.15 !important;
-    margin-bottom: 1px !important;
-  }
-  #t0 [style*="linear-gradient"], #t0 .hero {
-    padding: 9px 13px !important;
-    margin-bottom: 7px !important;
-  }
-  #t0 [style*="linear-gradient"] p, #t0 .hero p {
-    margin: 3px 0 6px !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-  }
-  #t0 [style*="linear-gradient"] button, #t0 .hero button {
-    padding: 4px 11px !important;
-    font-size: 11px !important;
-  }
-  #t0 [style*="grid-template-columns"] {
-    gap: 6px !important;
-    margin-bottom: 7px !important;
-  }
-  #t0 [style*="grid-template-columns"] > div {
-    padding: 6px 9px !important;
-  }
-  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] {
-    padding: 7px 11px !important;
-    margin-bottom: 6px !important;
-  }
-  #t0 [style*="background:#163828"] > div, #t0 [style*="background: #163828"] > div {
-    margin-bottom: 2px !important;
-    font-size: 12px !important;
-  }
-</style>
+
 </head><body><div class="wrap">
-<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150410" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
+<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150620" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
   <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><button class="hero-btn" onclick="goTab('t1',1)">Reflect &amp; Pray Together</button></div>
   <div class="grid2">
@@ -1074,76 +1034,6 @@ function renderDynamicSteward() {
 window.addEventListener("DOMContentLoaded", renderDynamicSteward);
 setTimeout(renderDynamicSteward, 250);
 
-</script><script id="ashibikhaFullSyncBridge">
-(function() {
-  const EXTRA_KEYS = [
-    "ashibikha_dynamic_wealth_v1",
-    "ashibikha_available_assets_v1",
-    "ashibikha_dynamic_assets_v2",
-    "ashibikha_growth_v2",
-    "ashibikha_child_letters"
-  ];
-
-  function packExtraModules() {
-    const out = {};
-    EXTRA_KEYS.forEach(k => {
-      const v = localStorage.getItem(k);
-      if (v) out[k] = v;
-    });
-    return out;
-  }
-
-  function applyExtraModules(extra) {
-    if (!extra || typeof extra !== "object") return;
-    let changed = false;
-    EXTRA_KEYS.forEach(k => {
-      if (extra[k] && localStorage.getItem(k) !== extra[k]) {
-        localStorage.setItem(k, extra[k]);
-        changed = true;
-      }
-    });
-    if (changed) {
-      if (typeof window.renderAllDynamicHubs === "function") window.renderAllDynamicHubs();
-      if (typeof window.renderGrowthCard === "function") window.renderGrowthCard();
-      if (typeof window.renderChildLetters === "function") window.renderChildLetters();
-    }
-  }
-
-  // Intercept JSON.stringify during ntfy sync pushes so extra modules ride along automatically
-  const origStringify = JSON.stringify;
-  JSON.stringify = function(val) {
-    if (val && typeof val === "object" && !Array.isArray(val) && (val.entries || val.notes || val.pillars || val.syncId || val.sender)) {
-      try {
-        val._ashibikhaExtra = packExtraModules();
-      } catch (e) {}
-    }
-    return origStringify.apply(this, arguments);
-  };
-
-  // Intercept JSON.parse when incoming ntfy sync messages arrive from Naomi's phone
-  const origParse = JSON.parse;
-  JSON.parse = function(text) {
-    const res = origParse.apply(this, arguments);
-    if (res && typeof res === "object" && res._ashibikhaExtra) {
-      setTimeout(() => applyExtraModules(res._ashibikhaExtra), 50);
-    }
-    return res;
-  };
-
-  // Also clear stale localStorage custom avatar if user wants the new couple.jpg?v=1796150410 default
-  window.resetToRepoCouplePhoto = function() {
-    Object.keys(localStorage).forEach(k => {
-      if (k.toLowerCase().includes("avatar") || k.toLowerCase().includes("photo")) {
-        localStorage.removeItem(k);
-      }
-    });
-    document.querySelectorAll("img").forEach(img => {
-      if (img.src && img.src.includes("couple.jpg?v=1796150410")) {
-        img.src = "couple.jpg?v=1796150410?v=" + Date.now();
-      }
-    });
-  };
-})();
 </script>
 
 
@@ -1420,6 +1310,175 @@ setTimeout(renderDynamicSteward, 250);
   window.addEventListener("DOMContentLoaded", renderPulsePills);
   setTimeout(renderPulsePills, 250);
   setTimeout(renderPulsePills, 900);
+})();
+</script>
+<script id="ashibikhaLockFitSync">
+(function() {
+  const LOCKED_PHOTO = "couple.jpg?v=1796150620";
+  const SYNC_TOPIC = "ashibikha-covenant-2026";
+  const SYNC_KEYS = [
+    "ashibikha_dynamic_wealth_v1",
+    "ashibikha_available_assets_v1",
+    "ashibikha_dynamic_assets_v2",
+    "ashibikha_growth_v2",
+    "ashibikha_child_letters",
+    "ashibikha_covenant_pulse_v1",
+    "ashibikha_covenant_history_v1"
+  ];
+
+  // 1. LOCK COUPLE PHOTO (honors user's custom picked photo if saved, otherwise locks LOCKED_PHOTO)
+  function enforceCouplePhoto() {
+    const custom = localStorage.getItem("ashibikha_locked_avatar_v1");
+    document.querySelectorAll("img").forEach(img => {
+      if (img.src && (img.src.includes("couple.jpg") || img.closest("header") || img.width <= 64)) {
+        const target = custom || LOCKED_PHOTO;
+        if (!img.src.endsWith(target)) img.src = target;
+        img.style.objectFit = "cover";
+      }
+    });
+  }
+
+  // Watch file inputs so if you ever pick a new photo in-app, it locks permanently
+  document.addEventListener("change", function(e) {
+    if (e.target && e.target.type === "file" && e.target.files && e.target.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        if (ev.target && ev.target.result) {
+          try { localStorage.setItem("ashibikha_locked_avatar_v1", ev.target.result); } catch (err) {}
+          setTimeout(enforceCouplePhoto, 100);
+        }
+      };
+      reader.readAsDataURL(e.target.files[0]);
+    }
+  });
+
+  // 2. DYNAMIC RUNTIME VIEWPORT FITTER FOR ZERO-SCROLL HOME (#t0)
+  function fitHomeToScreen() {
+    const t0 = document.getElementById("t0");
+    if (!t0 || getComputedStyle(t0).display === "none") return;
+
+    const nav = document.querySelector("nav, .bottom-nav, [class*='nav']");
+    const navH = nav ? nav.offsetHeight : 64;
+    const topOffset = t0.getBoundingClientRect().top;
+    const availH = window.innerHeight - topOffset - navH - 8;
+
+    // Tighten children spacing dynamically until #t0 fits 100% inside availH
+    const blocks = Array.from(t0.children);
+    blocks.forEach((el, idx) => {
+      el.style.marginTop = "0px";
+      el.style.marginBottom = (idx === blocks.length - 1) ? "0px" : "6px";
+    });
+
+    if (t0.scrollHeight > availH) {
+      blocks.forEach((el, idx) => {
+        el.style.marginBottom = (idx === blocks.length - 1) ? "0px" : "4px";
+        el.style.paddingTop = "7px";
+        el.style.paddingBottom = "7px";
+      });
+      t0.querySelectorAll("p").forEach(p => {
+        p.style.margin = "2px 0 4px 0";
+        p.style.lineHeight = "1.2";
+      });
+      t0.querySelectorAll("[style*='grid-template-columns'] > div, .grid > div, .card").forEach(c => {
+        c.style.paddingTop = "6px";
+        c.style.paddingBottom = "6px";
+      });
+    }
+  }
+
+  // 3. DIRECT TWO-PHONE LIVE SYNC ENGINE (ntfy.sh)
+  let isApplyingRemote = false;
+  const DEVICE_ID = localStorage.getItem("ashibikha_dev_id") || ("dev_" + Math.random().toString(36).slice(2, 9));
+  localStorage.setItem("ashibikha_dev_id", DEVICE_ID);
+
+  window.pushAllModulesToSpouse = async function(silent) {
+    if (isApplyingRemote) return;
+    const payload = {};
+    SYNC_KEYS.forEach(k => {
+      const v = localStorage.getItem(k);
+      if (v) payload[k] = v;
+    });
+    try {
+      await fetch("https://ntfy.sh" + SYNC_TOPIC, {
+        method: "POST",
+        headers: { "Title": "AshibikhaSync", "Tags": "family" },
+        body: JSON.stringify({ sender: DEVICE_ID, ts: Date.now(), modules: payload })
+      });
+      if (!silent) {
+        const pill = Array.from(document.querySelectorAll("span, div, button")).find(el => el.textContent.includes("Live Sync"));
+        if (pill) {
+          const orig = pill.innerHTML;
+          pill.innerHTML = "☁️ Synced ✓";
+          setTimeout(() => { pill.innerHTML = orig; }, 1800);
+        }
+      }
+    } catch (e) {}
+  };
+
+  function applyRemoteModules(msgText) {
+    try {
+      const data = JSON.parse(msgText);
+      const inner = data.message ? JSON.parse(data.message) : data;
+      if (!inner || !inner.modules || inner.sender === DEVICE_ID) return;
+      isApplyingRemote = true;
+      let updated = false;
+      SYNC_KEYS.forEach(k => {
+        if (inner.modules[k] && localStorage.getItem(k) !== inner.modules[k]) {
+          localStorage.setItem(k, inner.modules[k]);
+          updated = true;
+        }
+      });
+      if (updated) {
+        if (typeof window.renderAllDynamicHubs === "function") window.renderAllDynamicHubs();
+        if (typeof window.renderGrowthCard === "function") window.renderGrowthCard();
+        if (typeof window.renderChildLetters === "function") window.renderChildLetters();
+      }
+    } catch (e) {}
+    finally { isApplyingRemote = false; }
+  }
+
+  // Catch-up poll + real-time SSE stream for Naomi's updates
+  async function startTwoPhoneSync() {
+    try {
+      const res = await fetch("https://ntfy.sh" + SYNC_TOPIC + "/json?poll=1&since=24h");
+      const txt = await res.text();
+      txt.trim().split("\n").forEach(line => { if (line) applyRemoteModules(line); });
+    } catch (e) {}
+
+    try {
+      const es = new EventSource("https://ntfy.sh" + SYNC_TOPIC + "/sse");
+      es.onmessage = function(ev) { if (ev && ev.data) applyRemoteModules(ev.data); };
+    } catch (e) {}
+  }
+
+  // Hook into saveState so every edit pushes immediately to Naomi's phone
+  const origSave = window.saveState;
+  window.saveState = function() {
+    if (typeof origSave === "function") origSave.apply(this, arguments);
+    window.pushAllModulesToSpouse(true);
+  };
+
+  // Make the top "Live Sync" pill clickable for instant manual sync anytime
+  function bindLiveSyncPill() {
+    const pill = Array.from(document.querySelectorAll("span, div, button")).find(
+      el => el.children.length === 0 && el.textContent.includes("Live Sync")
+    );
+    if (pill && !pill.dataset.syncBound) {
+      pill.dataset.syncBound = "1";
+      pill.style.cursor = "pointer";
+      pill.addEventListener("click", () => window.pushAllModulesToSpouse(false));
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    enforceCouplePhoto();
+    fitHomeToScreen();
+    bindLiveSyncPill();
+    startTwoPhoneSync();
+  });
+  window.addEventListener("resize", fitHomeToScreen);
+  setTimeout(() => { enforceCouplePhoto(); fitHomeToScreen(); bindLiveSyncPill(); }, 250);
+  setTimeout(() => { enforceCouplePhoto(); fitHomeToScreen(); }, 800);
 })();
 </script>
 </body></html>
