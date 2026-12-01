@@ -70,7 +70,7 @@ textarea{min-height:80px}
     <div class="qcard" onclick="goTab('t1',1)"><div class="ic">&#128214;</div><div><b>Daily Word</b><span id="kWord">0 Entries Saved</span></div></div>
     <div class="qcard" onclick="goTab('t2',2)"><div class="ic">&#128176;</div><div><b>Stewardship</b><span>Freedom &amp; Reserve</span></div></div>
     <div class="qcard" onclick="goTab('t3',3)"><div class="ic">&#127968;</div><div><b>Homestead &amp; Hub</b><span id="kDone">0/11 Milestones</span></div></div>
-    <div class="qcard" onclick="goTab('t4',4)"><div class="ic">&#127925;</div><div><b>Ministry</b><span>Roles &amp; Resilience</span></div></div>
+    <div class="qcard" onclick="goTab('t4',4)"><div class="ic">&#127925;</div><div><b>Legacy</b><span>Growth &amp; Generations</span></div></div>
   </div>
   <div class="pillar-box">
     <h4>Our 5 Family Pillars (Edwin &amp; Naomi)</h4>
@@ -106,7 +106,7 @@ textarea{min-height:80px}
   <label>My Study Notes &amp; Takeaway</label>
   <textarea id="tk" placeholder="Write what God spoke to you after reading the full chapter..."></textarea>
   <label>Kingdom Focus</label>
-  <select id="ac"><option>Marriage &amp; Family Covenant</option><option>Generational Stewardship</option><option>Ministry &amp; Team Excellence</option><option>Homestead &amp; Enterprise Vision</option><option>Rest &amp; Gratitude</option></select>
+  <select id="ac"><option>Marriage &amp; Family Covenant</option><option>Generational Stewardship</option><option>Legacy &amp; Team Excellence</option><option>Homestead &amp; Enterprise Vision</option><option>Rest &amp; Gratitude</option></select>
   <div class="chk"><input type="checkbox" id="wp"><span>Shared notes &amp; prayed with Naomi</span></div>
   <button class="btn" onclick="sv()">Save Study Notes to Legacy</button>
 </div>
@@ -123,8 +123,44 @@ textarea{min-height:80px}
   <div class="row" style="margin-bottom:8px"><input id="ordTxt" placeholder="e.g. 5 Uniforms - 50% dep / 10 Bags Cement" style="flex:1;padding:9px;border-radius:9px;border:1px solid #C5D4CE;font-size:.88rem"><button class="btn-s" style="background:#163828;color:#fff" onclick="addLog()">Log</button></div>
   <div id="hubList"></div>
 </div></div>
-<div id="t4" class="scroll-tab hide"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label style="margin:0">3-Pillar Ministry Leads</label><button class="btn-s" onclick="resetSun()">Reset Sunday</button></div>
-  <div style="margin-bottom:8px"><input id="lead1" placeholder="IT &amp; Projection Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE;margin-bottom:6px"><input id="lead2" placeholder="Instruments &amp; Audio Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE;margin-bottom:6px"><input id="lead3" placeholder="Praise &amp; Worship Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE"></div><div class="chk"><input type="checkbox" id="m1" onchange="sc()"><span>IT &amp; Projection Lead Trained</span></div><div class="chk"><input type="checkbox" id="m2" onchange="sc()"><span>Instruments &amp; Audio Lead Trained</span></div><div class="chk"><input type="checkbox" id="m3" onchange="sc()"><span>Praise &amp; Worship Lead Trained</span></div></div><div class="card"><label>30-Min Sunday Pre-Service Standard</label><div class="chk"><input type="checkbox" id="m4" onchange="sc()"><span>Audio Levels &amp; Mic Discipline Checked</span></div><div class="chk"><input type="checkbox" id="m5" onchange="sc()"><span>Projection Slides &amp; Livestream Ready</span></div><div class="chk"><input type="checkbox" id="m6" onchange="sc()"><span>15-Min Pre-Service Team Prayer</span></div></div><div class="card"><label>Real-Time Spouse Sync (Edwin &amp; Naomi)</label>
+<div id="t4" class="scroll-tab hide"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label style="margin:0">3-Pillar Legacy Leads</label><button class="btn-s" onclick="resetSun()">Reset Sunday</button></div>
+  <div style="margin-bottom:8px"><input id="lead1" placeholder="IT &amp; Projection Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE;margin-bottom:6px"><input id="lead2" placeholder="Instruments &amp; Audio Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE;margin-bottom:6px"><input id="lead3" placeholder="Praise &amp; Worship Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE"></div><div class="chk"><input type="checkbox" id="m1" onchange="sc()"><span>IT &amp; Projection Lead Trained</span></div><div class="chk"><input type="checkbox" id="m2" onchange="sc()"><span>Instruments &amp; Audio Lead Trained</span></div><div class="chk"><input type="checkbox" id="m3" onchange="sc()"><span>Praise &amp; Worship Lead Trained</span></div></div><div class="card"><label>30-Min Sunday Pre-Service Standard</label><div class="chk"><input type="checkbox" id="m4" onchange="sc()"><span>Audio Levels &amp; Mic Discipline Checked</span></div><div class="chk"><input type="checkbox" id="m5" onchange="sc()"><span>Projection Slides &amp; Livestream Ready</span></div><div class="chk"><input type="checkbox" id="m6" onchange="sc()"><span>15-Min Pre-Service Team Prayer</span></div></div>
+<div class="card">
+  <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+    <span>🌱 Personal Growth &amp; Mastery (Edwin &amp; Naomi)</span>
+    <button class="btn-sm" onclick="resetGrowthCycle()">New Quarter ↻</button>
+  </div>
+  <p style="font-size:12px;color:#556;margin-bottom:10px;">
+    Becoming who God called us to be—so our lives preach before our words do.
+  </p>
+  <div id="growthChecklist">
+    <label class="chk-row"><input type="checkbox" data-key="gr_edwin_word" onchange="saveState()"> <span><strong>Edwin:</strong> Deepen Scripture, prayer discipline &amp; spiritual leadership</span></label>
+    <label class="chk-row"><input type="checkbox" data-key="gr_edwin_skill" onchange="saveState()"> <span><strong>Edwin:</strong> Sharpen technical, financial &amp; stewardship mastery</span></label>
+    <label class="chk-row"><input type="checkbox" data-key="gr_naomi_craft" onchange="saveState()"> <span><strong>Naomi:</strong> Advance tailoring excellence, design &amp; enterprise leadership</span></label>
+    <label class="chk-row"><input type="checkbox" data-key="gr_naomi_grace" onchange="saveState()"> <span><strong>Naomi:</strong> Nurture peace, wisdom &amp; joyful home culture</span></label>
+    <label class="chk-row"><input type="checkbox" data-key="gr_couple_book" onchange="saveState()"> <span><strong>Together:</strong> Read, learn &amp; review one growth goal every month</span></label>
+    <label class="chk-row"><input type="checkbox" data-key="gr_mentor" onchange="saveState()"> <span><strong>Generosity:</strong> Mentor, encourage &amp; pour into someone coming behind us</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">💌 Letters &amp; Wisdom for Our Children</div>
+  <p style="font-size:12px;color:#556;margin-bottom:10px;">
+    Write prayers, milestones, and life lessons today for your children to read when they grow up.
+  </p>
+  <select id="childLetterAudience" style="width:100%;padding:8px;border-radius:8px;border:1px solid #ccc;margin-bottom:8px;background:#fff;">
+    <option value="To Our Future Children">To Our Future Children</option>
+    For Teenage Years (Wisdom &amp; Identity)</option>
+    <option value="For Adulthood &amp; Marriage">For Adulthood &amp; Marriage</option>
+    <option value="Family Story &amp; Values">Family Story &amp; Values</option>
+  </select>
+  <input id="childLetterTitle" type="text" placeholder="Title (e.g., How God Built Our Home)" style="width:100%;padding:8px;border-radius:8px;border:1px solid #ccc;margin-bottom:8px;">
+  <textarea id="childLetterBody" rows="3" placeholder="Write a blessing, story, or lesson from Edwin &amp; Naomi..." style="width:100%;padding:8px;border-radius:8px;border:1px solid #ccc;margin-bottom:8px;"></textarea>
+  <button class="btn-primary" style="width:100%;" onclick="saveChildLetter()">Seal Letter into Family Legacy ✨</button>
+  <div id="childLettersList" style="margin-top:12px;"></div>
+</div>
+
+<div class="card"><label>Real-Time Spouse Sync (Edwin &amp; Naomi)</label>
   <div class="sm" style="margin-bottom:8px">Enter the exact same secret Family Passcode on both phones for instant live sync:</div>
   <div class="row"><input id="syncCode" placeholder="e.g. ashibikha-covenant-26" style="flex:1;padding:9px;border-radius:9px;border:1px solid #C5D4CE;font-size:.9rem"><button class="btn-s" style="background:#163828;color:#fff" onclick="setSyncCode()">Connect</button></div>
   <div class="row" style="justify-content:space-between;margin-top:8px"><span class="sm" id="syncStat">Offline Mode (Local Only)</span><button class="btn-s" onclick="pushCloud(true)">Push Now &uarr;</button></div>
