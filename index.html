@@ -88,74 +88,6 @@ textarea{min-height:80px}
   #t0 .pulse-row { gap: 6px !important; margin-top: 0 !important; }
   #t0 .pbtn { padding: 6px 4px !important; font-size: 11px !important; line-height: 1.2 !important; }
 </style>
-
-<style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;height:100dvh;min-height:100dvh;background:#F5F2EA;color:#132638}
-.wrap{height:100dvh;display:flex;flex-direction:column;justify-content:space-between;padding:10px 14px 66px;width:100%}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:#163828}
-.cross-ic{width:28px;height:28px;border-radius:8px;background:#163828;display:flex;align-items:center;justify-content:center;color:#FBBF24;font-weight:900;font-size:1rem}
-.row{display:flex;gap:6px;align-items:center}
-.pill{background:#E1EDE5;color:#163828;padding:5px 10px;border-radius:99px;font-size:.75rem;font-weight:700;border:none}
-.pill-dark{background:#163828;color:#FEF3C7}
-#t0{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden}
-.greet{margin-bottom:2px}
-.greet h2{margin:0;font-size:1.2rem;color:#132638}
-.greet p{margin:2px 0 0;font-size:.8rem;color:#4A6B5D;font-weight:500}
-.hero{position:relative;overflow:hidden;border-radius:18px;padding:14px 16px;color:#FFFDF9;background:linear-gradient(135deg,#163828 0%,#1D4E6E 55%,#C98A2C 100%);box-shadow:0 8px 20px rgba(22,56,40,.2)}
-.hero::after{content:"✝";position:absolute;right:14px;bottom:-10px;font-size:6.2rem;color:rgba(255,255,255,.12);pointer-events:none;line-height:1}
-.live-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.25);padding:3px 9px;border-radius:99px;font-size:.65rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;color:#FDE68A}
-.hero h3{margin:0 0 4px;font-size:1.15rem}
-.hero p{margin:0 0 10px;font-size:.84rem;line-height:1.38;color:#FEF3C7;max-width:88%}
-.hero-btn{background:#FFFDF9;color:#163828;border:none;padding:8px 15px;border-radius:10px;font-weight:800;font-size:.82rem}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.qcard{background:#FFFFFF;border:1px solid #D6E2DC;border-left:4px solid #163828;border-radius:13px;padding:10px 11px;display:flex;align-items:center;gap:9px;box-shadow:0 2px 8px rgba(22,56,40,.04)}
-.qcard .ic{width:32px;height:32px;border-radius:9px;background:#E1EDE5;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
-.qcard b{display:block;font-size:.85rem;color:#132638}
-.qcard span{font-size:.7rem;color:#4A6B5D}
-.pillar-box{background:linear-gradient(160deg,#163828 0%,#1B4332 100%);color:#FFFDF9;border-radius:16px;padding:13px 14px;box-shadow:0 6px 16px rgba(22,56,40,.16)}
-.pillar-box h4{margin:0 0 6px;font-size:.74rem;color:#FBBF24;text-transform:uppercase;letter-spacing:.6px}
-.plist div{font-size:.8rem;line-height:1.38;margin-bottom:3px;color:#F3F4F6}
-.pulse-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.15)}
-.pbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:7px 4px;text-align:center;font-size:.74rem;font-weight:700;color:#E5E7EB}
-.pbtn.on{background:#C98A2C;border-color:#FBBF24;color:#132638}
-.scroll-tab{flex:1;overflow-y:auto;padding-bottom:14px}
-.card{background:#FFFFFF;border:1px solid #D6E2DC;border-radius:15px;padding:14px;margin-bottom:12px}
-label{display:block;font-size:.74rem;color:#163828;font-weight:800;text-transform:uppercase;margin-bottom:6px}
-select,textarea{width:100%;background:#FAF9F5;color:#132638;border:1px solid #C5D4CE;border-radius:10px;padding:10px;font-size:.94rem;margin-bottom:10px}
-textarea{min-height:80px}
-.verse-card{background:#FDF8EE;border-left:4px solid #C98A2C;padding:11px;border-radius:9px;font-size:.9rem;line-height:1.45;color:#132638;margin-bottom:10px}
-.btn{width:100%;padding:13px;border:none;border-radius:11px;font-weight:800;background:#163828;color:#FFFDF9;font-size:.94rem}
-.btn-s{background:#E1EDE5;color:#163828;border:none;padding:8px 11px;border-radius:9px;font-weight:700;font-size:.8rem}
-.chk{display:flex;align-items:center;gap:9px;background:#FAF9F5;padding:10px;border-radius:10px;margin-bottom:8px;font-size:.88rem;border:1px solid #D6E2DC}
-.chk input{width:19px;height:19px;accent-color:#163828}
-.bar-bg{background:#E1EDE5;border-radius:99px;height:11px;overflow:hidden;margin:7px 0 10px}
-.bar-fg{background:linear-gradient(90deg,#163828,#C98A2C);height:100%}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#FFFFFF;border-top:1px solid #D4DFDA;display:flex;padding:6px 4px 8px;z-index:99}
-.tab{flex:1;border:none;background:transparent;color:#5F756C;font-weight:700;font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:2px}
-.tab i{font-style:normal;font-size:1.2rem}
-.tab.active{color:#163828}
-.ent{border-bottom:1px solid #E5ECE8;padding:9px 0}.sm{font-size:.78rem;color:#5F756C}.hide{display:none !important}
-
-.brand{font-size:1.02rem;letter-spacing:-.2px;white-space:nowrap}
-.pill{padding:5px 9px;font-size:.7rem;white-space:nowrap}
-.greet h2{font-size:1.14rem;letter-spacing:-.2px}
-.greet p{font-size:.76rem}
-.hero h3{font-size:1.12rem;letter-spacing:-.1px}
-.hero p{font-size:.82rem;line-height:1.4}
-.hero-btn{font-size:.8rem;padding:8px 14px}
-.qcard{padding:10px 9px;gap:8px}
-.qcard .ic{width:30px;height:30px;font-size:1rem}
-.qcard b{font-size:.8rem;line-height:1.2}
-.qcard span{font-size:.67rem;line-height:1.25;display:block}
-.pillar-box h4{font-size:.7rem;letter-spacing:.8px}
-.plist div{font-size:.77rem;line-height:1.38}
-.pbtn{font-size:.71rem;padding:7px 3px}
-.tab{font-size:.69rem}
-</style>
-
-
 <style id="ashibikhaProHome">
 html, body { height: 100dvh; overflow: hidden; margin: 0; }
 .wrap {
@@ -222,7 +154,7 @@ details.altar-dr[open] summary { background: #F7F5EE; border-bottom: 1px solid #
 .dr-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
 </style>
 </head><body><div class="wrap">
-<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796155277" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
+<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150845" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
   <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><button class="hero-btn" onclick="goTab('t1',1)">Reflect &amp; Pray Together</button></div>
   <div class="grid2">
@@ -416,12 +348,6 @@ details.altar-dr[open] summary { background: #F7F5EE; border-bottom: 1px solid #
   <details class="altar-dr"><summary><span>🏛️ Monthly 5-Pillar Checkup</span></summary><div class="dr-body"><div class="dr-row"><span>1. Prayer &amp; Word</span><input type="range" min="1" max="5" value="4" id="drP1"></div><div class="dr-row"><span>2. Love &amp; Unity</span><input type="range" min="1" max="5" value="4" id="drP2"></div><div class="dr-row"><span>3. Money &amp; Home</span><input type="range" min="1" max="5" value="4" id="drP3"></div><div class="dr-row"><span>4. Smart Work</span><input type="range" min="1" max="5" value="4" id="drP4"></div><div class="dr-row"><span>5. Serving Others</span><input type="range" min="1" max="5" value="4" id="drP5"></div><button class="dr-btn" onclick="drSavePillars()">Log Monthly Checkup</button><div id="drPillarList"></div></div></details>
   <details class="altar-dr"><summary><span>✨ Spoken Family &amp; Home Blessings</span></summary><div class="dr-body"><div class="dr-item"><b>Marriage:</b> "Lord, keep Edwin &amp; Naomi united in patience, wisdom, joy, and unshakable love."</div><div class="dr-item"><b>Generations:</b> "Our children are taught by the Lord, and great is their peace, courage, and purpose."</div><div class="dr-item"><b>Homestead:</b> "Bless the work of our hands, establish our home in righteousness, and make us a blessing."</div></div></details>
 </div><!-- END ALTAR DRAWERS --></div><nav class="nav"><button class="tab active" onclick="goTab('t0',0)"><i>&#127968;</i>Home</button><button class="tab" onclick="goTab('t1',1)"><i>&#128214;</i>Word</button><button class="tab" onclick="goTab('t2',2)"><i>&#128176;</i>Steward</button><button class="tab" onclick="goTab('t3',3)"><i>&#127959;</i>Assets</button><button class="tab" onclick="goTab('t4',4)"><i>&#128220;</i>Legacy</button></nav>
-
-
-
-
-
-
 <script>
 const B = [["Genesis", 50], ["Exodus", 40], ["Leviticus", 27], ["Numbers", 36], ["Deuteronomy", 34], ["Joshua", 24], ["Judges", 21], ["Ruth", 4], ["1 Samuel", 31], ["2 Samuel", 24], ["1 Kings", 22], ["2 Kings", 25], ["1 Chronicles", 29], ["2 Chronicles", 36], ["Ezra", 10], ["Nehemiah", 13], ["Esther", 10], ["Job", 42], ["Psalms", 150], ["Proverbs", 31], ["Ecclesiastes", 12], ["Song of Solomon", 8], ["Isaiah", 66], ["Jeremiah", 52], ["Lamentations", 5], ["Ezekiel", 48], ["Daniel", 12], ["Hosea", 14], ["Joel", 3], ["Amos", 9], ["Obadiah", 1], ["Jonah", 4], ["Micah", 7], ["Nahum", 3], ["Habakkuk", 3], ["Zephaniah", 3], ["Haggai", 2], ["Zechariah", 14], ["Malachi", 4], ["Matthew", 28], ["Mark", 16], ["Luke", 24], ["John", 21], ["Acts", 28], ["Romans", 16], ["1 Corinthians", 16], ["2 Corinthians", 13], ["Galatians", 6], ["Ephesians", 6], ["Philippians", 4], ["Colossians", 4], ["1 Thessalonians", 5], ["2 Thessalonians", 3], ["1 Timothy", 6], ["2 Timothy", 4], ["Titus", 3], ["Philemon", 1], ["Hebrews", 13], ["James", 5], ["1 Peter", 5], ["2 Peter", 3], ["1 John", 5], ["2 John", 1], ["3 John", 1], ["Jude", 1], ["Revelation", 22]];
 const P = ["Tune out noise; seek God's wisdom first.", "Wisdom shields your work, marriage & home.", "Honor God first with your income & trust Him.", "Guard your heart above all else; protect rest.", "Delight in Naomi; thank her for one grace today.", "Escape credit traps with diligence & discipline.", "Stay anchored to truth; guard peace at home.", "Wealth is built on wise daily steps, not haste.", "Prepare a strong house through humility & order.", "Diligent hands bring blessing; celebrate a win.", "Integrity & generosity guide every decision.", "Speak life, vision & encouragement over Naomi.", "Little by little wealth grows; honor savings.", "A wise woman builds her house; bless Naomi.", "A gentle answer brings calm into a busy home.", "Commit your plans to God; He establishes steps.", "Peace in a simple home beats stress in a mansion.", "He who finds a wife finds favor; build together.", "God's purpose prevails over every worry.", "Walk in integrity; leave a legacy for your kids.", "Careful planning leads to plenty over haste.", "Break free from the lender\u2014claim full freedom!", "Choose contentment over seasonal pressure.", "By wisdom a house is built\u2014prepare outside first!", "Self-control & kind words refresh your home.", "Keep wise boundaries; step away from drama.", "Know the state of your flocks\u2014steward diligently.", "Faithful stewardship brings lasting blessing.", "Where there is vision, families flourish.", "Pray for daily bread, contentment & steady growth.", "Read Prov 31 over Naomi & her tailoring gifts!"];
@@ -1390,7 +1316,7 @@ setTimeout(renderDynamicSteward, 250);
 </script>
 <script id="ashibikhaLockFitSync">
 (function() {
-  const LOCKED_PHOTO = "couple.jpg?v=1796155277";
+  const LOCKED_PHOTO = "couple.jpg?v=1796150845";
   const SYNC_TOPIC = "ashibikha-covenant-2026";
   const SYNC_KEYS = [
     "ashibikha_dynamic_wealth_v1",
@@ -1406,7 +1332,7 @@ setTimeout(renderDynamicSteward, 250);
   function enforceCouplePhoto() {
     const custom = localStorage.getItem("ashibikha_locked_avatar_v1");
     document.querySelectorAll("img").forEach(img => {
-      if (img.src && (img.src.includes("couple.jpg?v=1796155277") || img.closest("header") || img.width <= 64)) {
+      if (img.src && (img.src.includes("couple.jpg?v=1796150845") || img.closest("header") || img.width <= 64)) {
         const target = custom || LOCKED_PHOTO;
         if (!img.src.endsWith(target)) img.src = target;
         img.style.objectFit = "cover";
