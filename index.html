@@ -63,7 +63,7 @@ textarea{min-height:80px}
 .pbtn{font-size:.71rem;padding:7px 3px}
 .tab{font-size:.69rem}
 </style></head><body><div class="wrap">
-<div class="topbar"><div class="brand"><img src="./couple.jpg?v=4" alt="Edwin & Naomi" style="width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
+<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=4" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
   <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><button class="hero-btn" onclick="goTab('t1',1)">Reflect &amp; Pray Together</button></div>
   <div class="grid2">
@@ -368,7 +368,26 @@ function setSyncCode() { let c = document.getElementById("syncCode").value.trim(
 async function pushCloud(manual) { if (!S.code) return; S.ts = Date.now(); save(); try { await fetch("https://ntfy.sh" + S.code, {method: "POST", body: JSON.stringify(S)}); let st = document.getElementById("syncStat"); if (st) st.textContent = "Synced Live: " + new Date().toLocaleTimeString(); if (manual) alert("Synced to Naomi's phone!"); } catch(e) {} }
 async function pullLatest() { if (!S.code) return; try { let r = await fetch("https://ntfy.sh" + S.code + "/json?poll=1&since=24h"); let txt = await r.text(); for (let ln of txt.trim().split("\n")) { if (!ln) continue; let msg = JSON.parse(ln); if (msg.message) { let remote = JSON.parse(msg.message); if (remote.ts && remote.ts > (S.ts || 0)) { S = remote; normState(); save(); refreshUI(); } } } } catch(e) {} }
 function startLiveSync() { if (!S.code) return; let scEl = document.getElementById("syncCode"); if (scEl) scEl.value = S.code; let sbEl = document.getElementById("syncBtn"); if (sbEl) sbEl.innerHTML = "&#9889; Live"; let stEl = document.getElementById("syncStat"); if (stEl) stEl.textContent = "Connected: " + S.code; pullLatest(); try { const es = new EventSource("https://ntfy.sh" + S.code + "/sse"); es.onmessage = e => { try { let msg = JSON.parse(e.data); if (msg.message) { let remote = JSON.parse(msg.message); if (remote.ts && remote.ts > (S.ts || 0)) { S = remote; normState(); save(); refreshUI(); } } } catch(err) {} }; } catch(e) {} }
-function refreshUI() { Object.keys(S.chk).forEach(i => { let el = document.getElementById(i); if (el) el.checked = !!S.chk[i]; }); rd(); rc(); rj(); rh(); rl(); rp(); updHome(); }
+
+function setAvatar(ev){
+  let f=ev.target.files;if(!f||!f)return;
+  let r=new FileReader();
+  r.onload=e=>{
+    let img=new Image();
+    img.onload=()=>{
+      let c=document.createElement('canvas');c.width=180;c.height=180;
+      let ctx=c.getContext('2d');
+      let s=Math.min(img.width,img.height);
+      ctx.drawImage(img,(img.width-s)/2,(img.height-s)/4,s,s,0,0,180,180);
+      S.av=c.toDataURL('image/jpeg',0.85);
+      save();refreshUI();pushCloud(false);
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function refreshUI() { if(S.av && document.getElementById('avImg')) document.getElementById('avImg').src=S.av; Object.keys(S.chk).forEach(i => { let el = document.getElementById(i); if (el) el.checked = !!S.chk[i]; }); rd(); rc(); rj(); rh(); rl(); rp(); updHome(); }
 async function init() { let bigS = await loadIDB(); if (bigS && (bigS.ts || 0) >= (S.ts || 0)) { S = bigS; normState(); } else { save(); } const now = new Date(), hr = now.getHours(); document.getElementById('grTxt').innerHTML = (hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening") + ", Edwin &amp; Naomi &#128075;"; document.getElementById('dt').textContent = now.toDateString() + " • The Ashibikha Family Legacy"; const d = Math.min(now.getDate(), 31); document.getElementById('heroCh').textContent = "Proverbs Chapter " + d; document.getElementById('heroPr').textContent = P[d - 1]; const a = document.getElementById('ab'); B.forEach(x => { let o = document.createElement('option'); o.value = x[0]; o.textContent = x[0] + ' (' + x[1] + ' ch)'; a.appendChild(o); }); a.value = S.b; if (document.getElementById('bv')) document.getElementById('bv').value = S.ver; pop(); refreshUI(); startLiveSync(); checkAutoUpdate(); setInterval(checkAutoUpdate, 30000); }
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").then(r => { setInterval(() => r.update(), 10000); r.update(); }); let rld = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!rld) { rld = true; location.reload(); } }); }
 init();
