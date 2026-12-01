@@ -72,8 +72,24 @@ textarea{min-height:80px}
 
 
 
+<style id="exactHomeClassFit">
+  #t0 .greet { margin-bottom: 6px !important; }
+  #t0 .greet h2 { font-size: 17px !important; line-height: 1.15 !important; }
+  #t0 .greet p { font-size: 11.5px !important; margin-top: 1px !important; }
+  #t0 .hero { padding: 10px 13px !important; margin-bottom: 8px !important; }
+  #t0 .hero h3 { font-size: 16px !important; margin: 3px 0 !important; }
+  #t0 .hero p { font-size: 11.5px !important; line-height: 1.25 !important; margin-bottom: 7px !important; }
+  #t0 .hero-btn { padding: 5px 12px !important; font-size: 11.5px !important; }
+  #t0 .grid2 { gap: 7px !important; margin-bottom: 8px !important; }
+  #t0 .qcard { padding: 8px 10px !important; }
+  #t0 .pillar-box { padding: 9px 12px !important; margin-bottom: 8px !important; }
+  #t0 .pillar-box h4 { margin-bottom: 5px !important; font-size: 11px !important; }
+  #t0 .plist { gap: 4px 8px !important; font-size: 11.5px !important; }
+  #t0 .pulse-row { gap: 6px !important; margin-top: 0 !important; }
+  #t0 .pbtn { padding: 6px 4px !important; font-size: 11px !important; line-height: 1.2 !important; }
+</style>
 </head><body><div class="wrap">
-<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150620" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
+<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150845" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
   <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><button class="hero-btn" onclick="goTab('t1',1)">Reflect &amp; Pray Together</button></div>
   <div class="grid2">
@@ -1314,7 +1330,7 @@ setTimeout(renderDynamicSteward, 250);
 </script>
 <script id="ashibikhaLockFitSync">
 (function() {
-  const LOCKED_PHOTO = "couple.jpg?v=1796150620";
+  const LOCKED_PHOTO = "couple.jpg?v=1796150845";
   const SYNC_TOPIC = "ashibikha-covenant-2026";
   const SYNC_KEYS = [
     "ashibikha_dynamic_wealth_v1",
@@ -1330,7 +1346,7 @@ setTimeout(renderDynamicSteward, 250);
   function enforceCouplePhoto() {
     const custom = localStorage.getItem("ashibikha_locked_avatar_v1");
     document.querySelectorAll("img").forEach(img => {
-      if (img.src && (img.src.includes("couple.jpg") || img.closest("header") || img.width <= 64)) {
+      if (img.src && (img.src.includes("couple.jpg?v=1796150845") || img.closest("header") || img.width <= 64)) {
         const target = custom || LOCKED_PHOTO;
         if (!img.src.endsWith(target)) img.src = target;
         img.style.objectFit = "cover";
