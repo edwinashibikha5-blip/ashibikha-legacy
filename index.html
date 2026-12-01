@@ -66,14 +66,38 @@ textarea{min-height:80px}
 
 
 
+
 <style id="homeCleanBalance">
-  #t0 .hero, #t0 [class*="banner"] { padding: 12px 15px !important; margin-bottom: 8px !important; }
-  #t0 [style*="grid-template-columns"] { gap: 8px !important; margin-bottom: 8px !important; }
-  #t0 [style*="grid-template-columns"] > div { padding: 9px 10px !important; }
-  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] { padding: 11px 13px !important; margin-bottom: 0 !important; }
+  #t0 {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+  #t0 .hero, #t0 [class*="banner"], #t0 [style*="linear-gradient"] {
+    padding: 11px 14px !important;
+    margin-bottom: 7px !important;
+  }
+  #t0 .hero button, #t0 [style*="linear-gradient"] button {
+    padding: 6px 13px !important;
+    margin-top: 6px !important;
+    font-size: 12px !important;
+  }
+  #t0 [style*="grid-template-columns"] {
+    gap: 7px !important;
+    margin-bottom: 7px !important;
+  }
+  #t0 [style*="grid-template-columns"] > div {
+    padding: 7px 9px !important;
+  }
+  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] {
+    padding: 9px 12px !important;
+    margin-bottom: 7px !important;
+  }
+  #t0 [style*="background:#163828"] div, #t0 [style*="background: #163828"] div {
+    line-height: 1.25 !important;
+  }
 </style>
 </head><body><div class="wrap">
-<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=4" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
+<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796149451" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
   <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><button class="hero-btn" onclick="goTab('t1',1)">Reflect &amp; Pray Together</button></div>
   <div class="grid2">
@@ -1034,4 +1058,75 @@ function renderDynamicSteward() {
 window.addEventListener("DOMContentLoaded", renderDynamicSteward);
 setTimeout(renderDynamicSteward, 250);
 
-</script></body></html>
+</script><script id="ashibikhaFullSyncBridge">
+(function() {
+  const EXTRA_KEYS = [
+    "ashibikha_dynamic_wealth_v1",
+    "ashibikha_available_assets_v1",
+    "ashibikha_dynamic_assets_v2",
+    "ashibikha_growth_v2",
+    "ashibikha_child_letters"
+  ];
+
+  function packExtraModules() {
+    const out = {};
+    EXTRA_KEYS.forEach(k => {
+      const v = localStorage.getItem(k);
+      if (v) out[k] = v;
+    });
+    return out;
+  }
+
+  function applyExtraModules(extra) {
+    if (!extra || typeof extra !== "object") return;
+    let changed = false;
+    EXTRA_KEYS.forEach(k => {
+      if (extra[k] && localStorage.getItem(k) !== extra[k]) {
+        localStorage.setItem(k, extra[k]);
+        changed = true;
+      }
+    });
+    if (changed) {
+      if (typeof window.renderAllDynamicHubs === "function") window.renderAllDynamicHubs();
+      if (typeof window.renderGrowthCard === "function") window.renderGrowthCard();
+      if (typeof window.renderChildLetters === "function") window.renderChildLetters();
+    }
+  }
+
+  // Intercept JSON.stringify during ntfy sync pushes so extra modules ride along automatically
+  const origStringify = JSON.stringify;
+  JSON.stringify = function(val) {
+    if (val && typeof val === "object" && !Array.isArray(val) && (val.entries || val.notes || val.pillars || val.syncId || val.sender)) {
+      try {
+        val._ashibikhaExtra = packExtraModules();
+      } catch (e) {}
+    }
+    return origStringify.apply(this, arguments);
+  };
+
+  // Intercept JSON.parse when incoming ntfy sync messages arrive from Naomi's phone
+  const origParse = JSON.parse;
+  JSON.parse = function(text) {
+    const res = origParse.apply(this, arguments);
+    if (res && typeof res === "object" && res._ashibikhaExtra) {
+      setTimeout(() => applyExtraModules(res._ashibikhaExtra), 50);
+    }
+    return res;
+  };
+
+  // Also clear stale localStorage custom avatar if user wants the new couple.jpg default
+  window.resetToRepoCouplePhoto = function() {
+    Object.keys(localStorage).forEach(k => {
+      if (k.toLowerCase().includes("avatar") || k.toLowerCase().includes("photo")) {
+        localStorage.removeItem(k);
+      }
+    });
+    document.querySelectorAll("img").forEach(img => {
+      if (img.src && img.src.includes("couple.jpg")) {
+        img.src = "couple.jpg?v=" + Date.now();
+      }
+    });
+  };
+})();
+</script>
+</body></html>
