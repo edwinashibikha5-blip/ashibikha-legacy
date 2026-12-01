@@ -125,26 +125,48 @@ textarea{min-height:80px}
 </div></div>
 <div id="t4" class="scroll-tab hide"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label style="margin:0">3-Pillar Legacy Leads</label><button class="btn-s" onclick="resetSun()">Reset Sunday</button></div>
   <div style="margin-bottom:8px"><input id="lead1" placeholder="IT &amp; Projection Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE;margin-bottom:6px"><input id="lead2" placeholder="Instruments &amp; Audio Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE;margin-bottom:6px"><input id="lead3" placeholder="Praise &amp; Worship Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE"></div><div class="chk"><input type="checkbox" id="m1" onchange="sc()"><span>IT &amp; Projection Lead Trained</span></div><div class="chk"><input type="checkbox" id="m2" onchange="sc()"><span>Instruments &amp; Audio Lead Trained</span></div><div class="chk"><input type="checkbox" id="m3" onchange="sc()"><span>Praise &amp; Worship Lead Trained</span></div></div>
-<div class="card">
-  <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
-    <span>🌱 Personal Growth &amp; Mastery (Edwin &amp; Naomi)</span>
-    <button class="btn-sm" onclick="resetGrowthCycle()">New Quarter ↻</button>
-  </div>
-  <p style="font-size:12px;color:#556;margin-bottom:10px;">
-    Becoming who God called us to be—so our lives preach before our words do.
-  </p>
-  <div id="growthChecklist">
-    <label class="chk-row"><input type="checkbox" data-key="gr_edwin_word" onchange="saveState()"> <span><strong>Edwin:</strong> Deepen Scripture, prayer discipline &amp; spiritual leadership</span></label>
-    <label class="chk-row"><input type="checkbox" data-key="gr_edwin_skill" onchange="saveState()"> <span><strong>Edwin:</strong> Sharpen technical, financial &amp; stewardship mastery</span></label>
-    <label class="chk-row"><input type="checkbox" data-key="gr_naomi_craft" onchange="saveState()"> <span><strong>Naomi:</strong> Advance tailoring excellence, design &amp; enterprise leadership</span></label>
-    <label class="chk-row"><input type="checkbox" data-key="gr_naomi_grace" onchange="saveState()"> <span><strong>Naomi:</strong> Nurture peace, wisdom &amp; joyful home culture</span></label>
-    <label class="chk-row"><input type="checkbox" data-key="gr_couple_book" onchange="saveState()"> <span><strong>Together:</strong> Read, learn &amp; review one growth goal every month</span></label>
-    <label class="chk-row"><input type="checkbox" data-key="gr_mentor" onchange="saveState()"> <span><strong>Generosity:</strong> Mentor, encourage &amp; pour into someone coming behind us</span></label>
-  </div>
-</div>
+
 
 <div class="card">
-  <div class="card-title">💌 Letters &amp; Wisdom for Our Children</div>
+  
+<div class="card" id="personalGrowthCard" style="border-top:4px solid #163828;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <div>
+      <div style="font-size:17px;font-weight:800;color:#163828;">🌱 Personal Growth &amp; Legacy</div>
+      <div style="font-size:12px;color:#5a655e;">Growing in wisdom, craft &amp; character for our children</div>
+    </div>
+    <button onclick="logGrowthMilestone()" style="background:#163828;color:#fff;border:none;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700;">+ Log Win</button>
+  </div>
+  <div style="display:flex;gap:6px;margin:10px 0 12px 0;">
+    <button id="pgTabEdwin" onclick="switchGrowthTab('edwin')" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid #163828;background:#163828;color:#fff;font-weight:700;font-size:12px;">👨🏾 Edwin</button>
+    <button id="pgTabNaomi" onclick="switchGrowthTab('naomi')" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid #163828;background:#fff;color:#163828;font-weight:700;font-size:12px;">👩🏾 Naomi</button>
+    <button id="pgTabTogether" onclick="switchGrowthTab('together')" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid #163828;background:#fff;color:#163828;font-weight:700;font-size:12px;">💑 Together</button>
+  </div>
+  <div id="pgPanelEdwin">
+    <div style="background:#F5F2EA;padding:10px;border-radius:10px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;color:#C98A2C;">EDWIN'S CURRENT FOCUS</div>
+      <input id="edwinFocusInput" type="text" placeholder="e.g., Reading Proverbs, financial mastery, leading with patience..." onchange="saveGrowthData()" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #d5cfc2;background:#fff;font-size:13px;box-sizing:border-box;">
+    </div>
+    <div id="edwinHabitsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+  <div id="pgPanelNaomi" style="display:none;">
+    <div style="background:#F5F2EA;padding:10px;border-radius:10px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;color:#C98A2C;">NAOMI'S CURRENT FOCUS</div>
+      <input id="naomiFocusInput" type="text" placeholder="e.g., Bespoke garment finishing, peaceful home rhythm, Scripture..." onchange="saveGrowthData()" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #d5cfc2;background:#fff;font-size:13px;box-sizing:border-box;">
+    </div>
+    <div id="naomiHabitsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+  <div id="pgPanelTogether" style="display:none;">
+    <div style="background:#F5F2EA;padding:10px;border-radius:10px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;color:#C98A2C;">OUR SHARED SEASON GOAL</div>
+      <input id="togetherFocusInput" type="text" placeholder="e.g., Monthly marriage check-in, mentoring young couples..." onchange="saveGrowthData()" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #d5cfc2;background:#fff;font-size:13px;box-sizing:border-box;">
+    </div>
+    <div id="togetherHabitsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+  <div id="growthWinsFeed" style="margin-top:12px;"></div>
+</div>
+
+<div class="card-title">💌 Letters &amp; Wisdom for Our Children</div>
   <p style="font-size:12px;color:#556;margin-bottom:10px;">
     Write prayers, milestones, and life lessons today for your children to read when they grow up.
   </p>
@@ -463,4 +485,86 @@ function refreshUI() { if(S.av && document.getElementById('avImg')) document.get
 async function init() { let bigS = await loadIDB(); if (bigS && (bigS.ts || 0) >= (S.ts || 0)) { S = bigS; normState(); } else { save(); } const now = new Date(), hr = now.getHours(); document.getElementById('grTxt').innerHTML = (hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening") + ", Edwin &amp; Naomi &#128075;"; document.getElementById('dt').textContent = now.toDateString() + " • The Ashibikha Family Legacy"; const d = Math.min(now.getDate(), 31); document.getElementById('heroCh').textContent = "Proverbs Chapter " + d; document.getElementById('heroPr').textContent = P[d - 1]; const a = document.getElementById('ab'); B.forEach(x => { let o = document.createElement('option'); o.value = x[0]; o.textContent = x[0] + ' (' + x[1] + ' ch)'; a.appendChild(o); }); a.value = S.b; if (document.getElementById('bv')) document.getElementById('bv').value = S.ver; pop(); refreshUI(); startLiveSync(); checkAutoUpdate(); setInterval(checkAutoUpdate, 30000); }
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").then(r => { setInterval(() => r.update(), 10000); r.update(); }); let rld = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!rld) { rld = true; location.reload(); } }); }
 init();
+
+const DEFAULT_GROWTH_HABITS = {
+  edwin: [
+    { text: "Scripture & prayer before checking phone", done: false },
+    { text: "30 mins skill, reading, or stewardship study", done: false },
+    { text: "Intentional encouragement to Naomi", done: false }
+  ],
+  naomi: [
+    { text: "Personal prayer & quiet reflection time", done: false },
+    { text: "Creative tailoring & enterprise craft growth", done: false },
+    { text: "Rest, self-care & joyful home atmosphere", done: false }
+  ],
+  together: [
+    { text: "Weekly prayer & vision alignment talk", done: false },
+    { text: "Learn or discuss one wisdom principle together", done: false },
+    { text: "Bless or mentor someone in our circle", done: false }
+  ]
+};
+function getGrowthStore() {
+  try {
+    const r = JSON.parse(localStorage.getItem("ashibikha_growth_v2") || "null");
+    if (r && r.habits) return r;
+  } catch (e) {}
+  return { focus: { edwin: "", naomi: "", together: "" }, habits: JSON.parse(JSON.stringify(DEFAULT_GROWTH_HABITS)), wins: [] };
+}
+function saveGrowthData() {
+  const s = getGrowthStore();
+  s.focus.edwin = (document.getElementById("edwinFocusInput") || {}).value || "";
+  s.focus.naomi = (document.getElementById("naomiFocusInput") || {}).value || "";
+  s.focus.together = (document.getElementById("togetherFocusInput") || {}).value || "";
+  localStorage.setItem("ashibikha_growth_v2", JSON.stringify(s));
+  if (typeof saveState === "function") saveState();
+}
+function switchGrowthTab(who) {
+  ["edwin", "naomi", "together"].forEach(k => {
+    const cap = k.charAt(0).toUpperCase() + k.slice(1);
+    const b = document.getElementById("pgTab" + cap);
+    const p = document.getElementById("pgPanel" + cap);
+    if (b) { b.style.background = k === who ? "#163828" : "#fff"; b.style.color = k === who ? "#fff" : "#163828"; }
+    if (p) p.style.display = k === who ? "block" : "none";
+  });
+}
+function toggleGrowthHabit(who, i) {
+  const s = getGrowthStore();
+  s.habits[who][i].done = !s.habits[who][i].done;
+  localStorage.setItem("ashibikha_growth_v2", JSON.stringify(s));
+  renderGrowthCard();
+  if (typeof saveState === "function") saveState();
+}
+function logGrowthMilestone() {
+  const note = prompt("Record a personal growth win or lesson learned:");
+  if (!note || !note.trim()) return;
+  const s = getGrowthStore();
+  s.wins.unshift({ date: new Date().toLocaleDateString("en-KE", { month: "short", day: "numeric", year: "numeric" }), text: note.trim() });
+  s.wins = s.wins.slice(0, 15);
+  localStorage.setItem("ashibikha_growth_v2", JSON.stringify(s));
+  renderGrowthCard();
+  if (typeof saveState === "function") saveState();
+}
+function renderGrowthCard() {
+  const s = getGrowthStore();
+  if (document.getElementById("edwinFocusInput")) document.getElementById("edwinFocusInput").value = s.focus.edwin || "";
+  if (document.getElementById("naomiFocusInput")) document.getElementById("naomiFocusInput").value = s.focus.naomi || "";
+  if (document.getElementById("togetherFocusInput")) document.getElementById("togetherFocusInput").value = s.focus.together || "";
+  ["edwin", "naomi", "together"].forEach(who => {
+    const box = document.getElementById(who + "HabitsList");
+    if (!box) return;
+    box.innerHTML = s.habits[who].map((h, i) => `
+      <div onclick="toggleGrowthHabit('${who}', ${i})" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1.5px solid ${h.done ? '#163828' : '#e0dcd2'};background:${h.done ? '#eaf3ee' : '#fff'};">
+        <div style="width:20px;height:20px;border-radius:6px;border:2px solid #163828;background:${h.done ? '#163828' : '#fff'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;flex-shrink:0;">${h.done ? '✓' : ''}</div>
+        <div style="font-size:13px;font-weight:500;color:#1e2923;text-transform:none;line-height:1.35;">${h.text}</div>
+      </div>`).join("");
+  });
+  const feed = document.getElementById("growthWinsFeed");
+  if (feed) {
+    feed.innerHTML = s.wins.length ? '<div style="font-size:11px;font-weight:700;color:#1D4E6E;margin-bottom:6px;">🏆 Logged Growth Milestones</div>' +
+      s.wins.slice(0, 3).map(w => `<div style="font-size:12px;background:#F5F2EA;padding:8px 10px;border-radius:8px;margin-bottom:5px;border-left:3px solid #163828;"><span style="color:#C98A2C;font-weight:700;">${w.date}:</span> ${w.text}</div>`).join("") : "";
+  }
+}
+window.addEventListener("DOMContentLoaded", renderGrowthCard);
+setTimeout(renderGrowthCard, 350);
+
 </script></body></html>
