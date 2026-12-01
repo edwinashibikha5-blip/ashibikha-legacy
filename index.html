@@ -70,20 +70,50 @@ textarea{min-height:80px}
 
 
 
+
 <style id="homeCleanBalance">
-  #t0 { padding-top: 0 !important; padding-bottom: 0 !important; }
-  #t0 > div:first-child, #t0 .greeting, #t0 header { margin-bottom: 4px !important; }
-  #t0 h1, #t0 h2 { font-size: 17px !important; line-height: 1.15 !important; margin-bottom: 0 !important; }
-  #t0 .hero, #t0 [class*="banner"], #t0 [style*="linear-gradient"] { padding: 9px 12px !important; margin-bottom: 6px !important; }
-  #t0 .hero p, #t0 [style*="linear-gradient"] p { margin: 2px 0 5px !important; font-size: 12px !important; line-height: 1.2 !important; }
-  #t0 .hero button, #t0 [style*="linear-gradient"] button { padding: 4px 11px !important; font-size: 11px !important; }
-  #t0 [style*="grid-template-columns"] { gap: 5px !important; margin-bottom: 6px !important; }
-  #t0 [style*="grid-template-columns"] > div { padding: 6px 8px !important; }
-  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] { padding: 7px 10px !important; margin-bottom: 5px !important; }
-  #t0 [style*="background:#163828"] > div, #t0 [style*="background: #163828"] > div { margin-bottom: 2px !important; font-size: 12px !important; }
+  #t0 * {
+    margin-top: 0 !important;
+  }
+  #t0 > div, #t0 > section {
+    margin-bottom: 6px !important;
+  }
+  #t0 h1, #t0 h2 {
+    font-size: 17px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 1px !important;
+  }
+  #t0 [style*="linear-gradient"], #t0 .hero {
+    padding: 9px 13px !important;
+    margin-bottom: 7px !important;
+  }
+  #t0 [style*="linear-gradient"] p, #t0 .hero p {
+    margin: 3px 0 6px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+  #t0 [style*="linear-gradient"] button, #t0 .hero button {
+    padding: 4px 11px !important;
+    font-size: 11px !important;
+  }
+  #t0 [style*="grid-template-columns"] {
+    gap: 6px !important;
+    margin-bottom: 7px !important;
+  }
+  #t0 [style*="grid-template-columns"] > div {
+    padding: 6px 9px !important;
+  }
+  #t0 [style*="background:#163828"], #t0 [style*="background: #163828"] {
+    padding: 7px 11px !important;
+    margin-bottom: 6px !important;
+  }
+  #t0 [style*="background:#163828"] > div, #t0 [style*="background: #163828"] > div {
+    margin-bottom: 2px !important;
+    font-size: 12px !important;
+  }
 </style>
 </head><body><div class="wrap">
-<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150260" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
+<div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150410" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
   <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><button class="hero-btn" onclick="goTab('t1',1)">Reflect &amp; Pray Together</button></div>
   <div class="grid2">
@@ -1100,7 +1130,7 @@ setTimeout(renderDynamicSteward, 250);
     return res;
   };
 
-  // Also clear stale localStorage custom avatar if user wants the new couple.jpg?v=1796150260 default
+  // Also clear stale localStorage custom avatar if user wants the new couple.jpg?v=1796150410 default
   window.resetToRepoCouplePhoto = function() {
     Object.keys(localStorage).forEach(k => {
       if (k.toLowerCase().includes("avatar") || k.toLowerCase().includes("photo")) {
@@ -1108,8 +1138,8 @@ setTimeout(renderDynamicSteward, 250);
       }
     });
     document.querySelectorAll("img").forEach(img => {
-      if (img.src && img.src.includes("couple.jpg?v=1796150260")) {
-        img.src = "couple.jpg?v=1796150260?v=" + Date.now();
+      if (img.src && img.src.includes("couple.jpg?v=1796150410")) {
+        img.src = "couple.jpg?v=1796150410?v=" + Date.now();
       }
     });
   };
