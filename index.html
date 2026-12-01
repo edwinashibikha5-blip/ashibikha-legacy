@@ -141,19 +141,45 @@ textarea{min-height:80px}
 </div>
 <div class="card"><label>Recent Short Study Notes</label><div id="wNotes"></div></div>
 </div>
-<div id="t2" class="scroll-tab hide"><div id="pinGate" class="card hide" style="text-align:center;padding:24px 16px">
-  <label>Private Stewardship Vault</label>
-  <p class="sm" style="margin-bottom:12px">Enter Family PIN to unlock stewardship &amp; reserves</p>
-  <input type="password" id="pinIn" maxlength="4" placeholder="••••" style="text-align:center;font-size:1.3rem;letter-spacing:8px;width:160px;margin:0 auto 12px;display:block;padding:10px;border-radius:10px;border:1px solid #C5D4CE">
-  <button class="btn" style="max-width:180px" onclick="unlockSteward()">Unlock Vault</button>
+<div id="t2" class="scroll-tab hide">
+
+<div style="background:linear-gradient(135deg,#163828,#1D4E6E);color:#fff;border-radius:16px;padding:15px;margin-bottom:11px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div><div style="font-size:10px;letter-spacing:1px;color:#f3c677;font-weight:700;">ASHIBIKHA FAMILY WEALTH</div><div style="font-size:17px;font-weight:800;">Generational Growth Hub</div></div>
+    <button onclick="openNewWealthGoal()" style="background:#C98A2C;color:#fff;border:none;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;">+ New Goal</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.1);padding:11px;border-radius:12px;">
+    <svg width="60" height="60" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="7"/><circle id="wealthRingCircle" cx="32" cy="32" r="26" fill="none" stroke="#f3c677" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" transform="rotate(-90 32 32)"/><text id="wealthRingPct" x="32" y="36" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">0%</text></svg>
+    <div><div style="font-size:11px;color:#d6e4de;">Total Tracked Capital &amp; Assets</div><div id="totalFamilyWealthVal" style="font-size:21px;font-weight:800;">0 KES</div><div id="wealthActiveSummary" style="font-size:11px;color:#f3c677;font-weight:600;">4 Active Tracks</div></div>
+  </div>
 </div>
-<div id="stewardBody"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label style="margin:0">Liability Freedom (Target: 0 KES)</label><button class="btn-s" onclick="addFac()">+ Add</button></div><div id="dList"></div></div><div class="card"><label>Mobility &amp; Capital Reserve (Goal: 400,000 KES)</label><div class="row" style="justify-content:space-between"><strong id="carTxt">0 KES</strong><span class="pill" id="carPct">0%</span></div><div class="bar-bg"><div class="bar-fg" id="carBar" style="width:0%"></div></div><div class="row" style="justify-content:space-between"><button class="btn-s" onclick="addCar(1000)">+1,000</button><button class="btn-s" onclick="addCar(5000)">+5,000</button><button class="btn-s" onclick="addCar(10000)">+10,000</button><button class="btn-s" onclick="addCar(-1000)">-1k</button></div></div><div class="card"><label>Monthly Covenant Priorities</label><div class="chk"><input type="checkbox" id="k1" onchange="sc()"><span>Naomi Personal Care &amp; Dignity Allowance</span></div><div class="chk"><input type="checkbox" id="k2" onchange="sc()"><span>Family Moments &amp; Children Enrichment</span></div><div class="chk"><input type="checkbox" id="k3" onchange="sc()"><span>Emergency MMF Reserve Contribution</span></div></div></div>
-</div><div id="t3" class="scroll-tab hide"><div class="card"><label>Quarter-Acre Homestead Milestones</label><div class="chk"><input type="checkbox" id="h1" onchange="sc()"><span>Stage 1: Substructure &amp; Foundation Slab</span></div><div class="chk"><input type="checkbox" id="h2" onchange="sc()"><span>Stage 2: Walling, Lintels &amp; Ring Beam</span></div><div class="chk"><input type="checkbox" id="h3" onchange="sc()"><span>Stage 3: Hidden Roof, Parapet &amp; Gutters</span></div><div class="chk"><input type="checkbox" id="h4" onchange="sc()"><span>Stage 4: Lock-Up Doors, Windows &amp; Plumbing</span></div><div class="chk"><input type="checkbox" id="h5" onchange="sc()"><span>Stage 5: Habitable Core Move-In</span></div><div class="chk"><input type="checkbox" id="h6" onchange="sc()"><span>Stage 6: Exterior Cladding &amp; Finishes</span></div></div><div class="card"><label>Naomi Tailoring Hub Studio Upgrades</label><div class="chk"><input type="checkbox" id="s1" onchange="sc()"><span>Heavy Steam Iron &amp; Pressing Table</span></div><div class="chk"><input type="checkbox" id="s2" onchange="sc()"><span>Waist-High Cutting Table &amp; Shears</span></div><div class="chk"><input type="checkbox" id="s3" onchange="sc()"><span>Electric Motor Drive Installed</span></div><div class="chk"><input type="checkbox" id="s4" onchange="sc()"><span>3/4-Thread Overlock Finishing Machine</span></div><div class="chk"><input type="checkbox" id="s5" onchange="sc()"><span>50% Deposit &amp; Institutional Batch Workflow</span></div></div><div class="card"><label>Tailoring Hub &amp; Homestead Logbook</label>
-  <div class="row" style="margin-bottom:8px"><input id="ordTxt" placeholder="e.g. 5 Uniforms - 50% dep / 10 Bags Cement" style="flex:1;padding:9px;border-radius:9px;border:1px solid #C5D4CE;font-size:.88rem"><button class="btn-s" style="background:#163828;color:#fff" onclick="addLog()">Log</button></div>
-  <div id="hubList"></div>
-</div></div>
-<div id="t4" class="scroll-tab hide"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label style="margin:0">3-Pillar Legacy Leads</label><button class="btn-s" onclick="resetSun()">Reset Sunday</button></div>
-  <div style="margin-bottom:8px"><input id="lead1" placeholder="IT &amp; Projection Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE;margin-bottom:6px"><input id="lead2" placeholder="Instruments &amp; Audio Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE;margin-bottom:6px"><input id="lead3" placeholder="Praise &amp; Worship Lead Name" onchange="svLeads()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #C5D4CE"></div><div class="chk"><input type="checkbox" id="m1" onchange="sc()"><span>IT &amp; Projection Lead Trained</span></div><div class="chk"><input type="checkbox" id="m2" onchange="sc()"><span>Instruments &amp; Audio Lead Trained</span></div><div class="chk"><input type="checkbox" id="m3" onchange="sc()"><span>Praise &amp; Worship Lead Trained</span></div></div>
+<div style="display:flex;gap:6px;margin-bottom:10px;">
+  <button id="wfAll" onclick="setWealthFilter('all')" style="padding:6px 11px;border-radius:99px;border:1.5px solid #163828;background:#163828;color:#fff;font-size:11px;font-weight:700;">All</button>
+  <button id="wfReserve" onclick="setWealthFilter('Reserve')" style="padding:6px 11px;border-radius:99px;border:1.5px solid #163828;background:#fff;color:#163828;font-size:11px;font-weight:700;">MMF / Savings</button>
+  <button id="wfAsset" onclick="setWealthFilter('Asset')" style="padding:6px 11px;border-radius:99px;border:1.5px solid #163828;background:#fff;color:#163828;font-size:11px;font-weight:700;">Assets &amp; Land</button>
+  <button id="wfFuture" onclick="setWealthFilter('Future')" style="padding:6px 11px;border-radius:99px;border:1.5px solid #163828;background:#fff;color:#163828;font-size:11px;font-weight:700;">Children</button>
+</div>
+<div id="dynamicWealthCards" style="display:flex;flex-direction:column;gap:10px;margin-bottom:11px;"></div>
+<div class="card" style="border-left:4px solid #C98A2C;"><div style="font-size:13px;font-weight:800;color:#163828;margin-bottom:6px;">📈 Growth &amp; Acquisition Log</div><div id="wealthGrowthTimeline" style="font-size:12px;color:#5a655e;">Tap +1,000, +5,000, or + Custom on any track above.</div></div>
+
+</div><div id="t3" class="scroll-tab hide">
+
+<div style="background:linear-gradient(135deg,#163828,#1D4E6E);color:#fff;border-radius:16px;padding:15px;margin-bottom:11px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div><div style="font-size:10px;letter-spacing:1px;color:#f3c677;font-weight:700;">PRODUCTIVE FAMILY ASSETS</div><div style="font-size:17px;font-weight:800;">Development &amp; Studio Hub</div></div>
+    <button onclick="createNewDynamicProject()" style="background:#C98A2C;color:#fff;border:none;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;">+ New Asset</button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:rgba(255,255,255,0.1);padding:9px;border-radius:12px;text-align:center;">
+    <div><div id="dynAssetOverallPct" style="font-size:17px;font-weight:800;color:#f3c677;">0%</div><div style="font-size:10px;color:#d6e4de;">Overall Build</div></div>
+    <div><div id="dynAssetMilestonesCount" style="font-size:17px;font-weight:800;">0/11</div><div style="font-size:10px;color:#d6e4de;">Milestones</div></div>
+    <div><div id="dynAssetProjectCount" style="font-size:17px;font-weight:800;">2</div><div style="font-size:10px;color:#d6e4de;">Projects</div></div>
+  </div>
+</div>
+<div id="dynamicAssetProjectsList" style="display:flex;flex-direction:column;gap:11px;margin-bottom:11px;"></div>
+<div class="card" style="border-left:4px solid #C98A2C;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="font-size:13px;font-weight:800;color:#163828;">📒 Site &amp; Studio Field Logbook</div><button onclick="addAssetFieldLog()" style="background:#163828;color:#fff;border:none;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:700;">+ Log</button></div><div id="assetFieldLogList" style="font-size:12px;color:#5a655e;">Record material deliveries, fundi contacts, or machine servicing.</div></div>
+
+</div>
+<div id="t4" class="scroll-tab hide">
 
 
 <div class="card">
