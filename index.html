@@ -1123,22 +1123,22 @@ setTimeout(renderDynamicSteward, 250);
   }
 
   function findPulseNodes() {
-    const t0 = document.getElementById("t0");
-    if (!t0) return [];
-    const defs = [
-      { key: "word", base: "Word Read" },
-      { key: "altar", base: "Family Altar" },
-      { key: "disc", base: "Disciplined" }
-    ];
-    const found = [];
-    defs.forEach(d => {
-      const el = Array.from(t0.querySelectorAll("div, span, button")).find(
-        n => n.children.length === 0 && (n.textContent.trim() === d.base || n.textContent.trim().endsWith(d.base))
-      );
-      if (el) found.push({ key: d.key, base: d.base, labelEl: el, box: el.parentElement || el });
-    });
-    return found;
-  }
+  const t0 = document.getElementById("t0");
+  if (!t0) return [];
+  const defs = [
+    { key: "word", id: "p1", base: "Word Read" },
+    { key: "altar", id: "p2", base: "Family Altar" },
+    { key: "disc", id: "p3", base: "Disciplined" }
+  ];
+  const found = [];
+  defs.forEach(d => {
+    const el = document.getElementById(d.id) || Array.from(t0.querySelectorAll(".pbtn, div, span, button")).find(
+      n => n.textContent.trim().endsWith(d.base)
+    );
+    if (el) found.push({ key: d.key, base: d.base, labelEl: el, box: el });
+  });
+  return found;
+}
 
   function renderPulsePills() {
     const st = getPulseState();
@@ -1178,9 +1178,9 @@ setTimeout(renderDynamicSteward, 250);
     // Update header with live completion count & streak
     const t0 = document.getElementById("t0");
     if (t0) {
-      const hdr = Array.from(t0.querySelectorAll("div, span")).find(
-        n => n.children.length === 0 && n.textContent.toUpperCase().includes("COVENANT PULSE")
-      );
+      const hdr = t0.querySelector(".pillar-box h4") || Array.from(t0.querySelectorAll("h4, div, span")).find(
+    n => { const t = n.textContent.toUpperCase(); return t.includes("COVENANT PULSE") || t.includes("FAMILY PILLARS") || t.includes("DAY SEALED"); }
+  );
       if (hdr) {
         let hist = [];
         try { hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) {}
@@ -1191,7 +1191,7 @@ setTimeout(renderDynamicSteward, 250);
           ? `🔥 DAY SEALED (3/3) • ${sealedDays}d Streak`
           : `COVENANT PULSE (${count}/3) • ${sealedDays}d`;
         if (bell) {
-          hdr.childNodes[0].textContent = titleText + " ";
+          if (hdr.firstChild && hdr.firstChild.nodeType === 3) { hdr.firstChild.nodeValue = titleText + " "; } else { hdr.insertBefore(document.createTextNode(titleText + " "), bell); }
         } else {
           hdr.textContent = titleText;
         }
