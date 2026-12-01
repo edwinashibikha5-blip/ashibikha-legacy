@@ -155,42 +155,57 @@ textarea{min-height:80px}
 .tab{font-size:.69rem}
 </style>
 
-<style id="ashibikhaCleanHome">
+
+<style id="ashibikhaProHome">
 html, body { height: 100dvh; overflow: hidden; margin: 0; }
 .wrap {
-  height: calc(100dvh - 58px) !important;
+  height: calc(100dvh - 60px) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-start !important;
   overflow: hidden !important;
-  padding-top: 6px !important;
-  padding-bottom: 6px !important;
+  padding: 10px 14px 8px !important;
 }
-.topbar { flex-shrink: 0 !important; margin-bottom: 4px !important; }
+.topbar { flex-shrink: 0 !important; margin-bottom: 10px !important; }
 #t0:not(.hide) {
   flex: 1 !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-evenly !important;
-  gap: 6px !important;
-  height: auto !important;
-  max-height: none !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
   overflow: hidden !important;
 }
-#t0 .greet { margin: 0 !important; }
-#t0 .greet h2 { font-size: 17px !important; line-height: 1.15 !important; margin: 0 !important; }
-#t0 .greet p { font-size: 11.5px !important; margin: 1px 0 0 !important; }
-#t0 .hero { padding: 10px 14px !important; margin: 0 !important; }
-#t0 .hero h3 { font-size: 16px !important; margin: 2px 0 !important; }
-#t0 .hero p { font-size: 11.5px !important; line-height: 1.25 !important; margin-bottom: 6px !important; }
-#t0 .hero-btn { padding: 5px 12px !important; font-size: 11.5px !important; }
-#t0 .grid2 { gap: 7px !important; margin: 0 !important; }
-#t0 .qcard { padding: 8px 10px !important; }
-#t0 .pillar-box { padding: 9px 12px !important; margin: 0 !important; }
-#t0 .pillar-box h4 { margin-bottom: 5px !important; font-size: 11px !important; }
-#t0 .plist { gap: 4px 8px !important; font-size: 11.5px !important; }
-#t0 .pulse-row { gap: 6px !important; margin-top: 6px !important; }
-#t0 .pbtn { padding: 6px 4px !important; font-size: 11px !important; }
+#t1:not(.hide), #t2:not(.hide), #t3:not(.hide), #t4:not(.hide) {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding-bottom: 16px !important;
+}
+#t0 .greet { margin: 0 !important; padding: 0 2px !important; }
+#t0 .greet h2 { font-size: 19px !important; line-height: 1.2 !important; margin: 0 !important; }
+#t0 .greet p { font-size: 12.5px !important; margin: 2px 0 0 !important; opacity: 0.85; }
+#t0 .hero {
+  padding: 15px 16px !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+}
+#t0 .hero h3 { font-size: 18px !important; margin: 5px 0 4px !important; }
+#t0 .hero p { font-size: 12.5px !important; line-height: 1.35 !important; margin-bottom: 11px !important; }
+#t0 .hero-btn { padding: 7px 14px !important; font-size: 12.5px !important; }
+#t0 .grid2 { gap: 10px !important; margin: 0 !important; }
+#t0 .qcard { padding: 12px 12px !important; border-radius: 15px !important; }
+#t0 .pillar-box {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: 13px 14px !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+}
+#t0 .pillar-box h4 { margin-bottom: 6px !important; font-size: 11.5px !important; letter-spacing: 0.5px !important; }
+#t0 .plist { gap: 6px 10px !important; font-size: 12.5px !important; }
+#t0 .pulse-row { gap: 8px !important; margin-top: 8px !important; padding-top: 8px !important; }
+#t0 .pbtn { padding: 8px 4px !important; font-size: 11.5px !important; border-radius: 11px !important; }
 </style>
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796155277" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
