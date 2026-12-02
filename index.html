@@ -1418,7 +1418,8 @@ setTimeout(renderDynamicSteward, 250);
   ];
 
   // 2. DYNAMIC RUNTIME VIEWPORT FITTER FOR ZERO-SCROLL HOME (#t0)
-  function fitHomeToScreen() {
+  function fitHomeToScreen() { return;
+
     const t0 = document.getElementById("t0");
     if (!t0 || getComputedStyle(t0).display === "none") return;
 
@@ -1762,7 +1763,7 @@ html, body {
 #t0.active {
   display: flex !important;
   flex-direction: column !important;
-  justify-content: flex-start !important;
+  justify-content: space-between !important;
   flex: 1 1 auto !important;
   gap: 5px !important;
   overflow: hidden !important;
@@ -1797,7 +1798,7 @@ html, body {
   background: linear-gradient(135deg, #2B1744 0%, #4E2A7A 58%, #6D3B9E 100%) !important;
   border: 1px solid rgba(230, 184, 76, 0.42) !important;
   border-radius: 12px !important;
-  padding: 8px 11px !important;
+  padding: 7px 10px !important;
   box-shadow: 0 4px 12px rgba(46, 26, 71, 0.16) !important;
   color: #FFFDF9 !important;
 }
@@ -1841,7 +1842,7 @@ html, body {
   border: 1px solid rgba(78, 42, 122, 0.16) !important;
   border-left: 1px solid rgba(78, 42, 122, 0.16) !important;
   border-radius: 11px !important;
-  padding: 6px 8px !important;
+  padding: 5px 8px !important;
   box-shadow: 0 2px 5px rgba(46, 26, 71, 0.04) !important;
   display: flex !important;
   align-items: center !important;
@@ -1913,7 +1914,7 @@ html, body {
   background: linear-gradient(155deg, #241438 0%, #381F56 100%) !important;
   border: 1px solid rgba(230, 184, 76, 0.34) !important;
   border-radius: 12px !important;
-  padding: 7px 9px !important;
+  padding: 6px 8px !important;
   box-shadow: 0 4px 12px rgba(36, 20, 56, 0.18) !important;
   color: #FFFDF9 !important;
   flex: 0 0 auto !important;
