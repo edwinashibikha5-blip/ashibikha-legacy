@@ -234,6 +234,24 @@ window.AshibikhaBus = (() => {
     <div class="qcard" onclick="goTab('t3',3)"><div class="ic">&#127968;</div><div><b>Homestead &amp; Hub</b><span id="kDone">0/11 Milestones</span></div></div>
     <div class="qcard" onclick="goTab('t4',4)"><div class="ic">&#127925;</div><div><b>Legacy</b><span>Growth &amp; Generations</span></div></div>
   </div>
+  <div id="homeOverviewTable" class="cov-table-wrap">
+  <table class="cov-table">
+    <tbody>
+      <tr>
+        <td class="ct-lbl">🌅 Morning Word</td>
+        <td class="ct-val">6:30 AM – 12:00 PM</td>
+        <td class="ct-lbl">🕯 Evening Altar</td>
+        <td class="ct-val">After 8:30 PM</td>
+      </tr>
+      <tr>
+        <td class="ct-lbl">🏛 Family Vision</td>
+        <td class="ct-val">Generational Legacy</td>
+        <td class="ct-lbl">📱 Covenant Sync</td>
+        <td class="ct-val" id="ctSyncState">Edwin &amp; Naomi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
   <div class="pillar-box">
     <h4>Our 5 Family Pillars (Edwin &amp; Naomi)</h4>
     <div class="plist" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px">
@@ -1706,31 +1724,31 @@ if (window.AshibikhaBus) {
 })();
 </script>
 <style id="ashibikhaHomeCohesionCss">
-/* Cohesive Cream, Royal Purple & Gold Home Dashboard (#t0) — Zero Vertical Scroll */
+/* Cohesive Cream, Royal Purple & Gold Table-Structured Home Dashboard (#t0) — Zero Scroll */
 html, body {
-  background: linear-gradient(180deg, #F5EFFB 0%, #FAF6EE 48%, #F4EFE6 100%) !important;
+  background: linear-gradient(180deg, #F3ECFA 0%, #FAF5EC 52%, #F3EDE2 100%) !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow-x: hidden !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
 }
 .wrap {
-  padding: 7px 11px 64px !important;
-  min-height: 100dvh !important;
+  padding: 6px 10px 62px !important;
+  height: 100dvh !important;
   max-height: 100dvh !important;
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
+  overflow: hidden !important;
   background: transparent !important;
 }
-/* Unified Topbar */
 .topbar {
-  background: rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(74, 39, 107, 0.14) !important;
-  border-radius: 14px !important;
-  padding: 6px 10px !important;
-  margin: 0 0 6px !important;
-  box-shadow: 0 2px 10px rgba(46, 26, 71, 0.06) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(78, 42, 122, 0.16) !important;
+  border-radius: 12px !important;
+  padding: 5px 9px !important;
+  margin: 0 0 5px !important;
+  box-shadow: 0 2px 8px rgba(46, 26, 71, 0.06) !important;
   flex-shrink: 0 !important;
 }
 .topbar .brand b, .topbar .brand span {
@@ -1740,13 +1758,13 @@ html, body {
   border: 2px solid #D4A438 !important;
 }
 
-/* Home Tab (#t0) Tight Vertical Rhythm */
+/* Home Tab (#t0): Tight, Zero-Gap Vertical Stack */
 #t0.active {
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
   flex: 1 1 auto !important;
-  gap: 6px !important;
+  gap: 5px !important;
   overflow: hidden !important;
   padding: 0 !important;
 }
@@ -1755,125 +1773,184 @@ html, body {
   flex-shrink: 0 !important;
 }
 
-/* Connected Greeting Strip */
+/* Greeting Banner */
 #t0 .greet {
-  background: linear-gradient(90deg, rgba(107, 63, 160, 0.10), rgba(230, 184, 76, 0.12)) !important;
-  border: 1px solid rgba(107, 63, 160, 0.15) !important;
-  border-radius: 12px !important;
-  padding: 6px 11px !important;
+  background: linear-gradient(90deg, rgba(107, 63, 160, 0.12), rgba(230, 184, 76, 0.15)) !important;
+  border: 1px solid rgba(107, 63, 160, 0.18) !important;
+  border-radius: 11px !important;
+  padding: 5px 10px !important;
 }
 #t0 .greet h2 {
-  font-size: 1.02rem !important;
-  line-height: 1.18 !important;
+  font-size: 0.98rem !important;
+  line-height: 1.15 !important;
   margin: 0 0 1px !important;
   color: #2E1A47 !important;
 }
 #t0 .greet p {
-  font-size: 0.71rem !important;
+  font-size: 0.68rem !important;
   margin: 0 !important;
   color: #5D4B73 !important;
 }
 
-/* Inspirational Royal Purple & Gold Covenant Word Card */
+/* Daily Covenant Word Hero */
 #t0 .hero {
   background: linear-gradient(135deg, #2B1744 0%, #4E2A7A 58%, #6D3B9E 100%) !important;
-  border: 1px solid rgba(230, 184, 76, 0.38) !important;
-  border-radius: 14px !important;
-  padding: 9px 12px !important;
-  box-shadow: 0 5px 14px rgba(46, 26, 71, 0.18) !important;
+  border: 1px solid rgba(230, 184, 76, 0.42) !important;
+  border-radius: 12px !important;
+  padding: 8px 11px !important;
+  box-shadow: 0 4px 12px rgba(46, 26, 71, 0.16) !important;
   color: #FFFDF9 !important;
 }
 #t0 .hero .live-tag {
-  background: rgba(230, 184, 76, 0.20) !important;
+  background: rgba(230, 184, 76, 0.22) !important;
   color: #FFD97D !important;
   border: 1px solid rgba(230, 184, 76, 0.35) !important;
-  font-size: 0.60rem !important;
-  padding: 2px 7px !important;
-  margin-bottom: 3px !important;
+  font-size: 0.58rem !important;
+  padding: 1px 6px !important;
+  margin-bottom: 2px !important;
 }
 #t0 .hero h3 {
-  font-size: 1.00rem !important;
-  line-height: 1.15 !important;
-  margin: 2px 0 !important;
+  font-size: 0.96rem !important;
+  line-height: 1.12 !important;
+  margin: 1px 0 !important;
   color: #FFFFFF !important;
 }
 #t0 .hero p {
-  font-size: 0.73rem !important;
-  line-height: 1.22 !important;
-  margin: 2px 0 6px !important;
+  font-size: 0.70rem !important;
+  line-height: 1.18 !important;
+  margin: 2px 0 5px !important;
   color: #EDE4F7 !important;
 }
 #t0 .hero .hero-btn {
   background: linear-gradient(90deg, #F6E6B8 0%, #FFF7E2 100%) !important;
   color: #2E1A47 !important;
   font-weight: 700 !important;
-  padding: 5px 12px !important;
-  font-size: 0.73rem !important;
-  border-radius: 9px !important;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15) !important;
+  padding: 4px 11px !important;
+  font-size: 0.70rem !important;
+  border-radius: 8px !important;
 }
 
-/* Cohesive 2x2 Navigation Grid (No Heavy Side Brackets) */
+/* 2x2 Summary Grid */
 #t0 .grid2 {
   display: grid !important;
   grid-template-columns: 1fr 1fr !important;
-  gap: 6px !important;
+  gap: 5px !important;
 }
 #t0 .qcard {
   background: #FFFDF9 !important;
-  border: 1px solid rgba(78, 42, 122, 0.15) !important;
-  border-left: 1px solid rgba(78, 42, 122, 0.15) !important;
-  border-radius: 12px !important;
-  padding: 7px 9px !important;
-  box-shadow: 0 2px 6px rgba(46, 26, 71, 0.05) !important;
+  border: 1px solid rgba(78, 42, 122, 0.16) !important;
+  border-left: 1px solid rgba(78, 42, 122, 0.16) !important;
+  border-radius: 11px !important;
+  padding: 6px 8px !important;
+  box-shadow: 0 2px 5px rgba(46, 26, 71, 0.04) !important;
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 7px !important;
 }
 #t0 .qcard .ic {
-  width: 28px !important;
-  height: 28px !important;
-  border-radius: 8px !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 7px !important;
   background: #F3EBFC !important;
-  font-size: 0.90rem !important;
+  font-size: 0.85rem !important;
   flex-shrink: 0 !important;
 }
 #t0 .qcard b {
-  font-size: 0.78rem !important;
-  line-height: 1.12 !important;
+  font-size: 0.75rem !important;
+  line-height: 1.1 !important;
   color: #2E1A47 !important;
   display: block !important;
 }
 #t0 .qcard span {
-  font-size: 0.66rem !important;
-  line-height: 1.12 !important;
+  font-size: 0.64rem !important;
+  line-height: 1.1 !important;
   color: #6B5A7E !important;
   display: block !important;
 }
 
-/* Deep Royal Velvet Pillars & Covenant Pulse Card */
+/* Structured Covenant Rhythm Table */
+#t0 .cov-table-wrap {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(78, 42, 122, 0.18) !important;
+  border-radius: 11px !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 6px rgba(46, 26, 71, 0.05) !important;
+}
+#t0 .cov-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+  font-size: 0.64rem !important;
+}
+#t0 .cov-table td {
+  padding: 4px 6px !important;
+  border-bottom: 1px solid rgba(78, 42, 122, 0.10) !important;
+  border-right: 1px solid rgba(78, 42, 122, 0.08) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#t0 .cov-table tr:last-child td {
+  border-bottom: none !important;
+}
+#t0 .cov-table td:last-child {
+  border-right: none !important;
+}
+#t0 .ct-lbl {
+  background: #F5EEFC !important;
+  color: #3E2063 !important;
+  font-weight: 700 !important;
+  width: 23% !important;
+}
+#t0 .ct-val {
+  color: #2E1A47 !important;
+  font-weight: 600 !important;
+  width: 27% !important;
+}
+
+/* Structured 5-Pillar Matrix & Covenant Pulse Card */
 #t0 .pillar-box {
   background: linear-gradient(155deg, #241438 0%, #381F56 100%) !important;
-  border: 1px solid rgba(230, 184, 76, 0.30) !important;
-  border-radius: 14px !important;
-  padding: 8px 10px !important;
-  box-shadow: 0 5px 14px rgba(36, 20, 56, 0.18) !important;
+  border: 1px solid rgba(230, 184, 76, 0.34) !important;
+  border-radius: 12px !important;
+  padding: 7px 9px !important;
+  box-shadow: 0 4px 12px rgba(36, 20, 56, 0.18) !important;
   color: #FFFDF9 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
 }
 #t0 .pillar-box h4 {
-  font-size: 0.68rem !important;
-  margin: 0 0 5px !important;
+  font-size: 0.66rem !important;
+  margin: 0 0 4px !important;
   color: #FFD97D !important;
   letter-spacing: 0.04em !important;
 }
 #t0 .plist {
   display: grid !important;
   grid-template-columns: 1fr 1fr !important;
-  gap: 3px 8px !important;
-  font-size: 0.69rem !important;
-  line-height: 1.18 !important;
-  margin-bottom: 6px !important;
-  color: #F3ECFA !important;
+  gap: 0 !important;
+  border: 1px solid rgba(255, 217, 125, 0.18) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  font-size: 0.66rem !important;
+  line-height: 1.15 !important;
+  margin-bottom: 5px !important;
+  color: #F5EEFC !important;
+}
+#t0 .plist > div {
+  padding: 3px 6px !important;
+  border-bottom: 1px solid rgba(255, 217, 125, 0.14) !important;
+  border-right: 1px solid rgba(255, 217, 125, 0.14) !important;
+}
+#t0 .plist > div:nth-child(even) {
+  border-right: none !important;
+}
+#t0 .plist > div:last-child {
+  border-bottom: none !important;
+  border-right: none !important;
 }
 #t0 .plist strong {
   color: #FFD97D !important;
@@ -1888,9 +1965,9 @@ html, body {
   background: #FAF5EE !important;
   color: #2E1A47 !important;
   border: 1px solid rgba(230, 184, 76, 0.45) !important;
-  padding: 6px 3px !important;
-  border-radius: 9px !important;
-  font-size: 0.68rem !important;
+  padding: 5px 3px !important;
+  border-radius: 8px !important;
+  font-size: 0.66rem !important;
   font-weight: 700 !important;
   line-height: 1.1 !important;
   text-align: center !important;
@@ -1905,10 +1982,10 @@ html, body {
   display: none !important;
 }
 
-/* Cohesive Bottom Nav Accent */
+/* Cohesive Bottom Nav */
 .nav {
   background: #FFFDF9 !important;
-  border-top: 1px solid rgba(78, 42, 122, 0.14) !important;
+  border-top: 1px solid rgba(78, 42, 122, 0.15) !important;
 }
 .nav .nb.active, .nav button.active {
   color: #4E2A7A !important;
