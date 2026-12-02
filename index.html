@@ -268,6 +268,14 @@ window.AshibikhaBus = (() => {
       <div class="pbtn" id="p3" onclick="togPulse('p3')">&#128737;&#65039;<br>Disciplined</div>
     </div>
   </div>
+
+  <div id="homeLivingTicker" style="background:linear-gradient(90deg,rgba(78,42,122,0.10),rgba(230,184,76,0.16));border:1px solid rgba(78,42,122,0.18);border-radius:11px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+  <div onclick="goTab('t4',4)" style="min-width:0;flex:1;cursor:pointer;">
+    <div id="hltTop" style="font-size:0.65rem;font-weight:800;color:#2E1A47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">⏳ 2036 Time-Capsule • Planted in Faith</div>
+    <div id="hltSub" style="font-size:0.61rem;color:#5D4B73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Wed Focus: Christ-like character &amp; wisdom for generations</div>
+  </div>
+  <button type="button" onclick="goTab('t4',4);setTimeout(()=>document.getElementById('voiceRecBtn')?.focus(),150)" style="background:linear-gradient(135deg,#2E1A47,#4E2A7A);color:#FFD97D;border:1px solid #C59B27;border-radius:8px;padding:5px 9px;font-size:0.65rem;font-weight:700;white-space:nowrap;cursor:pointer;">🎙 Voice Blessing</button>
+</div>
 </div>
 <div id="t1" class="scroll-tab hide">
   <div id="devConsistencyCard" class="card" style="background:linear-gradient(135deg,#2B1744 0%,#4E2A7A 100%);color:#FFFDF9;border:1px solid rgba(230,184,76,0.40);border-radius:14px;padding:10px 12px;margin-bottom:10px;">
@@ -2224,7 +2232,46 @@ body .wrap div#t0.tab.active .pulse-row {
     const w=window.open("","_blank");if(!w)return;
     const ch=caps.length?caps.map(c=>`<div style="margin-bottom:14px;border-bottom:1px solid #e5dccb;padding-bottom:8px;"><b>${c.title}</b> (Unlocks ${c.unlockDate})<p>${today>=c.unlockDate?c.body.replace(/</g,"&lt;"):"<em>[Sealed until "+c.unlockDate+"]</em>"}</p></div>`).join(""):"<p>No time-capsules yet.</p>";
     const dh=entries.length?entries.map(e=>`<div style="margin-bottom:12px;border-bottom:1px solid #e5dccb;padding-bottom:8px;"><b>${e.d||""} — ${e.ch||"Word"}</b><p>${(e.n||e.txt||"").replace(/</g,"&lt;")}</p></div>`).join(""):"<p>No daily entries yet.</p>";
-    w.document.write(`<!doctype html><html><head><title>Ashibikha Legacy Book ${yr}</title><style>body{font-family:Georgia,serif;max-width:680px;margin:28px auto;padding:0 18px;color:#231f20;background:#fffdf9;}h1{color:#2e1a47;border-bottom:2px solid #c59b27;}h2{color:#4e2a7a;}@media print{button{display:none;}}</style></head><body><button onclick="window.print()" style="padding:8px 14px;background:#2e1a47;color:#ffd97d;border:none;border-radius:6px;font-weight:bold;">🖨 Print / Save PDF</button><h1>The Ashibikha Family Legacy — ${yr}</h1><p>Edwin &amp; Naomi Ashibikha • Endebess, Kenya</p><h2>I. Generational Time-Capsules</h2>${ch}<h2>II. Daily Covenant Word Journal</h2>${dh}</body></html>`);
+    w.document.write(`<!doctype html><html><head><title>Ashibikha Legacy Book ${yr}</title><style>body{font-family:Georgia,serif;max-width:680px;margin:28px auto;padding:0 18px;color:#231f20;background:#fffdf9;}h1{color:#2e1a47;border-bottom:2px solid #c59b27;}h2{color:#4e2a7a;}@media print{button{display:none;}}</style></head><body><button onclick="window.print()" style="padding:8px 14px;background:#2e1a47;color:#ffd97d;border:none;border-radius:6px;font-weight:bold;">🖨 Print / Save PDF</button><h1>The Ashibikha Family Legacy — ${yr}</h1><p>Edwin &amp; Naomi Ashibikha • Endebess, Kenya</p><h2>I. Generational Time-Capsules</h2>${ch}<h2>II. Daily Covenant Word Journal</h2>${dh}<script id="ashibikhaHomeTickerJs">
+(function(){
+  const FOCUS = [
+    "Sun Focus: Household covenant protection & rest",
+    "Mon Focus: Prayers we want our grandchildren to see",
+    "Tue Focus: Scripture anchor through every season",
+    "Wed Focus: Christ-like character & family unity",
+    "Thu Focus: Gratitude for God's faithful provision",
+    "Fri Focus: Practical wisdom & stewardship skills",
+    "Sat Focus: Future birthday & graduation blessings"
+  ];
+  window.updateHomeTicker = function(){
+    const topEl = document.getElementById("hltTop");
+    const subEl = document.getElementById("hltSub");
+    if (!topEl || !subEl) return;
+    subEl.textContent = FOCUS[new Date().getDay()];
+    try {
+      const caps = JSON.parse(localStorage.getItem("ashibikha_time_capsules_v1") || "[]");
+      const voices = JSON.parse(localStorage.getItem("ashibikha_voice_meta_v1") || "[]");
+      const today = new Date().toLocaleDateString("en-CA");
+      const nextCap = caps.find(c => c.unlockDate > today) || caps[0];
+      if (nextCap) {
+        const days = Math.max(0, Math.ceil((new Date(nextCap.unlockDate) - new Date(today)) / 86400000));
+        topEl.textContent = `⏳ ${nextCap.title} • Unlocks in ${days}d (${voices.length} Voice)`;
+      } else if (voices.length) {
+        topEl.textContent = `🏮 ${voices.length} Voice Blessing${voices.length===1?"":"s"} Preserved in Vault`;
+      } else {
+        topEl.textContent = "⏳ 2036 Time-Capsule • Tap to seal a future blessing";
+      }
+    } catch (_) {}
+  };
+  if (window.AshibikhaBus) {
+    AshibikhaBus.on("altar:updated", updateHomeTicker);
+    AshibikhaBus.on("sync:pulled", updateHomeTicker);
+    AshibikhaBus.on("tab:changed", updateHomeTicker);
+  }
+  document.addEventListener("DOMContentLoaded", () => setTimeout(updateHomeTicker, 350));
+})();
+</script>
+</body></html>`);
     w.document.close();
   };
 
