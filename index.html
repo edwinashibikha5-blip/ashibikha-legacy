@@ -224,6 +224,135 @@ window.AshibikhaBus = (() => {
   return bus;
 })();
 </script>
+<style id="ashibikhaHomeCohesionCss">
+/* Unified, cohesive Home dashboard (#t0) with zero vertical scrolling */
+body, .wrap {
+  background: #f5f2eb !important;
+}
+.wrap {
+  padding: 8px 12px 68px !important;
+  min-height: 100dvh !important;
+  box-sizing: border-box !important;
+}
+.topbar {
+  background: #ffffff !important;
+  border: 1px solid rgba(22, 61, 44, 0.10) !important;
+  border-radius: 14px !important;
+  padding: 7px 10px !important;
+  margin-bottom: 8px !important;
+  box-shadow: 0 2px 8px rgba(22, 61, 44, 0.04) !important;
+}
+#t0.active, #t0 {
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+#t0 > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#t0 .greet {
+  padding: 2px 4px !important;
+}
+#t0 .greet h2 {
+  font-size: 1.12rem !important;
+  line-height: 1.2 !important;
+  margin: 0 0 2px !important;
+  color: #163d2c !important;
+}
+#t0 .greet p {
+  font-size: 0.74rem !important;
+  margin: 0 !important;
+  color: #5b6960 !important;
+}
+#t0 .hero {
+  border-radius: 14px !important;
+  padding: 11px 13px !important;
+  box-shadow: 0 4px 12px rgba(22, 61, 44, 0.12) !important;
+}
+#t0 .hero .live-tag {
+  font-size: 0.62rem !important;
+  padding: 2px 7px !important;
+  margin-bottom: 4px !important;
+}
+#t0 .hero h3 {
+  font-size: 1.05rem !important;
+  margin: 2px 0 !important;
+}
+#t0 .hero p {
+  font-size: 0.76rem !important;
+  line-height: 1.25 !important;
+  margin: 2px 0 7px !important;
+}
+#t0 .hero .hero-btn {
+  padding: 6px 12px !important;
+  font-size: 0.75rem !important;
+  border-radius: 9px !important;
+}
+#t0 .grid2 {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+}
+#t0 .qcard {
+  background: #ffffff !important;
+  border: 1px solid rgba(22, 61, 44, 0.11) !important;
+  border-left: 3px solid #163d2c !important;
+  border-radius: 12px !important;
+  padding: 8px 10px !important;
+  box-shadow: 0 2px 6px rgba(22, 61, 44, 0.04) !important;
+  align-items: center !important;
+}
+#t0 .qcard .ic {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+}
+#t0 .qcard b {
+  font-size: 0.80rem !important;
+  line-height: 1.15 !important;
+  color: #163d2c !important;
+}
+#t0 .qcard span {
+  font-size: 0.68rem !important;
+  line-height: 1.15 !important;
+}
+#t0 .pillar-box {
+  border-radius: 14px !important;
+  padding: 10px 11px !important;
+  box-shadow: 0 4px 12px rgba(22, 61, 44, 0.14) !important;
+}
+#t0 .pillar-box h4 {
+  font-size: 0.70rem !important;
+  margin: 0 0 6px !important;
+  letter-spacing: 0.04em !important;
+}
+#t0 .plist {
+  gap: 4px 8px !important;
+  font-size: 0.72rem !important;
+  line-height: 1.2 !important;
+  margin-bottom: 8px !important;
+}
+#t0 .pulse-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 6px !important;
+  margin-top: 4px !important;
+}
+#t0 .pbtn {
+  padding: 6px 4px !important;
+  border-radius: 10px !important;
+  font-size: 0.70rem !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+}
+#t0 .pbtn br {
+  display: none !important;
+}
+</style>
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150845" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
