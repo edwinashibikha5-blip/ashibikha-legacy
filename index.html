@@ -224,10 +224,11 @@ window.AshibikhaBus = (() => {
   return bus;
 })();
 </script>
+<link rel="preconnect" href="https://googleapis.com"><link href="https://googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet"><style id="ashibikhaHeirloomTypeCss">.heirloom-serif,#heroPr,#t1 blockquote,#t1 .verse-txt,#t4 .legacy-quote{font-family:"Lora",Georgia,serif!important;}</style>
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150845" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
-  <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><button class="hero-btn" onclick="goTab('t1',1)">Reflect &amp; Pray Together</button></div>
+  <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><div style="display:flex;gap:5px;align-items:center;flex-wrap:nowrap;"><button type="button" class="hero-btn" onclick="speakDailyWord(this)" style="padding:4px 9px;font-size:0.68rem;">🔊 Listen</button><button type="button" class="hero-btn" onclick="goTab('t1',1)" style="padding:4px 10px;font-size:0.68rem;">📖 Reflect</button><button type="button" class="hero-btn" onclick="start2036Capsule()" style="padding:4px 9px;font-size:0.68rem;background:rgba(230,184,76,0.24);color:#FFD97D;border:1px solid rgba(230,184,76,0.45);">⏳ Note for 2036</button></div></div>
   <div class="grid2">
     <div class="qcard" onclick="goTab('t1',1)"><div class="ic">&#128214;</div><div><b>Daily Word</b><span id="kWord">0 Entries Saved</span></div></div>
     <div class="qcard" onclick="goTab('t2',2)"><div class="ic">&#128176;</div><div><b>Stewardship</b><span>Wealth &amp; Assets</span></div></div>
@@ -371,6 +372,24 @@ window.AshibikhaBus = (() => {
 
 </div>
 <div id="t4" class="scroll-tab hide">
+  <div id="timeCapsuleVaultCard" class="card" style="background:linear-gradient(145deg,#2B1744 0%,#4E2A7A 100%);color:#FFFDF9;border:1px solid rgba(230,184,76,0.45);border-radius:14px;padding:11px 12px;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:0.74rem;font-weight:800;letter-spacing:0.05em;color:#FFD97D;">⏳ GENERATIONAL TIME-CAPSULE &amp; VOICE VAULT</span>
+      <button type="button" onclick="exportAnnualLegacyBook()" style="background:linear-gradient(90deg,#E6B84C,#F5D27A);color:#1F1033;border:none;border-radius:8px;padding:4px 9px;font-size:0.68rem;font-weight:800;cursor:pointer;">📖 Annual Book</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+      <input id="tcTitle" type="text" placeholder="Title / Recipient" style="background:#FFFDF9;color:#2E1A47;border:1px solid #C59B27;border-radius:8px;padding:6px 8px;font-size:0.74rem;">
+      <input id="tcUnlockDate" type="date" value="2036-12-02" style="background:#FFFDF9;color:#2E1A47;border:1px solid #C59B27;border-radius:8px;padding:6px 8px;font-size:0.74rem;">
+    </div>
+    <textarea id="tcBody" rows="2" class="heirloom-serif" placeholder="Write a blessing or prayer to unlock on the future date..." style="width:100%;box-sizing:border-box;background:#FAF6EE;color:#2E1A47;border:1px solid #C59B27;border-radius:8px;padding:7px 9px;font-size:0.78rem;margin-bottom:7px;"></textarea>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <button type="button" onclick="sealTimeCapsule()" style="background:linear-gradient(90deg,#E6B84C,#F5D27A);color:#1F1033;border:none;border-radius:8px;padding:6px 11px;font-size:0.72rem;font-weight:800;cursor:pointer;">⏳ Seal Time-Capsule</button>
+      <button type="button" id="voiceRecBtn" onclick="toggleVoicePrayerRecord()" style="background:rgba(255,255,255,0.12);color:#FFD97D;border:1px solid rgba(230,184,76,0.45);border-radius:8px;padding:6px 10px;font-size:0.72rem;font-weight:700;cursor:pointer;">🎙 Record 60s Voice</button>
+      <span id="voiceRecStatus" style="font-size:0.66rem;color:#EDE4F7;"></span>
+    </div>
+    <div id="tcList" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;"></div>
+    <div id="voiceList" style="margin-top:6px;display:flex;flex-direction:column;gap:5px;"></div>
+  </div>
 
 
 <div class="card">
@@ -2108,6 +2127,112 @@ body .wrap div#t0.tab.active .pulse-row {
   }
 
   document.addEventListener("DOMContentLoaded", () => setTimeout(renderDevotionalConsistency, 250));
+})();
+</script>
+<script id="ashibikhaVaultEngineJs">
+(function(){
+  const TC_KEY="ashibikha_time_capsules_v1", V_KEY="ashibikha_voice_meta_v1";
+  let mediaRec=null, chunks=[], recTimer=null, recSecs=0;
+
+  window.speakDailyWord=function(btn){
+    if(!("speechSynthesis" in window))return;
+    if(speechSynthesis.speaking){speechSynthesis.cancel();if(btn)btn.textContent="🔊 Listen";return;}
+    const ch=document.getElementById("heroCh")?.textContent||"Daily Covenant Word";
+    const pr=document.getElementById("heroPr")?.textContent||"";
+    const u=new SpeechSynthesisUtterance(ch+". "+pr);
+    u.rate=0.95; u.onend=()=>{if(btn)btn.textContent="🔊 Listen";};
+    if(btn)btn.textContent="⏹ Stop"; speechSynthesis.speak(u);
+  };
+
+  window.start2036Capsule=function(){
+    const ch=document.getElementById("heroCh")?.textContent||"Today's Scripture";
+    const pr=document.getElementById("heroPr")?.textContent||"";
+    if(typeof goTab==="function")goTab("t4",4);
+    setTimeout(()=>{
+      const t=document.getElementById("tcTitle"),b=document.getElementById("tcBody"),d=document.getElementById("tcUnlockDate");
+      if(d&&!d.value)d.value="2036-12-02";
+      if(t&&!t.value)t.value="Covenant Blessing ("+ch+")";
+      if(b&&!b.value)b.value="Anchored in "+ch+" — “"+pr+"”\n\nOur prayer for 2036: ";
+      b?.focus();
+    },120);
+  };
+
+  function loadCapsules(){
+    try{
+      const loc=JSON.parse(localStorage.getItem(TC_KEY)||"[]");
+      const st=(typeof S!=="undefined"&&Array.isArray(S.timeCapsules))?S.timeCapsules:[];
+      const map=new Map();[...st,...loc].forEach(c=>{if(c&&c.id)map.set(c.id,c);});
+      const merged=[...map.values()].sort((a,b)=>(a.unlockDate||"").localeCompare(b.unlockDate||""));
+      localStorage.setItem(TC_KEY,JSON.stringify(merged));
+      if(typeof S!=="undefined")S.timeCapsules=merged;
+      return merged;
+    }catch(_){return[];}
+  }
+
+  window.sealTimeCapsule=function(){
+    const title=(document.getElementById("tcTitle")?.value||"").trim()||"Family Time-Capsule";
+    const unlockDate=document.getElementById("tcUnlockDate")?.value||"2036-12-02";
+    const body=(document.getElementById("tcBody")?.value||"").trim();
+    if(!body)return;
+    const list=loadCapsules();
+    list.push({id:"tc_"+Date.now(),created:new Date().toLocaleDateString("en-CA"),title,unlockDate,body});
+    localStorage.setItem(TC_KEY,JSON.stringify(list));
+    if(typeof S!=="undefined"){S.timeCapsules=list;if(typeof save==="function")save();if(typeof pushCloud==="function")pushCloud(false);}
+    document.getElementById("tcTitle").value="";document.getElementById("tcBody").value="";
+    renderTimeCapsules();
+    if(window.AshibikhaBus)AshibikhaBus.emit("altar:updated",{type:"time-capsule"});
+  };
+
+  window.renderTimeCapsules=function(){
+    const box=document.getElementById("tcList");if(!box)return;
+    const list=loadCapsules(),today=new Date().toLocaleDateString("en-CA");
+    box.innerHTML=list.map(c=>{
+      const ok=today>=c.unlockDate,days=Math.max(0,Math.ceil((new Date(c.unlockDate)-new Date(today))/86400000));
+      return `<div style="background:rgba(255,255,255,0.08);border:1px solid rgba(230,184,76,0.32);border-radius:10px;padding:7px 9px;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:0.74rem;color:#FFD97D;">${ok?"🔓":"⏳"} ${c.title.replace(/</g,"&lt;")}</strong><span style="font-size:0.64rem;background:rgba(230,184,76,0.20);color:#FFD97D;padding:2px 6px;border-radius:99px;">${ok?"Unlocked":"Unlocks "+c.unlockDate+" ("+days+"d)"}</span></div><div class="heirloom-serif" style="font-size:0.74rem;color:#F3ECFA;margin-top:4px;">${ok?c.body.replace(/</g,"&lt;"):"<em>Sealed until "+c.unlockDate+" — planted with prayer.</em>"}</div></div>`;
+    }).join("");
+  };
+
+  function openVDB(){return new Promise((res,rej)=>{const r=indexedDB.open("ashibikha_voice_db",1);r.onupgradeneeded=()=>r.result.createObjectStore("clips",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+  window.playVoiceClip=async function(id){const db=await openVDB();const rec=await new Promise(r=>{const q=db.transaction("clips","readonly").objectStore("clips").get(id);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);});if(rec&&rec.blob)new Audio(URL.createObjectURL(rec.blob)).play();};
+  window.toggleVoicePrayerRecord=async function(){
+    const btn=document.getElementById("voiceRecBtn"),st=document.getElementById("voiceRecStatus");
+    if(mediaRec&&mediaRec.state==="recording"){mediaRec.stop();return;}
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recSecs=0;mediaRec=new MediaRecorder(stream);
+      mediaRec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+      mediaRec.onstop=async()=>{
+        clearInterval(recTimer);stream.getTracks().forEach(t=>t.stop());if(btn)btn.textContent="🎙 Record 60s Voice";if(st)st.textContent="Saved!";
+        const id="vp_"+Date.now(),blob=new Blob(chunks,{type:"audio/webm"}),db=await openVDB();
+        await new Promise(r=>{const tx=db.transaction("clips","readwrite");tx.objectStore("clips").put({id,blob});tx.oncomplete=r;});
+        const l=JSON.parse(localStorage.getItem(V_KEY)||"[]");l.unshift({id,date:new Date().toLocaleDateString("en-CA"),secs:recSecs||1});
+        localStorage.setItem(V_KEY,JSON.stringify(l.slice(0,30)));renderVoiceClips();
+        if(window.AshibikhaBus)AshibikhaBus.emit("altar:updated",{type:"voice-prayer"});
+      };
+      mediaRec.start();if(btn)btn.textContent="⏹ Stop";
+      recTimer=setInterval(()=>{recSecs++;if(st)st.textContent="Rec "+recSecs+"s/60s";if(recSecs>=60&&mediaRec.state==="recording")mediaRec.stop();},1000);
+    }catch(_){if(st)st.textContent="Allow mic access";}
+  };
+  window.renderVoiceClips=function(){
+    const box=document.getElementById("voiceList");if(!box)return;
+    const l=JSON.parse(localStorage.getItem(V_KEY)||"[]");
+    box.innerHTML=l.map(v=>`<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(230,184,76,0.14);border:1px solid rgba(230,184,76,0.35);border-radius:9px;padding:5px 9px;"><span style="font-size:0.70rem;color:#FFD97D;font-weight:700;">🏮 Voice Prayer • ${v.date} (${v.secs}s)</span><button type="button" onclick="playVoiceClip('${v.id}')" style="background:#FFD97D;color:#1F1033;border:none;border-radius:7px;padding:3px 9px;font-size:0.68rem;font-weight:800;cursor:pointer;">▶ Play</button></div>`).join("");
+  };
+
+  window.exportAnnualLegacyBook=function(){
+    const caps=loadCapsules(),today=new Date().toLocaleDateString("en-CA"),yr=new Date().getFullYear();
+    const entries=(typeof S!=="undefined"&&Array.isArray(S.entries))?S.entries:[];
+    const w=window.open("","_blank");if(!w)return;
+    const ch=caps.length?caps.map(c=>`<div style="margin-bottom:14px;border-bottom:1px solid #e5dccb;padding-bottom:8px;"><b>${c.title}</b> (Unlocks ${c.unlockDate})<p>${today>=c.unlockDate?c.body.replace(/</g,"&lt;"):"<em>[Sealed until "+c.unlockDate+"]</em>"}</p></div>`).join(""):"<p>No time-capsules yet.</p>";
+    const dh=entries.length?entries.map(e=>`<div style="margin-bottom:12px;border-bottom:1px solid #e5dccb;padding-bottom:8px;"><b>${e.d||""} — ${e.ch||"Word"}</b><p>${(e.n||e.txt||"").replace(/</g,"&lt;")}</p></div>`).join(""):"<p>No daily entries yet.</p>";
+    w.document.write(`<!doctype html><html><head><title>Ashibikha Legacy Book ${yr}</title><style>body{font-family:Georgia,serif;max-width:680px;margin:28px auto;padding:0 18px;color:#231f20;background:#fffdf9;}h1{color:#2e1a47;border-bottom:2px solid #c59b27;}h2{color:#4e2a7a;}@media print{button{display:none;}}</style></head><body><button onclick="window.print()" style="padding:8px 14px;background:#2e1a47;color:#ffd97d;border:none;border-radius:6px;font-weight:bold;">🖨 Print / Save PDF</button><h1>The Ashibikha Family Legacy — ${yr}</h1><p>Edwin &amp; Naomi Ashibikha • Endebess, Kenya</p><h2>I. Generational Time-Capsules</h2>${ch}<h2>II. Daily Covenant Word Journal</h2>${dh}</body></html>`);
+    w.document.close();
+  };
+
+  if(window.AshibikhaBus){
+    AshibikhaBus.on("tab:changed",()=>{renderTimeCapsules();renderVoiceClips();});
+    AshibikhaBus.on("sync:pulled",()=>{renderTimeCapsules();renderVoiceClips();});
+  }
+  document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{renderTimeCapsules();renderVoiceClips();},300));
 })();
 </script>
 </body></html>
