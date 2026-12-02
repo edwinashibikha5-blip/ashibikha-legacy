@@ -269,6 +269,14 @@ window.AshibikhaBus = (() => {
   </div>
 </div>
 <div id="t1" class="scroll-tab hide">
+  <div id="devConsistencyCard" class="card" style="background:linear-gradient(135deg,#2B1744 0%,#4E2A7A 100%);color:#FFFDF9;border:1px solid rgba(230,184,76,0.40);border-radius:14px;padding:10px 12px;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.05em;color:#FFD97D;">🔥 7-DAY DEVOTIONAL CONSISTENCY</span>
+      <span id="dcSummaryPill" style="font-size:0.68rem;font-weight:700;background:rgba(230,184,76,0.22);color:#FFD97D;padding:2px 8px;border-radius:99px;border:1px solid rgba(230,184,76,0.35);">0 Sealed • 0 Disciplined</span>
+    </div>
+    <div id="dcWeekGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;"></div>
+    <div id="dcTodayLog" style="margin-top:6px;font-size:0.68rem;color:#EDE4F7;border-top:1px solid rgba(255,217,125,0.18);padding-top:5px;">Tap Word Read, Family Altar, or Disciplined on Home to log today's timestamps.</div>
+  </div>
 <div class="card">
   <div class="row" style="justify-content:space-between;margin-bottom:6px"><label style="margin:0">Scripture &amp; Bible Version</label><select id="bv" onchange="svVer()" style="width:auto;margin:0;padding:5px 9px;font-size:.82rem"><option value="NIV">NIV</option><option value="NKJV">NKJV</option><option value="ESV">ESV</option><option value="NLT">NLT</option><option value="KJV">KJV</option><option value="SUV">Swahili (SUV)</option></select></div>
   <select id="md" onchange="pop()"><option value="proverbs">Proverbs (31-Day Wisdom)</option><option value="nehemiah">Nehemiah (Builder &amp; Leader)</option><option value="luke">Luke (Servant Leadership)</option><option value="book">All 66 Books (Chapter-by-Chapter)</option></select>
@@ -1223,7 +1231,7 @@ setTimeout(renderDynamicSteward, 250);
   const EVENING_LOG = "ashibikha_reminded_pm_v1";
 
   function todayStr() {
-    return new Date().toISOString().slice(0, 10);
+    return new Date().toLocaleDateString("en-CA");
   }
 
   function getPulse() {
@@ -2001,4 +2009,105 @@ body .wrap div#t0.tab.active .pulse-row {
   color: #4E2A7A !important;
 }
 </style>
+<script id="ashibikhaConsistencyJs">
+(function(){
+  const H_KEY = "ashibikha_covenant_history_v1";
+  const P_KEY = "ashibikha_covenant_pulse_v1";
+
+  function localDateKey(d = new Date()) {
+    return d.toLocaleDateString("en-CA");
+  }
+
+  function loadHist() {
+    try {
+      const localH = JSON.parse(localStorage.getItem(H_KEY) || "[]");
+      const stateH = (typeof S !== "undefined" && Array.isArray(S.pulseHistory)) ? S.pulseHistory : [];
+      const map = new Map();
+      [...stateH, ...localH].forEach(item => {
+        if (!item || !item.date) return;
+        const prev = map.get(item.date) || {};
+        map.set(item.date, {
+          date: item.date,
+          word: Boolean(prev.word || item.word),
+          wordAt: item.wordAt || prev.wordAt || "",
+          altar: Boolean(prev.altar || item.altar),
+          altarAt: item.altarAt || prev.altarAt || "",
+          disc: Boolean(prev.disc || item.disc),
+          discAt: item.discAt || prev.discAt || "",
+          sealed: Boolean((prev.word || item.word) && (prev.altar || item.altar) && (prev.disc || item.disc))
+        });
+      });
+      const merged = [...map.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 60);
+      try { localStorage.setItem(H_KEY, JSON.stringify(merged)); } catch (_) {}
+      if (typeof S !== "undefined") S.pulseHistory = merged;
+      return merged;
+    } catch (_) {
+      return [];
+    }
+  }
+
+  window.renderDevotionalConsistency = function() {
+    const grid = document.getElementById("dcWeekGrid");
+    const pill = document.getElementById("dcSummaryPill");
+    const logEl = document.getElementById("dcTodayLog");
+    if (!grid) return;
+
+    const hist = loadHist();
+    const byDate = new Map(hist.map(h => [h.date, h]));
+    const sealedTotal = hist.filter(h => h.sealed).length;
+    const discTotal = hist.filter(h => h.disc).length;
+    if (pill) pill.textContent = `${sealedTotal} Sealed • ${discTotal} Disciplined`;
+
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const cells = [];
+    for (let offset = 6; offset >= 0; offset--) {
+      const dt = new Date();
+      dt.setDate(dt.getDate() - offset);
+      const key = localDateKey(dt);
+      const rec = byDate.get(key) || {};
+      const isToday = offset === 0;
+      const border = isToday ? "1.5px solid #FFD97D" : "1px solid rgba(255,217,125,0.20)";
+      const bg = rec.sealed ? "rgba(230,184,76,0.28)" : "rgba(255,255,255,0.06)";
+      const dot = (ok) => `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${ok ? '#FFD97D' : 'rgba(255,255,255,0.22)'};"></span>`;
+      cells.push(`<div style="background:${bg};border:${border};border-radius:8px;padding:4px 2px;">
+        <div style="font-size:0.60rem;font-weight:700;color:${isToday ? '#FFD97D' : '#E5D8F5'};">${days[dt.getDay()]}</div>
+        <div style="font-size:0.62rem;color:#FFF;margin:1px 0;">${dt.getDate()}</div>
+        <div style="display:flex;justify-content:center;gap:2px;margin-top:2px;">${dot(rec.word)}${dot(rec.altar)}${dot(rec.disc)}</div>
+      </div>`);
+    }
+    grid.innerHTML = cells.join("");
+
+    const todayRec = byDate.get(localDateKey()) || {};
+    if (logEl) {
+      const parts = [];
+      if (todayRec.word) parts.push(`📖 Word (${todayRec.wordAt || "Done"})`);
+      if (todayRec.altar) parts.push(`🕯 Altar (${todayRec.altarAt || "Done"})`);
+      if (todayRec.disc) parts.push(`🛡 Disciplined (${todayRec.discAt || "Done"})`);
+      logEl.innerHTML = parts.length
+        ? `<strong>Today's Seals:</strong> ${parts.join(" • ")}`
+        : "Today's Seals: None logged yet — tap Word Read, Family Altar, or Disciplined on Home.";
+    }
+  };
+
+  // Hook into Pulse button clicks & Stand-By Bus
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest("#p1, #p2, #p3")) {
+      setTimeout(() => {
+        loadHist();
+        renderDevotionalConsistency();
+        if (typeof save === "function") save();
+        if (window.AshibikhaBus) AshibikhaBus.emit("pulse:toggled", { ts: Date.now() });
+      }, 150);
+    }
+  });
+
+  if (window.AshibikhaBus) {
+    AshibikhaBus.on("tab:changed", renderDevotionalConsistency);
+    AshibikhaBus.on("sync:pulled", renderDevotionalConsistency);
+    AshibikhaBus.on("app:wake", renderDevotionalConsistency);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => setTimeout(renderDevotionalConsistency, 250));
+})();
+</script>
 </body></html>
