@@ -156,28 +156,72 @@ details.altar-dr[open] summary { background: #F7F5EE; border-bottom: 1px solid #
 <script id="ashibikhaBusJs">
 window.AshibikhaBus = (() => {
   const listeners = new Map();
+  const sticky = new Map();
   const history = [];
-  return {
-    on(ev, fn) {
+  const deadLetters = [];
+  const lastFired = new Map();
+
+  function safeInvoke(ev, fn, payload, entry) {
+    try {
+      const res = fn(payload, entry);
+      if (res && typeof res.catch === "function") {
+        res.catch(err => deadLetters.unshift({ ev, ts: Date.now(), err: String(err) }));
+      }
+    } catch (err) {
+      deadLetters.unshift({ ev, ts: Date.now(), err: String(err) });
+      console.error("[Bus:" + ev + "]", err);
+    }
+    if (deadLetters.length > 20) deadLetters.pop();
+  }
+
+  const bus = {
+    on(ev, fn, opts = {}) {
       if (!listeners.has(ev)) listeners.set(ev, new Set());
       listeners.get(ev).add(fn);
+      if (opts.replay && sticky.has(ev)) {
+        const last = sticky.get(ev);
+        safeInvoke(ev, fn, last.payload, last);
+      }
       return () => listeners.get(ev)?.delete(fn);
     },
-    emit(ev, payload = {}) {
-      const entry = { ev, ts: Date.now(), payload };
-      history.unshift(entry);
-      if (history.length > 25) history.pop();
-      (listeners.get(ev) || []).forEach(fn => {
-        try { fn(payload, entry); } catch (e) { console.error("[Bus:" + ev + "]", e); }
-      });
-      (listeners.get("*") || []).forEach(fn => {
-        try { fn(payload, entry); } catch (_) {}
-      });
+    once(ev, fn) {
+      const off = bus.on(ev, (p, e) => { off(); fn(p, e); });
+      return off;
     },
-    audit() {
-      return { channels: [...listeners.keys()], recent: history };
+    emit(ev, payload = {}, opts = {}) {
+      const now = Date.now();
+      if (opts.dedupeMs && now - (lastFired.get(ev) || 0) < opts.dedupeMs) return false;
+      lastFired.set(ev, now);
+
+      const entry = { ev, ts: now, payload };
+      if (opts.sticky !== false) sticky.set(ev, entry);
+      history.unshift(entry);
+      if (history.length > 40) history.pop();
+
+      (listeners.get(ev) || []).forEach(fn => safeInvoke(ev, fn, payload, entry));
+      (listeners.get("*") || []).forEach(fn => safeInvoke(ev, fn, payload, entry));
+      return true;
+    },
+    last(ev) {
+      return sticky.get(ev)?.payload ?? null;
+    },
+    health() {
+      return {
+        status: deadLetters.length === 0 ? "HEALTHY" : "DEGRADED",
+        channels: [...listeners.keys()],
+        stickyKeys: [...sticky.keys()],
+        recentCount: history.length,
+        errors: deadLetters
+      };
     }
   };
+
+  window.addEventListener("online", () => bus.emit("net:online", { online: true }, { dedupeMs: 1000 }));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) bus.emit("app:wake", { ts: Date.now() }, { dedupeMs: 1500 });
+  });
+
+  return bus;
 })();
 </script>
 </head><body><div class="wrap">
@@ -1596,6 +1640,18 @@ if (window.AshibikhaBus) {
     renderDrawers();
   });
   AshibikhaBus.on("sync:pulled", renderDrawers);
+
+if (window.AshibikhaBus) {
+  AshibikhaBus.on("app:wake", () => {
+    if (typeof pullLatest === "function") pullLatest();
+    if (typeof renderDrawers === "function") renderDrawers();
+  });
+  AshibikhaBus.on("net:online", () => {
+    if (typeof pushCloud === "function") pushCloud();
+    if (typeof window.pushAllModulesToSpouse === "function") window.pushAllModulesToSpouse(true);
+  });
+}
+
   AshibikhaBus.on("altar:updated", () => {
     const p2 = document.getElementById("p2");
     if (p2 && !p2.classList.contains("on") && !p2.classList.contains("done")) p2.click();
