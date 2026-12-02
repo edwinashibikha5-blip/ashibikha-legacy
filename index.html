@@ -82,10 +82,10 @@ textarea{min-height:80px}
   #t0 .hero-btn { padding: 5px 12px !important; font-size: 11.5px !important; }
   #t0 .grid2 { gap: 7px !important; margin-bottom: 8px !important; }
   #t0 .qcard { padding: 8px 10px !important; }
-  #t0 .pillar-box { padding: 9px 12px !important; margin-bottom: 8px !important; }
+  body .wrap div#t0.tab.active .pillar-box { padding: 9px 12px !important; margin-bottom: 8px !important; }
   #t0 .pillar-box h4 { margin-bottom: 5px !important; font-size: 11px !important; }
   #t0 .plist { gap: 4px 8px !important; font-size: 11.5px !important; }
-  #t0 .pulse-row { gap: 6px !important; margin-top: 0 !important; }
+  body .wrap div#t0.tab.active .pulse-row { gap: 6px !important; margin-top: 0 !important; }
   #t0 .pbtn { padding: 6px 4px !important; font-size: 11px !important; line-height: 1.2 !important; }
 </style>
 <style id="ashibikhaProHome">
@@ -103,7 +103,7 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   flex: 1 !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
   gap: 8px !important;
   overflow: hidden !important;
 }
@@ -125,14 +125,14 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
 #t0 .hero-btn { padding: 6px 13px !important; font-size: 12px !important; }
 #t0 .grid2 { gap: 8px !important; margin: 0 !important; }
 #t0 .qcard { padding: 9px 11px !important; border-radius: 14px !important; }
-#t0 .pillar-box {
+body .wrap div#t0.tab.active .pillar-box {
   padding: 10px 12px !important;
   margin: 0 !important;
   border-radius: 16px !important;
 }
 #t0 .pillar-box h4 { margin-bottom: 5px !important; font-size: 11px !important; letter-spacing: 0.5px !important; }
 #t0 .plist { gap: 4px 10px !important; font-size: 12px !important; }
-#t0 .pulse-row { gap: 7px !important; margin-top: 7px !important; padding-top: 6px !important; }
+body .wrap div#t0.tab.active .pulse-row { gap: 7px !important; margin-top: 7px !important; padding-top: 6px !important; }
 #t0 .pbtn { padding: 6px 4px !important; font-size: 11px !important; border-radius: 10px !important; }
 </style>
 <style id="ashibikhaDrawerCss">
@@ -1760,16 +1760,16 @@ html, body {
 }
 
 /* Home Tab (#t0): Tight, Zero-Gap Vertical Stack */
-#t0.active {
+body .wrap div#t0.tab.active {
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
   flex: 1 1 auto !important;
   gap: 5px !important;
   overflow: hidden !important;
   padding: 0 !important;
 }
-#t0 > * {
+body .wrap div#t0.tab.active > * {
   margin: 0 !important;
   flex-shrink: 0 !important;
 }
@@ -1910,7 +1910,7 @@ html, body {
 }
 
 /* Structured 5-Pillar Matrix & Covenant Pulse Card */
-#t0 .pillar-box {
+body .wrap div#t0.tab.active .pillar-box {
   background: linear-gradient(155deg, #241438 0%, #381F56 100%) !important;
   border: 1px solid rgba(230, 184, 76, 0.34) !important;
   border-radius: 12px !important;
@@ -1958,7 +1958,7 @@ html, body {
 #t0 .plist strong {
   color: #FFD97D !important;
 }
-#t0 .pulse-row {
+body .wrap div#t0.tab.active .pulse-row {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
   gap: 5px !important;
