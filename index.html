@@ -224,135 +224,6 @@ window.AshibikhaBus = (() => {
   return bus;
 })();
 </script>
-<style id="ashibikhaHomeCohesionCss">
-/* Unified, cohesive Home dashboard (#t0) with zero vertical scrolling */
-body, .wrap {
-  background: #f5f2eb !important;
-}
-.wrap {
-  padding: 8px 12px 68px !important;
-  min-height: 100dvh !important;
-  box-sizing: border-box !important;
-}
-.topbar {
-  background: #ffffff !important;
-  border: 1px solid rgba(22, 61, 44, 0.10) !important;
-  border-radius: 14px !important;
-  padding: 7px 10px !important;
-  margin-bottom: 8px !important;
-  box-shadow: 0 2px 8px rgba(22, 61, 44, 0.04) !important;
-}
-#t0.active, #t0 {
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  gap: 8px !important;
-  height: auto !important;
-  min-height: 0 !important;
-}
-#t0 > * {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
-#t0 .greet {
-  padding: 2px 4px !important;
-}
-#t0 .greet h2 {
-  font-size: 1.12rem !important;
-  line-height: 1.2 !important;
-  margin: 0 0 2px !important;
-  color: #163d2c !important;
-}
-#t0 .greet p {
-  font-size: 0.74rem !important;
-  margin: 0 !important;
-  color: #5b6960 !important;
-}
-#t0 .hero {
-  border-radius: 14px !important;
-  padding: 11px 13px !important;
-  box-shadow: 0 4px 12px rgba(22, 61, 44, 0.12) !important;
-}
-#t0 .hero .live-tag {
-  font-size: 0.62rem !important;
-  padding: 2px 7px !important;
-  margin-bottom: 4px !important;
-}
-#t0 .hero h3 {
-  font-size: 1.05rem !important;
-  margin: 2px 0 !important;
-}
-#t0 .hero p {
-  font-size: 0.76rem !important;
-  line-height: 1.25 !important;
-  margin: 2px 0 7px !important;
-}
-#t0 .hero .hero-btn {
-  padding: 6px 12px !important;
-  font-size: 0.75rem !important;
-  border-radius: 9px !important;
-}
-#t0 .grid2 {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 8px !important;
-}
-#t0 .qcard {
-  background: #ffffff !important;
-  border: 1px solid rgba(22, 61, 44, 0.11) !important;
-  border-left: 3px solid #163d2c !important;
-  border-radius: 12px !important;
-  padding: 8px 10px !important;
-  box-shadow: 0 2px 6px rgba(22, 61, 44, 0.04) !important;
-  align-items: center !important;
-}
-#t0 .qcard .ic {
-  width: 30px !important;
-  height: 30px !important;
-  border-radius: 8px !important;
-  font-size: 0.95rem !important;
-}
-#t0 .qcard b {
-  font-size: 0.80rem !important;
-  line-height: 1.15 !important;
-  color: #163d2c !important;
-}
-#t0 .qcard span {
-  font-size: 0.68rem !important;
-  line-height: 1.15 !important;
-}
-#t0 .pillar-box {
-  border-radius: 14px !important;
-  padding: 10px 11px !important;
-  box-shadow: 0 4px 12px rgba(22, 61, 44, 0.14) !important;
-}
-#t0 .pillar-box h4 {
-  font-size: 0.70rem !important;
-  margin: 0 0 6px !important;
-  letter-spacing: 0.04em !important;
-}
-#t0 .plist {
-  gap: 4px 8px !important;
-  font-size: 0.72rem !important;
-  line-height: 1.2 !important;
-  margin-bottom: 8px !important;
-}
-#t0 .pulse-row {
-  display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
-  gap: 6px !important;
-  margin-top: 4px !important;
-}
-#t0 .pbtn {
-  padding: 6px 4px !important;
-  border-radius: 10px !important;
-  font-size: 0.70rem !important;
-  line-height: 1.15 !important;
-  text-align: center !important;
-}
-#t0 .pbtn br {
-  display: none !important;
-}
-</style>
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150845" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
@@ -1834,4 +1705,213 @@ if (window.AshibikhaBus) {
 
 })();
 </script>
+<style id="ashibikhaHomeCohesionCss">
+/* Cohesive Cream, Royal Purple & Gold Home Dashboard (#t0) — Zero Vertical Scroll */
+html, body {
+  background: linear-gradient(180deg, #F5EFFB 0%, #FAF6EE 48%, #F4EFE6 100%) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+.wrap {
+  padding: 7px 11px 64px !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: transparent !important;
+}
+/* Unified Topbar */
+.topbar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(74, 39, 107, 0.14) !important;
+  border-radius: 14px !important;
+  padding: 6px 10px !important;
+  margin: 0 0 6px !important;
+  box-shadow: 0 2px 10px rgba(46, 26, 71, 0.06) !important;
+  flex-shrink: 0 !important;
+}
+.topbar .brand b, .topbar .brand span {
+  color: #2E1A47 !important;
+}
+#avImg {
+  border: 2px solid #D4A438 !important;
+}
+
+/* Home Tab (#t0) Tight Vertical Rhythm */
+#t0.active {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  flex: 1 1 auto !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+#t0 > * {
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+/* Connected Greeting Strip */
+#t0 .greet {
+  background: linear-gradient(90deg, rgba(107, 63, 160, 0.10), rgba(230, 184, 76, 0.12)) !important;
+  border: 1px solid rgba(107, 63, 160, 0.15) !important;
+  border-radius: 12px !important;
+  padding: 6px 11px !important;
+}
+#t0 .greet h2 {
+  font-size: 1.02rem !important;
+  line-height: 1.18 !important;
+  margin: 0 0 1px !important;
+  color: #2E1A47 !important;
+}
+#t0 .greet p {
+  font-size: 0.71rem !important;
+  margin: 0 !important;
+  color: #5D4B73 !important;
+}
+
+/* Inspirational Royal Purple & Gold Covenant Word Card */
+#t0 .hero {
+  background: linear-gradient(135deg, #2B1744 0%, #4E2A7A 58%, #6D3B9E 100%) !important;
+  border: 1px solid rgba(230, 184, 76, 0.38) !important;
+  border-radius: 14px !important;
+  padding: 9px 12px !important;
+  box-shadow: 0 5px 14px rgba(46, 26, 71, 0.18) !important;
+  color: #FFFDF9 !important;
+}
+#t0 .hero .live-tag {
+  background: rgba(230, 184, 76, 0.20) !important;
+  color: #FFD97D !important;
+  border: 1px solid rgba(230, 184, 76, 0.35) !important;
+  font-size: 0.60rem !important;
+  padding: 2px 7px !important;
+  margin-bottom: 3px !important;
+}
+#t0 .hero h3 {
+  font-size: 1.00rem !important;
+  line-height: 1.15 !important;
+  margin: 2px 0 !important;
+  color: #FFFFFF !important;
+}
+#t0 .hero p {
+  font-size: 0.73rem !important;
+  line-height: 1.22 !important;
+  margin: 2px 0 6px !important;
+  color: #EDE4F7 !important;
+}
+#t0 .hero .hero-btn {
+  background: linear-gradient(90deg, #F6E6B8 0%, #FFF7E2 100%) !important;
+  color: #2E1A47 !important;
+  font-weight: 700 !important;
+  padding: 5px 12px !important;
+  font-size: 0.73rem !important;
+  border-radius: 9px !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15) !important;
+}
+
+/* Cohesive 2x2 Navigation Grid (No Heavy Side Brackets) */
+#t0 .grid2 {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+}
+#t0 .qcard {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(78, 42, 122, 0.15) !important;
+  border-left: 1px solid rgba(78, 42, 122, 0.15) !important;
+  border-radius: 12px !important;
+  padding: 7px 9px !important;
+  box-shadow: 0 2px 6px rgba(46, 26, 71, 0.05) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+#t0 .qcard .ic {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  background: #F3EBFC !important;
+  font-size: 0.90rem !important;
+  flex-shrink: 0 !important;
+}
+#t0 .qcard b {
+  font-size: 0.78rem !important;
+  line-height: 1.12 !important;
+  color: #2E1A47 !important;
+  display: block !important;
+}
+#t0 .qcard span {
+  font-size: 0.66rem !important;
+  line-height: 1.12 !important;
+  color: #6B5A7E !important;
+  display: block !important;
+}
+
+/* Deep Royal Velvet Pillars & Covenant Pulse Card */
+#t0 .pillar-box {
+  background: linear-gradient(155deg, #241438 0%, #381F56 100%) !important;
+  border: 1px solid rgba(230, 184, 76, 0.30) !important;
+  border-radius: 14px !important;
+  padding: 8px 10px !important;
+  box-shadow: 0 5px 14px rgba(36, 20, 56, 0.18) !important;
+  color: #FFFDF9 !important;
+}
+#t0 .pillar-box h4 {
+  font-size: 0.68rem !important;
+  margin: 0 0 5px !important;
+  color: #FFD97D !important;
+  letter-spacing: 0.04em !important;
+}
+#t0 .plist {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 3px 8px !important;
+  font-size: 0.69rem !important;
+  line-height: 1.18 !important;
+  margin-bottom: 6px !important;
+  color: #F3ECFA !important;
+}
+#t0 .plist strong {
+  color: #FFD97D !important;
+}
+#t0 .pulse-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 5px !important;
+  margin-top: 2px !important;
+}
+#t0 .pbtn {
+  background: #FAF5EE !important;
+  color: #2E1A47 !important;
+  border: 1px solid rgba(230, 184, 76, 0.45) !important;
+  padding: 6px 3px !important;
+  border-radius: 9px !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+#t0 .pbtn.on, #t0 .pbtn.done {
+  background: linear-gradient(135deg, #E6B84C 0%, #F5D27A 100%) !important;
+  color: #1F1033 !important;
+  border-color: #FFF2CC !important;
+}
+#t0 .pbtn br {
+  display: none !important;
+}
+
+/* Cohesive Bottom Nav Accent */
+.nav {
+  background: #FFFDF9 !important;
+  border-top: 1px solid rgba(78, 42, 122, 0.14) !important;
+}
+.nav .nb.active, .nav button.active {
+  color: #4E2A7A !important;
+}
+</style>
 </body></html>
