@@ -1533,13 +1533,26 @@ setTimeout(renderDynamicSteward, 250);
 <script id="ashibikhaAvatarPersist">
 (function(){
   const KEY = "ashibikha_custom_av";
+
   function applySavedAvatar() {
     try {
-      const saved = localStorage.getItem(KEY) || (typeof S !== "undefined" && S.av);
+      const localAv = localStorage.getItem(KEY);
+      const stateAv = (typeof S !== "undefined" && S.av) ? S.av : null;
+      const chosen = localAv || stateAv;
+      if (!chosen) return;
+
+      // Keep localStorage and S.av permanently locked in sync
+      if (!localAv && stateAv) {
+        try { localStorage.setItem(KEY, stateAv); } catch (_) {}
+      } else if (localAv && typeof S !== "undefined" && S.av !== localAv) {
+        S.av = localAv;
+      }
+
       const img = document.getElementById("avImg");
-      if (saved && img && img.src !== saved) img.src = saved;
-    } catch (e) {}
+      if (img && img.src !== chosen) img.src = chosen;
+    } catch (_) {}
   }
+
   function saveCompressed(file) {
     if (!file) return;
     const reader = new FileReader();
@@ -1556,33 +1569,65 @@ setTimeout(renderDynamicSteward, 250);
         const sy = (temp.height - minSide) / 2;
         ctx.drawImage(temp, sx, sy, minSide, minSide, 0, 0, size, size);
         const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-        try { localStorage.setItem(KEY, dataUrl); } catch (e) {}
+
+        try { localStorage.setItem(KEY, dataUrl); } catch (_) {}
         const img = document.getElementById("avImg");
         if (img) img.src = dataUrl;
+
         if (typeof S !== "undefined") {
           S.av = dataUrl;
           if (typeof save === "function") save();
           if (typeof pushCloud === "function") pushCloud(false);
+        }
+        if (window.AshibikhaBus) {
+          AshibikhaBus.emit("avatar:updated", { ts: Date.now() });
         }
       };
       temp.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   }
+
   window.setAvatar = function(e) {
     const file = e && e.target && e.target.files && e.target.files[0];
     if (file) saveCompressed(file);
   };
+
   document.addEventListener("DOMContentLoaded", () => {
     applySavedAvatar();
     const inp = document.getElementById("avIn");
-    if (inp) inp.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) saveCompressed(file);
-    });
+    if (inp && !inp.dataset.boundAv) {
+      inp.dataset.boundAv = "1";
+      inp.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) saveCompressed(file);
+      });
+    }
+
+    // Guard #avImg from reverting to default couple.jpg when a custom photo exists
+    const img = document.getElementById("avImg");
+    if (img) {
+      new MutationObserver(() => {
+        const saved = localStorage.getItem(KEY) || (typeof S !== "undefined" && S.av);
+        if (saved && img.src !== saved) img.src = saved;
+      }).observe(img, { attributes: true, attributeFilter: ["src"] });
+    }
   });
-  setTimeout(applySavedAvatar, 150);
-  setTimeout(applySavedAvatar, 800);
+
+  if (window.AshibikhaBus) {
+    AshibikhaBus.on("sync:pulled", () => {
+      if (typeof S !== "undefined" && S.av && S.av.startsWith("data:image")) {
+        try { localStorage.setItem(KEY, S.av); } catch (_) {}
+      }
+      applySavedAvatar();
+    });
+    AshibikhaBus.on("state:saved", applySavedAvatar);
+    AshibikhaBus.on("app:wake", applySavedAvatar);
+    AshibikhaBus.on("tab:changed", applySavedAvatar);
+  }
+
+  setTimeout(applySavedAvatar, 120);
+  setTimeout(applySavedAvatar, 600);
 })();
 </script>
 <script id="ashibikhaLiveDate">
