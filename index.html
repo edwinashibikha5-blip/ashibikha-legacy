@@ -153,6 +153,33 @@ details.altar-dr[open] summary { background: #F7F5EE; border-bottom: 1px solid #
 .dr-chip { display: inline-block; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #E9EFEA; color: #163828; margin-bottom: 6px; }
 .dr-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
 </style>
+<script id="ashibikhaBusJs">
+window.AshibikhaBus = (() => {
+  const listeners = new Map();
+  const history = [];
+  return {
+    on(ev, fn) {
+      if (!listeners.has(ev)) listeners.set(ev, new Set());
+      listeners.get(ev).add(fn);
+      return () => listeners.get(ev)?.delete(fn);
+    },
+    emit(ev, payload = {}) {
+      const entry = { ev, ts: Date.now(), payload };
+      history.unshift(entry);
+      if (history.length > 25) history.pop();
+      (listeners.get(ev) || []).forEach(fn => {
+        try { fn(payload, entry); } catch (e) { console.error("[Bus:" + ev + "]", e); }
+      });
+      (listeners.get("*") || []).forEach(fn => {
+        try { fn(payload, entry); } catch (_) {}
+      });
+    },
+    audit() {
+      return { channels: [...listeners.keys()], recent: history };
+    }
+  };
+})();
+</script>
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150845" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
@@ -393,6 +420,7 @@ function openIDB() {
 
 async function save() {
   try { localStorage.setItem('fl_v1', JSON.stringify(S)); } catch(e) {}
+  if (window.AshibikhaBus) AshibikhaBus.emit("state:saved", { ts: Date.now() });
   if (!idb) await openIDB();
   if (idb) {
     try {
@@ -441,7 +469,7 @@ async function checkAutoUpdate() {
   } catch(e) {}
 }
 
-function goTab(id, idx) {document.querySelectorAll("details.altar-dr").forEach(d=>d.removeAttribute("open"));
+function goTab(id, idx) {if(window.AshibikhaBus)AshibikhaBus.emit("tab:changed",{id,idx});document.querySelectorAll("details.altar-dr").forEach(d=>d.removeAttribute("open"));
   ["t0", "t1", "t2", "t3", "t4"].forEach(x => {
     let el = document.getElementById(x);
     if (el) el.classList.add('hide');
@@ -1316,7 +1344,6 @@ setTimeout(renderDynamicSteward, 250);
 </script>
 <script id="ashibikhaLockFitSync">
 (function() {
-  const LOCKED_PHOTO = "couple.jpg?v=1796150845";
   const SYNC_TOPIC = "ashibikha-covenant-2026";
   const SYNC_KEYS = [
     "ashibikha_dynamic_wealth_v1",
@@ -1327,32 +1354,6 @@ setTimeout(renderDynamicSteward, 250);
     "ashibikha_covenant_pulse_v1",
     "ashibikha_covenant_history_v1"
   ];
-
-  // 1. LOCK COUPLE PHOTO (honors user's custom picked photo if saved, otherwise locks LOCKED_PHOTO)
-  function enforceCouplePhoto() {
-    const custom = localStorage.getItem("ashibikha_locked_avatar_v1");
-    document.querySelectorAll("img").forEach(img => {
-      if (img.src && (img.src.includes("couple.jpg?v=1796150845") || img.closest("header") || img.width <= 64)) {
-        const target = custom || LOCKED_PHOTO;
-        if (!img.src.endsWith(target)) img.src = target;
-        img.style.objectFit = "cover";
-      }
-    });
-  }
-
-  // Watch file inputs so if you ever pick a new photo in-app, it locks permanently
-  document.addEventListener("change", function(e) {
-    if (e.target && e.target.type === "file" && e.target.files && e.target.files[0]) {
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        if (ev.target && ev.target.result) {
-          try { localStorage.setItem("ashibikha_locked_avatar_v1", ev.target.result); } catch (err) {}
-          setTimeout(enforceCouplePhoto, 100);
-        }
-      };
-      reader.readAsDataURL(e.target.files[0]);
-    }
-  });
 
   // 2. DYNAMIC RUNTIME VIEWPORT FITTER FOR ZERO-SCROLL HOME (#t0)
   function fitHomeToScreen() {
@@ -1434,6 +1435,7 @@ setTimeout(renderDynamicSteward, 250);
         if (typeof window.renderAllDynamicHubs === "function") window.renderAllDynamicHubs();
         if (typeof window.renderGrowthCard === "function") window.renderGrowthCard();
         if (typeof window.renderChildLetters === "function") window.renderChildLetters();
+      if (window.AshibikhaBus) AshibikhaBus.emit("sync:pulled", { source: "two-phone-sse" });
       }
     } catch (e) {}
     finally { isApplyingRemote = false; }
@@ -1473,14 +1475,14 @@ setTimeout(renderDynamicSteward, 250);
   }
 
   window.addEventListener("DOMContentLoaded", () => {
-    enforceCouplePhoto();
+    
     fitHomeToScreen();
     bindLiveSyncPill();
     startTwoPhoneSync();
   });
   window.addEventListener("resize", fitHomeToScreen);
-  setTimeout(() => { enforceCouplePhoto(); fitHomeToScreen(); bindLiveSyncPill(); }, 250);
-  setTimeout(() => { enforceCouplePhoto(); fitHomeToScreen(); }, 800);
+  setTimeout(() => {  fitHomeToScreen(); bindLiveSyncPill(); }, 250);
+  setTimeout(() => {  fitHomeToScreen(); }, 800);
 })();
 </script>
 
@@ -1573,11 +1575,11 @@ setTimeout(renderDynamicSteward, 250);
   const themes = ["Sunday: Worship (Ps 103)","Monday: Wisdom (Prov 1–4)","Tuesday: Unity (1 Cor 13)","Wednesday: Stewardship (Prov 21:5)","Thursday: Discipline (Col 3:23)","Friday: Legacy (Deut 6:4–9)","Saturday: Rest & Service (Ps 23)"];
   function getD(){ if(typeof S!=="undefined"&&S.altarDrawers) return S.altarDrawers; try{return JSON.parse(localStorage.getItem(DKEY))||{c311:[],prayers:[],verse:"",pillars:[]};}catch(e){return{c311:[],prayers:[],verse:"",pillars:[]};} }
   function setD(d){ try{localStorage.setItem(DKEY,JSON.stringify(d));}catch(e){} if(typeof S!=="undefined"){S.altarDrawers=d;if(typeof save==="function")save();if(typeof pushCloud==="function")pushCloud(false);} renderDrawers(); }
-  window.drSave311=function(){ const g=document.getElementById("dr311G").value.trim(),h=document.getElementById("dr311H").value.trim(),p=document.getElementById("dr311P").value.trim(); if(!g&&!h&&!p)return; const d=getD(); d.c311.unshift({dt:new Date().toLocaleDateString(),g,h,p}); d.c311=d.c311.slice(0,15); document.getElementById("dr311G").value=""; document.getElementById("dr311H").value=""; document.getElementById("dr311P").value=""; setD(d); };
+  window.drSave311=function(){ const g=document.getElementById("dr311G").value.trim(),h=document.getElementById("dr311H").value.trim(),p=document.getElementById("dr311P").value.trim(); if(!g&&!h&&!p)return; const d=getD(); d.c311.unshift({dt:new Date().toLocaleDateString(),g,h,p}); d.c311=d.c311.slice(0,15); document.getElementById("dr311G").value=""; document.getElementById("dr311H").value=""; document.getElementById("dr311P").value=""; setD(d); if(window.AshibikhaBus)AshibikhaBus.emit("altar:updated",{type:"311"}); };
   window.drAddPrayer=function(){ const txt=document.getElementById("drPrayIn").value.trim(); if(!txt)return; const d=getD(); d.prayers.unshift({id:Date.now(),dt:new Date().toLocaleDateString(),txt,ans:false,ansDt:""}); document.getElementById("drPrayIn").value=""; setD(d); };
   window.drToggleAns=function(id){ const d=getD(),it=d.prayers.find(x=>x.id===id); if(it){it.ans=!it.ans;it.ansDt=it.ans?new Date().toLocaleDateString():"";setD(d);} };
   window.drSaveVerse=function(){ const v=document.getElementById("drVerseIn").value.trim(); if(!v)return; const d=getD(); d.verse=v; setD(d); };
-  window.drSavePillars=function(){ const vals=[1,2,3,4,5].map(i=>document.getElementById("drP"+i).value); const d=getD(); d.pillars.unshift({dt:new Date().toLocaleDateString(),vals}); d.pillars=d.pillars.slice(0,12); setD(d); };
+  window.drSavePillars=function(){ const vals=[1,2,3,4,5].map(i=>document.getElementById("drP"+i).value); const d=getD(); d.pillars.unshift({dt:new Date().toLocaleDateString(),vals}); d.pillars=d.pillars.slice(0,12); setD(d); if(window.AshibikhaBus)AshibikhaBus.emit("altar:updated",{type:"pillars"}); };
   function renderDrawers(){
     const tEl=document.getElementById("drTodayTheme"); if(tEl) tEl.textContent=themes[new Date().getDay()];
     const d=getD();
@@ -1587,6 +1589,19 @@ setTimeout(renderDynamicSteward, 250);
     const pl=document.getElementById("drPillarList"); if(pl) pl.innerHTML=d.pillars.slice(0,3).map(x=>`<div class="dr-item"><b>${x.dt}:</b> Word ${x.vals[0]}/5 • Unity ${x.vals[1]}/5 • Money ${x.vals[2]}/5 • Work ${x.vals[3]}/5 • Serve ${x.vals[4]}/5</div>`).join("");
   }
   document.addEventListener("DOMContentLoaded",renderDrawers); setTimeout(renderDrawers,500);
+
+if (window.AshibikhaBus) {
+  AshibikhaBus.on("tab:changed", () => {
+    document.querySelectorAll("details.altar-dr").forEach(d => d.removeAttribute("open"));
+    renderDrawers();
+  });
+  AshibikhaBus.on("sync:pulled", renderDrawers);
+  AshibikhaBus.on("altar:updated", () => {
+    const p2 = document.getElementById("p2");
+    if (p2 && !p2.classList.contains("on") && !p2.classList.contains("done")) p2.click();
+  });
+}
+
 })();
 </script>
 </body></html>
