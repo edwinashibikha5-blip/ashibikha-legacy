@@ -418,7 +418,30 @@ window.AshibikhaBus = (() => {
     }
   };
 
+  window.syncInlineBibleFromControls = function() {
+    const mEl = document.getElementById('md');
+    const cEl = document.getElementById('ch');
+    const m = mEl ? mEl.value : 'proverbs';
+    const c = cEl ? parseInt(cEl.value || '1', 10) : 1;
+    const bk = m === 'book' ? (window.S && S.b ? S.b : 'Genesis') : (m === 'proverbs' ? 'Proverbs' : (m === 'nehemiah' ? 'Nehemiah' : 'Luke'));
+    window.renderInlineBible(bk, c, false);
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
+    ['md', 'ch', 'bk'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', () => setTimeout(window.syncInlineBibleFromControls, 50));
+      }
+    });
+    const t1 = document.getElementById('t1');
+    if (t1) {
+      t1.addEventListener('change', (e) => {
+        if (e.target && e.target.tagName === 'SELECT') {
+          setTimeout(window.syncInlineBibleFromControls, 50);
+        }
+      });
+    }
     setTimeout(() => {
       const mEl = document.getElementById('md');
       const cEl = document.getElementById('ch');
