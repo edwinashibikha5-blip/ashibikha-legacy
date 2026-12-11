@@ -298,8 +298,6 @@ window.AshibikhaBus = (() => {
   <div class="row" style="justify-content:space-between;margin-bottom:6px"><label style="margin:0">&#10024; Offline Devotional AI Helper</label><button class="btn-s" onclick="useAI()">+ Add to Notes</button></div>
   <div id="aiBox" style="font-size:.86rem;line-height:1.48;color:#132638"></div>
 </div>
-<div class="card">
-  <div class="chk" style="background:#FDF8EE;border-color:#C98A2C"><input type="checkbox" id="readFull"><span>
 <div id="ashibikhaInlineBible" style="margin:12px 0;background:#FDFBF7;border:1.5px solid #D4AF37;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(59,30,109,0.08);">
   <div style="background:linear-gradient(135deg,#3B1E6D,#5B2C98);color:#FDFBF7;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
     <div>
@@ -309,6 +307,7 @@ window.AshibikhaBus = (() => {
     <div style="display:flex;gap:5px;align-items:center;">
       <button type="button" onclick="window.aibFont(-1)" style="background:rgba(255,255,255,0.18);color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;">A-</button>
       <button type="button" onclick="window.aibFont(1)" style="background:rgba(255,255,255,0.18);color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;">A+</button>
+      <button type="button" onclick="window.aibReload()" style="background:rgba(255,255,255,0.18);color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;">↻</button>
       <button type="button" id="aibToggleBtn" onclick="window.toggleInlineBible()" style="background:#D4AF37;color:#24113E;border:none;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700;">Hide</button>
     </div>
   </div>
@@ -341,6 +340,16 @@ window.AshibikhaBus = (() => {
     return BIBLE_DATA;
   }
 
+  window.aibReload = async function() {
+    BIBLE_DATA = null;
+    const b = document.getElementById('aibBody');
+    if (b) b.textContent = 'Loading 66 books...';
+    if ('caches' in window) {
+      const ks = await caches.keys();
+      for (const k of ks) { const c = await caches.open(k); await c.delete('./bible.json'); }
+    }
+    openBible();
+  };
   window.aibFont = function(delta) {
     fontSize = Math.min(22, Math.max(12, fontSize + delta));
     localStorage.setItem('aib_font', String(fontSize));
@@ -421,6 +430,9 @@ window.AshibikhaBus = (() => {
   });
 })();
 </script>
+<div class="card">
+  <div class="chk" style="background:#FDF8EE;border-color:#C98A2C"><input type="checkbox" id="readFull"><span>
+
 
 <b>I have read the full chapter</b> (Required before saving)</span></div>
   <label>My Study Notes &amp; Takeaway</label>
