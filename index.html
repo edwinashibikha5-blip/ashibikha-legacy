@@ -586,7 +586,8 @@ function openBible() {
   const c = document.getElementById('ch').value;
   const v = document.getElementById('bv').value;
   const bk = m === 'book' ? S.b : (m === 'proverbs' ? 'Proverbs' : (m === 'nehemiah' ? 'Nehemiah' : 'Luke'));
-  window.open('https://biblegateway.com' + encodeURIComponent(bk + ' ' + c) + '&version=' + v, '_blank');
+  const url = 'https://biblegateway.com' + encodeURIComponent(bk + ' ' + c) + '&version=' + encodeURIComponent(v);
+  if (window.openInAppBible) { window.openInAppBible(bk, c, v, url); } else { window.open(url, '_blank'); }
 }
 
 function pop() {
@@ -2271,6 +2272,74 @@ body .wrap div#t0.tab.active .pulse-row {
   document.addEventListener("DOMContentLoaded", () => setTimeout(updateHomeTicker, 350));
 })();
 </script>
+
+<div id="ashibikhaBibleModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(28,15,46,0.78);backdrop-filter:blur(4px);padding:14px;align-items:center;justify-content:center;">
+  <div style="background:#FDFBF7;border:1.5px solid #D4AF37;border-radius:16px;width:100%;max-width:480px;max-height:86dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.35);">
+    <div style="background:linear-gradient(135deg,#3B1E6D,#5B2C98);color:#FDFBF7;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div>
+        <div id="abmTitle" style="font-weight:700;font-size:15px;color:#F6E08B;">Scripture Reader</div>
+        <div id="abmSub" style="font-size:11px;opacity:0.88;">In-App & Offline Cached Reader</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <a id="abmExt" href="#" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.16);color:#fff;text-decoration:none;font-size:11px;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);">Web ↗</a>
+        <button type="button" onclick="document.getElementById('ashibikhaBibleModal').style.display='none'" style="background:#D4AF37;color:#24113E;border:none;font-weight:700;font-size:13px;padding:6px 10px;border-radius:8px;cursor:pointer;">✕</button>
+      </div>
+    </div>
+    <div id="abmBody" style="padding:14px 16px;overflow-y:auto;color:#231834;font-size:15px;line-height:1.65;flex:1;"></div>
+  </div>
+</div>
+<script id="ashibikhaBibleReaderJs">
+(function(){
+  const CACHE_KEY = 'ashibikha_bible_cache_v1';
+  function getCache(){ try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch(_) { return {}; } }
+  function setCache(obj){ try { localStorage.setItem(CACHE_KEY, JSON.stringify(obj)); } catch(_) {} }
+
+  window.openInAppBible = async function(bk, ch, ver, extUrl) {
+    const modal = document.getElementById('ashibikhaBibleModal');
+    const title = document.getElementById('abmTitle');
+    const sub = document.getElementById('abmSub');
+    const body = document.getElementById('abmBody');
+    const ext = document.getElementById('abmExt');
+    if (!modal) { window.open(extUrl, '_blank'); return; }
+
+    const ref = bk + ' ' + ch;
+    const key = (ref + '_' + ver).toLowerCase();
+    title.textContent = ref + ' (' + ver.toUpperCase() + ')';
+    ext.href = extUrl;
+    modal.style.display = 'flex';
+
+    const cache = getCache();
+    if (cache[key]) {
+      sub.textContent = 'Loaded from offline device cache';
+      body.innerHTML = cache[key];
+      return;
+    }
+
+    sub.textContent = 'Loading chapter...';
+    body.innerHTML = '<div style="text-align:center;padding:24px;color:#5B2C98;">Fetching ' + ref + '...</div>';
+
+    const apiTrans = ver.toLowerCase() === 'kjv' ? 'kjv' : 'web';
+    try {
+      const res = await fetch('https://bible-api.com' + encodeURIComponent(ref) + '?translation=' + apiTrans);
+      if (!res.ok) throw new Error('Network error');
+      const data = await res.json();
+      if (!data.verses || !data.verses.length) throw new Error('Empty chapter');
+      const html = data.verses.map(v => '<p style="margin:0 0 10px;"><sup style="color:#5B2C98;font-weight:700;margin-right:4px;">' + v.verse + '</sup>' + v.text.trim() + '</p>').join('') +
+        '<div style="margin-top:12px;padding-top:8px;border-top:1px solid #E6DEC8;font-size:11px;color:#6E627D;">Translation: ' + (data.translation_name || apiTrans.toUpperCase()) + ' • Saved offline for Endebess low-signal reading.</div>';
+      cache[key] = html;
+      setCache(cache);
+      sub.textContent = 'Saved for offline reading';
+      body.innerHTML = html;
+    } catch (_) {
+      sub.textContent = 'Offline / Weak Signal';
+      body.innerHTML = '<div style="padding:12px;background:#FFF7E6;border:1px solid #E5C158;border-radius:10px;font-size:13px;">' +
+        '<strong>No internet connection right now.</strong><br><br>' +
+        'This chapter has not been cached on this phone yet. When signal returns, open it once to save it automatically for offline reading, or tap <b>Web ↗</b> above to try BibleGateway directly.</div>';
+    }
+  };
+})();
+</script>
+
 </body></html>`);
     w.document.close();
   };
