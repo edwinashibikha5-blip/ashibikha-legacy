@@ -288,7 +288,8 @@ window.AshibikhaBus = (() => {
   </div>
 <div class="card">
   <div class="row" style="justify-content:space-between;margin-bottom:6px"><label style="margin:0">Scripture &amp; Bible Version</label><select id="bv" onchange="svVer()" style="width:auto;margin:0;padding:5px 9px;font-size:.82rem"><option value="NIV">NIV</option><option value="NKJV">NKJV</option><option value="ESV">ESV</option><option value="NLT">NLT</option><option value="KJV">KJV</option><option value="SUV">Swahili (SUV)</option></select></div>
-  <select id="md" onchange="pop()"><option value="proverbs">Proverbs (31-Day Wisdom)</option><option value="nehemiah">Nehemiah (Builder &amp; Leader)</option><option value="luke">Luke (Servant Leadership)</option><option value="book">All 66 Books (Chapter-by-Chapter)</option></select>
+  <select id="md" onchange="pop()"><option value="proverbs">Proverbs (31-Day Wisdom)</option><option value="nehemiah">Nehemiah (Builder &amp; Leader)</option><option value="luke">Luke (Servant Leadership)</option>
+<option value="colossians">Colossians (2027 Anchor • 4 Ch)</option><option value="book">All 66 Books (Chapter-by-Chapter)</option></select>
   <div class="row" id="bkRow" style="display:none"><select id="ab" onchange="sb()"></select></div>
   <div class="row"><select id="ch" onchange="rnd()"></select><button class="btn-s" style="margin-bottom:10px" onclick="nxt()">Next &rarr;</button></div>
   <div class="verse-card" id="gb"></div>
@@ -2428,9 +2429,6 @@ body .wrap div#t0.tab.active .pulse-row {
   document.addEventListener("DOMContentLoaded", () => setTimeout(updateHomeTicker, 350));
 })();
 </script>
-
-
-
 </body></html>`);
     w.document.close();
   };
@@ -2442,4 +2440,78 @@ body .wrap div#t0.tab.active .pulse-row {
   document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{renderTimeCapsules();renderVoiceClips();},300));
 })();
 </script>
+
+<div id="ashibikha2027AnchorModule" style="display:none"></div>
+<script id="ashibikha2027AnchorJs">
+(function(){
+  function wireColossiansAndDevotional(){
+    var md = document.getElementById("md");
+    if(md && !md.querySelector('option[value="colossians"]')){
+      var opt = document.createElement("option");
+      opt.value = "colossians";
+      opt.textContent = "Colossians (2027 Anchor • 4 Ch)";
+      md.appendChild(opt);
+    }
+    if(md && !md.dataset.colWired){
+      md.dataset.colWired = "1";
+      md.addEventListener("change", function(){
+        if(md.value === "colossians"){
+          document.querySelectorAll("#t1 select").forEach(function(s){
+            if(s.id !== "md" && s.id !== "ch"){
+              for(var i=0;i<s.options.length;i++){
+                if(/colossians/i.test(s.options[i].value) || /colossians/i.test(s.options[i].text)){
+                  s.selectedIndex = i;
+                  s.dispatchEvent(new Event("change", {bubbles:true}));
+                  break;
+                }
+              }
+            }
+          });
+          var ch = document.getElementById("ch");
+          if(ch && ch.options && ch.options.length){
+            ch.selectedIndex = 0;
+            ch.dispatchEvent(new Event("change", {bubbles:true}));
+          }
+        }
+      });
+    }
+    var t1 = document.getElementById("t1");
+    if(t1 && !document.getElementById("ashibikha2027Card")){
+      var card = document.createElement("div");
+      card.id = "ashibikha2027Card";
+      card.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #d4af37;color:#2b1b3d;box-shadow:0 2px 8px rgba(43,27,61,0.06);";
+      card.innerHTML = ''
+        + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
+        + '<strong style="font-size:14px;color:#4a1d6e;">✨ 2027 Covenant Anchors</strong>'
+        + '<button type="button" id="loadColossiansBtn" style="background:#4a1d6e;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">📖 Read Colossians</button>'
+        + '</div>'
+        + '<div style="font-size:12px;line-height:1.45;margin-bottom:8px;">'
+        + '<strong>1. Led by the Spirit</strong> (Gal 5:25) &bull; <strong>2. Marked by Excellence</strong> (Col 3:23) &bull; <strong>3. Faithful in Every Assignment</strong> (Luke 16:10)'
+        + '</div>'
+        + '<div style="font-size:12px;line-height:1.5;background:#f8f3e6;padding:10px;border-radius:10px;border-left:3px solid #d4af37;">'
+        + '<strong>Devotional — Spirit-Led, Excellent &amp; Faithful:</strong><br>'
+        + 'Whatever you build in 2027—at the studio, on the quarter-acre, or in your home—do it heartily as unto the Lord (Col 3:23). Walk in step with the Spirit first, guard quality without shortcuts, and stay faithful in daily rhythms.<br>'
+        + '<em>Prayer: Lord, lead Edwin &amp; Naomi by Your Spirit in 2027, crown our work with excellence, and keep us faithful in every assignment. Amen.</em>'
+        + '</div>';
+      t1.appendChild(card);
+      var btn = document.getElementById("loadColossiansBtn");
+      if(btn){
+        btn.addEventListener("click", function(){
+          if(md){
+            md.value = "colossians";
+            md.dispatchEvent(new Event("change", {bubbles:true}));
+          }
+          var reader = document.getElementById("ashibikhaInlineBible");
+          if(reader) reader.scrollIntoView({behavior:"smooth", block:"start"});
+        });
+      }
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(wireColossiansAndDevotional, 250); });
+  if(window.AshibikhaBus){
+    AshibikhaBus.on("tab:changed", wireColossiansAndDevotional);
+  }
+})();
+</script>
+
 </body></html>
