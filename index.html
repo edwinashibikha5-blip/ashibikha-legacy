@@ -2556,4 +2556,115 @@ body .wrap div#t0.tab.active .pulse-row {
   if(window.AshibikhaBus) AshibikhaBus.on("tab:changed",init);
 })();
 </script>
+
+<div id="ashula2027FamilyModule" style="display:none"></div>
+<script id="ashula2027FamilyJs">
+(function(){
+  var D = {
+  "mantra": "Spirit-led in our home, indispensable in our assignments, excellent in our craft—everything as worship to God. (Colossians 3:23-24)",
+  "goals": [
+    {"cat": "Naomi's Tailoring Hub", "items": [
+      "Upgrade shop with modern decor & neat fabric displays",
+      "Buy overlock machine, extra motor, button machine & sewing rulers",
+      "Install voltage guards on all electric machines & keep manual backup",
+      "Stock wide variety of quality fabrics to sell alongside tailoring",
+      "Reach & sustain weekly turnover of at least KES 10,000"
+    ]},
+    {"cat": "Home, Kitchen & Solar Backup", "items": [
+      "Install Solar Backup System (panel, battery & inverter) for uninterrupted home & sewing power",
+      "Buy children's double-decker bed & extra mosquito net",
+      "Buy 4-burner standing gas cooker (grill & oven), 13kg gas cylinder & new dishes",
+      "Buy quality living room carpet, shop-sewn curtains & bedside cupboard",
+      "Refresh family wardrobes twice in 2027"
+    ]},
+    {"cat": "Big Family, Farming & Personal", "items": [
+      "Own Home: Save consistently & verify land legally before paying",
+      "Seasonal Farming: Plant beans for home & surplus + invest in minji (garden peas)",
+      "Visit & bless both sets of parents 3-4 times + quarterly couple date",
+      "Get valid driving license, keep active SHA/medical cover & annual health check-up"
+    ]}
+  ],
+  "habits": {
+    "daily": [
+      "Morning Devotion: Wake 30 mins early for personal Bible & prayer",
+      "Couple Prayer: Pray & read Bible together 10-15 mins daily",
+      "Evening Connection: 30-45 screen-free mins talking after kids sleep",
+      "Kind Words: Speak loving, respectful, encouraging words daily",
+      "Work Excellence: Serve with top integrity at poultry farm & hatchery",
+      "Bookkeeping: Record every shilling earned & spent in tailoring shop daily"
+    ],
+    "weekly": [
+      "Weekend Sanctuary: Break from work, farm & shop talk to enjoy each other",
+      "Honest Check-In: Share struggles, feelings & needs openly once a week",
+      "Family Night: One device-free family evening with children every week",
+      "Sabbath Rest: Guard one weekly rest window to recharge",
+      "Praise & Worship: Arrive 45 mins early Sunday to set up & lead with excellence",
+      "Savings & Grooming: Weekly Machine & Own Home Funds, monthly Overflow Blessing Fund, salon/grooming 6-8 wks max"
+    ]
+  }
+};
+  var CK = "ashula_2027_checks_v1";
+  function gc(){ try{ return JSON.parse(localStorage.getItem(CK)||"{}"); }catch(e){ return {}; } }
+  function sc(o){ try{ localStorage.setItem(CK,JSON.stringify(o)); }catch(e){} }
+  function renderAshula2027(){
+    var c = gc();
+    var t2 = document.getElementById("t2");
+    if(t2 && !document.getElementById("ashula2027StewardCard")){
+      var sCard = document.createElement("div");
+      sCard.id = "ashula2027StewardCard";
+      sCard.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #d4af37;color:#2b1b3d;font-size:12px;";
+      sCard.innerHTML = '<div style="font-weight:700;font-size:14px;color:#4a1d6e;margin-bottom:6px;">💰 2027 House of Ashula Savings &amp; Turnover Targets</div>'
+        + '<div style="line-height:1.5;">'
+        + '<div>&bull; <strong>Naomi’s Tailoring Hub:</strong> Sustain at least <strong>KES 10,000 / week</strong> turnover (daily bookkeeping).</div>'
+        + '<div>&bull; <strong>Weekly Allocations:</strong> Machine Fund (overlock, extra motor, button machine, solar backup) + Own Home Fund.</div>'
+        + '<div>&bull; <strong>Monthly Allocation:</strong> Overflow Blessing Fund to bless parents &amp; others.</div>'
+        + '</div>';
+      t2.appendChild(sCard);
+    }
+    var t3 = document.getElementById("t3");
+    if(t3){
+      var aCard = document.getElementById("ashula2027GoalsCard");
+      if(!aCard){
+        aCard = document.createElement("div");
+        aCard.id = "ashula2027GoalsCard";
+        aCard.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #d4af37;color:#2b1b3d;font-size:12px;";
+        t3.appendChild(aCard);
+      }
+      var total = 0, done = 0, body = "";
+      D.goals.forEach(function(g, gi){
+        body += '<div style="font-weight:700;color:#4a1d6e;margin:8px 0 4px;">' + g.cat + '</div>';
+        g.items.forEach(function(it, ii){
+          var k = gi + "_" + ii; total++;
+          if(c[k]) done++;
+          body += '<label style="display:flex;align-items:flex-start;gap:8px;padding:4px 0;cursor:pointer;">'
+            + '<input type="checkbox" data-ak="' + k + '" ' + (c[k] ? "checked" : "") + ' style="margin-top:2px;accent-color:#4a1d6e;">'
+            + '<span style="' + (c[k] ? "text-decoration:line-through;opacity:0.65;" : "") + '">' + it + '</span></label>';
+        });
+      });
+      aCard.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">'
+        + '<strong style="font-size:14px;color:#4a1d6e;">🏡 2027 House of Ashula Goals &amp; Solar</strong>'
+        + '<span style="background:#f3ebfa;color:#4a1d6e;font-weight:700;padding:3px 8px;border-radius:8px;">' + done + '/' + total + '</span>'
+        + '</div>' + body;
+      aCard.querySelectorAll("input[data-ak]").forEach(function(cb){
+        cb.onchange = function(){ var cur = gc(); cur[cb.dataset.ak] = cb.checked; sc(cur); renderAshula2027(); };
+      });
+    }
+    var t4 = document.getElementById("t4");
+    if(t4 && !document.getElementById("ashula2027HabitsCard")){
+      var hCard = document.createElement("div");
+      hCard.id = "ashula2027HabitsCard";
+      hCard.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #d4af37;color:#2b1b3d;font-size:12px;";
+      hCard.innerHTML = '<div style="font-weight:700;font-size:14px;color:#4a1d6e;margin-bottom:6px;">🕯 2027 House of Ashula Habits &amp; Mantra</div>'
+        + '<div style="background:#f8f3e6;padding:8px 10px;border-radius:8px;border-left:3px solid #d4af37;margin-bottom:8px;font-style:italic;">"' + D.mantra + '"</div>'
+        + '<div style="font-weight:700;color:#4a1d6e;margin-bottom:3px;">Daily Rhythm</div>'
+        + '<ul style="margin:0 0 8px 16px;padding:0;line-height:1.45;"><li>' + D.habits.daily.join('</li><li>') + '</li></ul>'
+        + '<div style="font-weight:700;color:#4a1d6e;margin-bottom:3px;">Weekly &amp; Regular Rhythm</div>'
+        + '<ul style="margin:0 0 0 16px;padding:0;line-height:1.45;"><li>' + D.habits.weekly.join('</li><li>') + '</li></ul>';
+      t4.appendChild(hCard);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderAshula2027, 300); });
+  if(window.AshibikhaBus) AshibikhaBus.on("tab:changed", renderAshula2027);
+})();
+</script>
 </body></html>
