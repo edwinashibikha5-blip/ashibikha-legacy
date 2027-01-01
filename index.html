@@ -2507,6 +2507,17 @@ body .wrap div#t0.tab.active .pulse-row {
     for(var i=0;i<s.b;i++) d+=B[i].ch;
     var st=document.getElementById("seq2027Status");
     if(st) st.innerHTML="<strong>Active:</strong> "+it.name+" (Ch "+s.c+"/"+it.ch+") &bull; <strong>Day "+d+"/365</strong>"+(nx?" &bull; <em>Next (Ch 1): "+nx.name+"</em>":"");
+    var t0=document.getElementById("t0");
+    if(t0&&it){
+      t0.querySelectorAll("h1,h2,h3,div,strong").forEach(function(el){
+        if(el.children.length===0&&/^Proverbs Chapter \d+$/i.test(el.textContent.trim())){
+          el.textContent=it.name+" Chapter "+s.c;
+          if(el.nextElementSibling&&el.nextElementSibling.children.length===0){
+            el.nextElementSibling.textContent=it.keys[(s.c-1)%it.keys.length];
+          }
+        }
+      });
+    }
     var t1=document.getElementById("t1"), bo=fb(curBook())||it;
     if(t1&&bo){
       var box=document.getElementById("ashibikhaAiBookGuide");
