@@ -2474,18 +2474,28 @@ body .wrap div#t0.tab.active .pulse-row {
     return B[gs().b].name;
   }
   function go(bn,cn){
-    var md=document.getElementById("md");
-    if(md){ for(var i=0;i<md.options.length;i++) if(/all/i.test(md.options[i].text)){md.selectedIndex=i;md.dispatchEvent(new Event("change",{bubbles:true}));break;} }
+    var ch=document.getElementById("ch");
+    var it=fb(bn)||B[0];
+    if(ch&&it){
+      ch.innerHTML="";
+      for(var k=1;k<=it.ch;k++){
+        var op=document.createElement("option");
+        op.value=k; op.textContent=it.name+" "+k;
+        ch.appendChild(op);
+      }
+      ch.selectedIndex=Math.max(0,Math.min(it.ch-1,cn-1));
+    }
+    var sumBox=document.querySelector("#t1 #ch")&&document.querySelector("#t1 #ch").closest("div").nextElementSibling;
+    if(sumBox&&it){
+      sumBox.innerHTML="<strong>"+it.name+" "+cn+":</strong> "+it.keys[(cn-1)%it.keys.length]+"<br><br><em>Evening Anchor: Share 1 insight &amp; pray 60s with Naomi.</em>";
+    }
+    document.querySelectorAll("#t1 select").forEach(function(s){
+      if(s.id!=="md"&&s.id!=="ch") for(var i=0;i<s.options.length;i++) if(s.options[i].text.trim().toLowerCase()===bn.toLowerCase()){s.selectedIndex=i;s.dispatchEvent(new Event("change",{bubbles:true}));break;}
+    });
     setTimeout(function(){
-      document.querySelectorAll("#t1 select").forEach(function(s){
-        if(s.id!=="md"&&s.id!=="ch") for(var i=0;i<s.options.length;i++) if(s.options[i].text.trim().toLowerCase()===bn.toLowerCase()){s.selectedIndex=i;s.dispatchEvent(new Event("change",{bubbles:true}));break;}
-      });
-      setTimeout(function(){
-        var ch=document.getElementById("ch");
-        if(ch&&ch.options.length){ ch.selectedIndex=Math.max(0,Math.min(ch.options.length-1,cn-1)); ch.dispatchEvent(new Event("change",{bubbles:true})); }
-        render();
-      },90);
-    },60);
+      if(ch) ch.dispatchEvent(new Event("change",{bubbles:true}));
+      render();
+    },70);
   }
   function nextBookStep(){
     var s=gs(), it=B[s.b];
@@ -2527,6 +2537,7 @@ body .wrap div#t0.tab.active .pulse-row {
     var md=document.getElementById("md"), t1=document.getElementById("t1");
     if(md&&!md.querySelector('option[value="plan2027"]')){
       var o=document.createElement("option"); o.value="plan2027"; o.textContent="2027 Full-Year Books (Starts: Colossians Ch 1)"; md.insertBefore(o,md.firstChild);
+      md.value="plan2027";
       md.addEventListener("change",function(){ if(md.value==="plan2027"){ var s=gs(); go(B[s.b].name,s.c); } });
     }
     document.querySelectorAll("#t1 select").forEach(function(s){ if(!s.dataset.hk){s.dataset.hk="1";s.addEventListener("change",function(){setTimeout(render,80);});} });
@@ -2550,7 +2561,7 @@ body .wrap div#t0.tab.active .pulse-row {
       t1.appendChild(c);
       document.getElementById("load2027PlanBtn").addEventListener("click",function(){ if(md){md.value="plan2027";md.dispatchEvent(new Event("change",{bubbles:true}));} if(rd) rd.scrollIntoView({behavior:"smooth"}); });
     }
-    render();
+    if(md&&md.value==="plan2027"){var s0=gs();go(B[s0.b].name,s0.c);}else{render();}
   }
   document.addEventListener("DOMContentLoaded",function(){setTimeout(init,250);});
   if(window.AshibikhaBus) AshibikhaBus.on("tab:changed",init);
