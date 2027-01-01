@@ -2444,74 +2444,102 @@ body .wrap div#t0.tab.active .pulse-row {
 <div id="ashibikha2027AnchorModule" style="display:none"></div>
 <script id="ashibikha2027AnchorJs">
 (function(){
-  function wireColossiansAndDevotional(){
-    var md = document.getElementById("md");
-    if(md && !md.querySelector('option[value="colossians"]')){
-      var opt = document.createElement("option");
-      opt.value = "colossians";
-      opt.textContent = "Colossians (2027 Anchor • 4 Ch)";
-      md.appendChild(opt);
-    }
-    if(md && !md.dataset.colWired){
-      md.dataset.colWired = "1";
-      md.addEventListener("change", function(){
-        if(md.value === "colossians"){
-          document.querySelectorAll("#t1 select").forEach(function(s){
-            if(s.id !== "md" && s.id !== "ch"){
-              for(var i=0;i<s.options.length;i++){
-                if(/colossians/i.test(s.options[i].value) || /colossians/i.test(s.options[i].text)){
-                  s.selectedIndex = i;
-                  s.dispatchEvent(new Event("change", {bubbles:true}));
-                  break;
-                }
-              }
-            }
-          });
-          var ch = document.getElementById("ch");
-          if(ch && ch.options && ch.options.length){
-            ch.selectedIndex = 0;
-            ch.dispatchEvent(new Event("change", {bubbles:true}));
-          }
-        }
+  var B = [
+  {"name":"Colossians","ch":4,"intro":"Paul anchors believers in the supremacy of Christ over every philosophy and daily duty.","keys":["Christ holds preeminence over your home, work, and decisions (Col 1:18).","Clothe your household in compassion, patience, and peace (Col 3:12-15).","Work heartily as unto the Lord—excellence is your standard (Col 3:23)."]},
+  {"name":"Ephesians","ch":6,"intro":"Reveals our identity in Christ and how a Spirit-filled household walks in unity and strength.","keys":["Walk worthy of your calling with humility and unity in marriage (Eph 4:1-3).","Be continually filled with the Holy Spirit rather than driven by pressure (Eph 5:18).","Stand firm daily in the full armor of God to protect your home (Eph 6:10-18)."]},
+  {"name":"Galatians","ch":6,"intro":"Defends true freedom in Christ and teaches believers how to live and bear fruit by the Spirit.","keys":["Walk and keep in step with the Spirit instead of striving in the flesh (Gal 5:16,25).","Cultivate the 9-fold fruit of the Spirit inside your home and studio (Gal 5:22-23).","Never grow weary in doing good—a harvest comes in due season (Gal 6:9)."]},
+  {"name":"Philippians","ch":4,"intro":"Written from prison showing how Christ's mindset, partnership, and contentment conquer anxiety.","keys":["Let Christ's humble mindset govern how you serve one another (Phil 2:3-5).","Forget past setbacks and press forward toward God's upward call (Phil 3:13-14).","Replace worry with prayer and thanksgiving; God's peace guards your heart (Phil 4:6-7)."]},
+  {"name":"1 Timothy","ch":6,"intro":"Practical instructions for godly order, sound leadership, integrity, and contentment.","keys":["Guard sound doctrine, a pure heart, and a good conscience (1 Tim 1:5).","Manage your own household well as the foundation for leadership (1 Tim 3:4-5).","Godliness with contentment is great gain (1 Tim 6:6)."]},
+  {"name":"2 Timothy","ch":4,"intro":"Paul's final charge to endure hardship, handle God's Word accurately, and finish strong.","keys":["Fan into flame the gift of God with power, love, and a sound mind (2 Tim 1:6-7).","Present yourself approved to God—a worker unashamed of your craft (2 Tim 2:15).","Train faithful people who can carry the standard to others (2 Tim 2:2)."]},
+  {"name":"Titus","ch":3,"intro":"A blueprint for sound character across generations and good works that adorn the gospel.","keys":["Model integrity, dignity, and sound speech in every assignment (Titus 2:7-8).","Train younger generations in love, self-control, and wise home care (Titus 2:3-5).","Devote yourselves to productive work that meets real needs (Titus 3:14)."]},
+  {"name":"Nehemiah","ch":13,"intro":"Masterclass on prayerful vision, organized rebuilding, overcoming opposition, and renewal.","keys":["Every great building project begins with prayer, fasting, and assessment (Neh 1-2).","Build with a tool in one hand and prayer in the other (Neh 3-4).","Refuse distractions from critics—you are doing a great work (Neh 6:3)."]},
+  {"name":"Proverbs","ch":31,"intro":"Manual of practical wisdom for daily speech, diligence, financial stewardship, and family honor.","keys":["The fear of the Lord is the starting line for every wise plan (Prov 1:7; 3:5-6).","Diligent hands, honest scales, and steady planning build lasting wealth (Prov 10:4; 21:5).","Guard your heart and tongue—life and peace flow from disciplined words (Prov 4:23)."]},
+  {"name":"Genesis","ch":50,"intro":"Book of beginnings—creation, marriage, faith, stewardship under famine, and generational blessing.","keys":["God's covenant blessing multiplies through obedience and altar-building (Gen 12:1-3).","Faithfulness in hidden seasons—like Joseph—prepares you to steward nations (Gen 39-41).","What others mean for harm, God weaves into generational preservation (Gen 50:20)."]},
+  {"name":"Luke","ch":24,"intro":"Orderly account of Jesus' Spirit-empowered life, prayer habits, and servant leadership.","keys":["Jesus moved in the power of the Spirit and withdrew often to pray (Luke 4:14; 5:16).","He who is faithful in very little is faithful also in much (Luke 16:10).","Count the cost before building so you finish what you start (Luke 14:28)."]},
+  {"name":"Acts","ch":28,"intro":"The Holy Spirit empowering ordinary believers to witness, solve problems, and transform cities.","keys":["Wait for the Spirit's power before launching into major assignments (Acts 1:8).","Pair spiritual wisdom with practical administration (Acts 6:1-7).","Let the Holy Spirit guide both open and closed doors (Acts 16:6-10)."]},
+  {"name":"Romans","ch":16,"intro":"Clear explanation of the gospel, righteousness by faith, life in the Spirit, and renewed living.","keys":["Be transformed by the renewing of your mind to discern God's will (Rom 12:2).","Never lag in zeal—keep your spiritual fervor burning while serving the Lord (Rom 12:11).","Owe no one anything except love; walk honorably in every obligation (Rom 13:8)."]},
+  {"name":"1 Corinthians","ch":16,"intro":"Practical wisdom for unity, spiritual gifts, marriage honor, and excellence in all things.","keys":["You are God's temple—honor Him with your body, purity, and choices (1 Cor 6:19-20).","Love is the supreme measure of every gift, word, and action (1 Cor 13:1-8).","Stand firm, let nothing move you, and abound in the work of the Lord (1 Cor 15:58)."]},
+  {"name":"2 Corinthians","ch":13,"intro":"Strength in weakness, transparent integrity, and cheerful, generous sowing.","keys":["God's grace is sufficient and His power is perfected in weakness (2 Cor 12:9).","Aim for what is honorable before the Lord and before people (2 Cor 8:21).","Whoever sows generously will also reap generously (2 Cor 9:6)."]},
+  {"name":"Hebrews","ch":13,"intro":"Shows Jesus as our supreme High Priest and calls believers to unshakable faith and endurance.","keys":["Fix your eyes on Jesus and lay aside every weight that slows your race (Heb 12:1-2).","Faith is confident assurance in God's promises before you see them (Heb 11:1).","Keep your marriage honored and your life free from the love of money (Heb 13:4-5)."]},
+  {"name":"James","ch":5,"intro":"Straight-talking wisdom on proving faith through disciplined speech, patience, prayer, and action.","keys":["Ask God for wisdom in faith without doubting when facing trials (James 1:5-6).","Be doers of the Word, not hearers only (James 1:22).","The effective, fervent prayer of a righteous person avails much (James 5:16)."]},
+  {"name":"Psalms","ch":123,"intro":"Inspired prayer and worship book—anchor your mornings and evenings in praise and trust.","keys":["Meditate on God's Word day and night to stay planted and fruitful (Ps 1:1-3).","Unless the Lord builds the house, the builders labor in vain (Ps 127:1).","Commit your way to the Lord, trust in Him, and He will act (Ps 37:5)."]}
+];
+  var K = "ashibikha_2027_seq_v1";
+  function gs(){ try{ var s=JSON.parse(localStorage.getItem(K)||"null"); if(s&&B[s.b]) return s; }catch(e){} return {b:0,c:1}; }
+  function ss(s){ try{ localStorage.setItem(K,JSON.stringify(s)); }catch(e){} render(); }
+  function fb(n){ n=(n||"").trim().toLowerCase(); return B.find(function(x){return x.name.toLowerCase()===n;})||null; }
+  function curBook(){
+    var sel=Array.from(document.querySelectorAll("#t1 select")).find(function(x){return x.id!=="md"&&x.id!=="ch"&&x.options.length>10;});
+    if(sel&&sel.selectedIndex>=0){ var t=sel.options[sel.selectedIndex].text.trim(); if(fb(t)) return t; }
+    return B[gs().b].name;
+  }
+  function go(bn,cn){
+    var md=document.getElementById("md");
+    if(md){ for(var i=0;i<md.options.length;i++) if(/all/i.test(md.options[i].text)){md.selectedIndex=i;md.dispatchEvent(new Event("change",{bubbles:true}));break;} }
+    setTimeout(function(){
+      document.querySelectorAll("#t1 select").forEach(function(s){
+        if(s.id!=="md"&&s.id!=="ch") for(var i=0;i<s.options.length;i++) if(s.options[i].text.trim().toLowerCase()===bn.toLowerCase()){s.selectedIndex=i;s.dispatchEvent(new Event("change",{bubbles:true}));break;}
       });
-    }
-    var t1 = document.getElementById("t1");
-    if(t1 && !document.getElementById("ashibikha2027Card")){
-      var card = document.createElement("div");
-      card.id = "ashibikha2027Card";
-      card.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #d4af37;color:#2b1b3d;box-shadow:0 2px 8px rgba(43,27,61,0.06);";
-      card.innerHTML = ''
-        + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
-        + '<strong style="font-size:14px;color:#4a1d6e;">✨ 2027 Covenant Anchors</strong>'
-        + '<button type="button" id="loadColossiansBtn" style="background:#4a1d6e;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">📖 Read Colossians</button>'
-        + '</div>'
-        + '<div style="font-size:12px;line-height:1.45;margin-bottom:8px;">'
-        + '<strong>1. Led by the Spirit</strong> (Gal 5:25) &bull; <strong>2. Marked by Excellence</strong> (Col 3:23) &bull; <strong>3. Faithful in Every Assignment</strong> (Luke 16:10)'
-        + '</div>'
-        + '<div style="font-size:12px;line-height:1.5;background:#f8f3e6;padding:10px;border-radius:10px;border-left:3px solid #d4af37;">'
-        + '<strong>Devotional — Spirit-Led, Excellent &amp; Faithful:</strong><br>'
-        + 'Whatever you build in 2027—at the studio, on the quarter-acre, or in your home—do it heartily as unto the Lord (Col 3:23). Walk in step with the Spirit first, guard quality without shortcuts, and stay faithful in daily rhythms.<br>'
-        + '<em>Prayer: Lord, lead Edwin &amp; Naomi by Your Spirit in 2027, crown our work with excellence, and keep us faithful in every assignment. Amen.</em>'
-        + '</div>';
-      t1.appendChild(card);
-      var btn = document.getElementById("loadColossiansBtn");
-      if(btn){
-        btn.addEventListener("click", function(){
-          if(md){
-            md.value = "colossians";
-            md.dispatchEvent(new Event("change", {bubbles:true}));
-          }
-          var reader = document.getElementById("ashibikhaInlineBible");
-          if(reader) reader.scrollIntoView({behavior:"smooth", block:"start"});
-        });
+      setTimeout(function(){
+        var ch=document.getElementById("ch");
+        if(ch&&ch.options.length){ ch.selectedIndex=Math.max(0,Math.min(ch.options.length-1,cn-1)); ch.dispatchEvent(new Event("change",{bubbles:true})); }
+        render();
+      },90);
+    },60);
+  }
+  function nextBookStep(){
+    var s=gs(), it=B[s.b];
+    if(s.c<it.ch){ s.c++; ss(s); go(it.name,s.c); }
+    else if(s.b+1<B.length){ s.b++; s.c=1; ss(s); go(B[s.b].name,1); }
+  }
+  function render(){
+    var s=gs(), it=B[s.b], nx=B[s.b+1], d=s.c;
+    for(var i=0;i<s.b;i++) d+=B[i].ch;
+    var st=document.getElementById("seq2027Status");
+    if(st) st.innerHTML="<strong>Active:</strong> "+it.name+" (Ch "+s.c+"/"+it.ch+") &bull; <strong>Day "+d+"/365</strong>"+(nx?" &bull; <em>Next (Ch 1): "+nx.name+"</em>":"");
+    var t1=document.getElementById("t1"), bo=fb(curBook())||it;
+    if(t1&&bo){
+      var box=document.getElementById("ashibikhaAiBookGuide");
+      if(!box){
+        box=document.createElement("div"); box.id="ashibikhaAiBookGuide";
+        box.style.cssText="margin:8px 0;padding:10px 12px;border-radius:10px;background:#f7f2fc;border:1px solid #cbb3e6;font-size:12px;color:#2b1b3d;";
+        var ab=Array.from(t1.querySelectorAll("button")).find(function(b){return /Add to Notes/i.test(b.textContent);});
+        if(ab&&ab.parentElement) ab.parentElement.insertAdjacentElement("afterend",box);
       }
+      if(box) box.innerHTML='<div style="font-weight:700;color:#4a1d6e;margin-bottom:4px;">📘 '+bo.name+' ('+bo.ch+' Ch • Starts Ch 1) — Offline AI Guide</div><div><strong>Intro:</strong> '+bo.intro+'</div><ul style="margin:5px 0 0 16px;padding:0;"><li>'+bo.keys.join('</li><li>')+'</li></ul>';
     }
   }
-  document.addEventListener("DOMContentLoaded", function(){ setTimeout(wireColossiansAndDevotional, 250); });
-  if(window.AshibikhaBus){
-    AshibikhaBus.on("tab:changed", wireColossiansAndDevotional);
+  function init(){
+    var md=document.getElementById("md"), t1=document.getElementById("t1");
+    if(md&&!md.querySelector('option[value="plan2027"]')){
+      var o=document.createElement("option"); o.value="plan2027"; o.textContent="2027 Full-Year Books (Starts: Colossians Ch 1)"; md.insertBefore(o,md.firstChild);
+      md.addEventListener("change",function(){ if(md.value==="plan2027"){ var s=gs(); go(B[s.b].name,s.c); } });
+    }
+    document.querySelectorAll("#t1 select").forEach(function(s){ if(!s.dataset.hk){s.dataset.hk="1";s.addEventListener("change",function(){setTimeout(render,80);});} });
+    var rd=document.getElementById("ashibikhaInlineBible");
+    if(rd&&!rd.dataset.sq){
+      rd.dataset.sq="1";
+      rd.addEventListener("click",function(e){
+        var b=e.target.closest("button"); if(!b||!md||md.value!=="plan2027") return;
+        var tx=b.textContent||"";
+        if(/Next|Done Reading/i.test(tx)){
+          var s=gs(), it=B[s.b];
+          if(s.c>=it.ch){ e.stopImmediatePropagation(); nextBookStep(); }
+          else if(/Next/i.test(tx)){ s.c++; ss(s); }
+        }
+      },true);
+    }
+    if(t1&&!document.getElementById("ashibikha2027Card")){
+      var c=document.createElement("div"); c.id="ashibikha2027Card";
+      c.style.cssText="margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #d4af37;color:#2b1b3d;font-size:12px;";
+      c.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="font-size:14px;color:#4a1d6e;">✨ 2027 Full-Book Queue &amp; Anchors</strong><button type="button" id="load2027PlanBtn" style="background:#4a1d6e;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:600;">📖 Open Book</button></div><div id="seq2027Status" style="background:#f3ebfa;color:#4a1d6e;padding:6px 9px;border-radius:8px;margin-bottom:8px;"></div><div style="margin-bottom:8px;"><strong>1. Led by the Spirit</strong> (Gal 5:25) &bull; <strong>2. Marked by Excellence</strong> (Col 3:23) &bull; <strong>3. Faithful in Every Assignment</strong> (Luke 16:10)</div><div style="background:#f8f3e6;padding:10px;border-radius:10px;border-left:3px solid #d4af37;"><strong>Devotional:</strong> Whatever you build in 2027—at the studio, on the quarter-acre, or in your home—do it heartily as unto the Lord (Col 3:23). Walk in step with the Spirit first, guard quality without shortcuts, and stay faithful daily. <em>Prayer: Lord, lead Edwin &amp; Naomi by Your Spirit in 2027, crown our work with excellence, and keep us faithful in every assignment. Amen.</em></div>';
+      t1.appendChild(c);
+      document.getElementById("load2027PlanBtn").addEventListener("click",function(){ if(md){md.value="plan2027";md.dispatchEvent(new Event("change",{bubbles:true}));} if(rd) rd.scrollIntoView({behavior:"smooth"}); });
+    }
+    render();
   }
+  document.addEventListener("DOMContentLoaded",function(){setTimeout(init,250);});
+  if(window.AshibikhaBus) AshibikhaBus.on("tab:changed",init);
 })();
 </script>
-
 </body></html>
