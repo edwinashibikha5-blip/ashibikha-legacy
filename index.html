@@ -228,7 +228,7 @@ window.AshibikhaBus = (() => {
 </head><body><div class="wrap">
 <div class="topbar"><div class="brand"><img id="avImg" src="./couple.jpg?v=1796150845" onclick="document.getElementById('avIn').click()" title="Tap to change photo" alt="Edwin & Naomi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #C98A2C;flex-shrink:0;cursor:pointer"><input type="file" id="avIn" accept="image/*" class="hide" onchange="setAvatar(event)"><span>Ashibikha Legacy</span></div><div class="row"><button class="pill pill-dark" id="syncBtn" onclick="goTab('t4',4)">&#9729;&#65039; Live Sync</button><div class="pill" id="bdg">0 Entries</div></div></div><div id="t0">
   <div class="greet"><h2 id="grTxt">Good Evening, Edwin &amp; Naomi &#128075;</h2><p id="dt">The Ashibikha Family Legacy</p></div>
-  <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><div style="display:flex;gap:5px;align-items:center;flex-wrap:nowrap;"><button type="button" class="hero-btn" onclick="speakDailyWord(this)" style="padding:4px 9px;font-size:0.68rem;">🔊 Listen</button><button type="button" class="hero-btn" onclick="goTab('t1',1)" style="padding:4px 10px;font-size:0.68rem;">📖 Reflect</button><button type="button" class="hero-btn" onclick="start2036Capsule()" style="padding:4px 9px;font-size:0.68rem;background:rgba(230,184,76,0.24);color:#FFD97D;border:1px solid rgba(230,184,76,0.45);">⏳ Note for 2036</button></div></div>
+  <div class="hero"><div class="live-tag">&#9728;&#65039; Daily Covenant Word</div><h3 id="heroCh">Proverbs Chapter 1</h3><p id="heroPr">Tune out noise; seek God's wisdom first for your home and generation.</p><div style="display:flex;gap:5px;align-items:center;flex-wrap:nowrap;"><button type="button" class="hero-btn" onclick="speakDailyWord(this)" style="padding:4px 9px;font-size:0.68rem;">🔊 Listen</button><button type="button" class="hero-btn" onclick="goTab('t1',1)" style="padding:4px 10px;font-size:0.68rem;">📖 Reflect</button><button type="button" class="hero-btn" onclick="start2027Capsule()" style="padding:4px 9px;font-size:0.68rem;background:rgba(230,184,76,0.24);color:#FFD97D;border:1px solid rgba(230,184,76,0.45);">⏳ Note for 2027</button></div></div>
   <div class="grid2">
     <div class="qcard" onclick="goTab('t1',1)"><div class="ic">&#128214;</div><div><b>Daily Word</b><span id="kWord">0 Entries Saved</span></div></div>
     <div class="qcard" onclick="goTab('t2',2)"><div class="ic">&#128176;</div><div><b>Stewardship</b><span>Wealth &amp; Assets</span></div></div>
@@ -271,7 +271,7 @@ window.AshibikhaBus = (() => {
 
   <div id="homeLivingTicker" style="background:linear-gradient(90deg,rgba(78,42,122,0.10),rgba(230,184,76,0.16));border:1px solid rgba(78,42,122,0.18);border-radius:11px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
   <div onclick="goTab('t4',4)" style="min-width:0;flex:1;cursor:pointer;">
-    <div id="hltTop" style="font-size:0.65rem;font-weight:800;color:#2E1A47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">⏳ 2036 Time-Capsule • Planted in Faith</div>
+    <div id="hltTop" style="font-size:0.65rem;font-weight:800;color:#2E1A47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">⏳ 2027 Time-Capsule • Planted in Faith</div>
     <div id="hltSub" style="font-size:0.61rem;color:#5D4B73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Wed Focus: Christ-like character &amp; wisdom for generations</div>
   </div>
   <button type="button" onclick="goTab('t4',4);setTimeout(()=>document.getElementById('voiceRecBtn')?.focus(),150)" style="background:linear-gradient(135deg,#2E1A47,#4E2A7A);color:#FFD97D;border:1px solid #C59B27;border-radius:8px;padding:5px 9px;font-size:0.65rem;font-weight:700;white-space:nowrap;cursor:pointer;">🎙 Voice Blessing</button>
@@ -546,7 +546,7 @@ window.AshibikhaBus = (() => {
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
       <input id="tcTitle" type="text" placeholder="Title / Recipient" style="background:#FFFDF9;color:#2E1A47;border:1px solid #C59B27;border-radius:8px;padding:6px 8px;font-size:0.74rem;">
-      <input id="tcUnlockDate" type="date" value="2036-12-02" style="background:#FFFDF9;color:#2E1A47;border:1px solid #C59B27;border-radius:8px;padding:6px 8px;font-size:0.74rem;">
+      <input id="tcUnlockDate" type="date" value="2027-12-02" style="background:#FFFDF9;color:#2E1A47;border:1px solid #C59B27;border-radius:8px;padding:6px 8px;font-size:0.74rem;">
     </div>
     <textarea id="tcBody" rows="2" class="heirloom-serif" placeholder="Write a blessing or prayer to unlock on the future date..." style="width:100%;box-sizing:border-box;background:#FAF6EE;color:#2E1A47;border:1px solid #C59B27;border-radius:8px;padding:7px 9px;font-size:0.78rem;margin-bottom:7px;"></textarea>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -2310,15 +2310,15 @@ body .wrap div#t0.tab.active .pulse-row {
     if(btn)btn.textContent="⏹ Stop"; speechSynthesis.speak(u);
   };
 
-  window.start2036Capsule=function(){
+  window.start2027Capsule=function(){
     const ch=document.getElementById("heroCh")?.textContent||"Today's Scripture";
     const pr=document.getElementById("heroPr")?.textContent||"";
     if(typeof goTab==="function")goTab("t4",4);
     setTimeout(()=>{
       const t=document.getElementById("tcTitle"),b=document.getElementById("tcBody"),d=document.getElementById("tcUnlockDate");
-      if(d&&!d.value)d.value="2036-12-02";
+      if(d&&!d.value)d.value="2027-12-02";
       if(t&&!t.value)t.value="Covenant Blessing ("+ch+")";
-      if(b&&!b.value)b.value="Anchored in "+ch+" — “"+pr+"”\n\nOur prayer for 2036: ";
+      if(b&&!b.value)b.value="Anchored in "+ch+" — “"+pr+"”\n\nOur prayer for 2027: ";
       b?.focus();
     },120);
   };
@@ -2337,7 +2337,7 @@ body .wrap div#t0.tab.active .pulse-row {
 
   window.sealTimeCapsule=function(){
     const title=(document.getElementById("tcTitle")?.value||"").trim()||"Family Time-Capsule";
-    const unlockDate=document.getElementById("tcUnlockDate")?.value||"2036-12-02";
+    const unlockDate=document.getElementById("tcUnlockDate")?.value||"2027-12-02";
     const body=(document.getElementById("tcBody")?.value||"").trim();
     if(!body)return;
     const list=loadCapsules();
@@ -2417,7 +2417,7 @@ body .wrap div#t0.tab.active .pulse-row {
       } else if (voices.length) {
         topEl.textContent = `🏮 ${voices.length} Voice Blessing${voices.length===1?"":"s"} Preserved in Vault`;
       } else {
-        topEl.textContent = "⏳ 2036 Time-Capsule • Tap to seal a future blessing";
+        topEl.textContent = "⏳ 2027 Time-Capsule • Tap to seal a future blessing";
       }
     } catch (_) {}
   };
