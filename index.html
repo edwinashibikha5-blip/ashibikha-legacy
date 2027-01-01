@@ -2650,6 +2650,36 @@ body .wrap div#t0.tab.active .pulse-row {
       });
     }
     var t4 = document.getElementById("t4");
+    if(t4 && !document.getElementById("ashulaConstitutionCard")){
+      var cCard = document.createElement("div");
+      cCard.id = "ashulaConstitutionCard";
+      cCard.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #4a1d6e;color:#2b1b3d;font-size:12px;line-height:1.45;";
+      cCard.innerHTML = '<div style="font-weight:700;font-size:14px;color:#4a1d6e;margin-bottom:4px;">📜 Timeless Family Operating Plan &amp; Constitution</div>'
+        + '<div style="font-size:11px;color:#6b4c8c;margin-bottom:8px;"><strong>THE HOUSE OF ASHULA</strong> &bull; Edwin Ashibikha Nyongesa &amp; Naomi Nafula Ashibikha</div>'
+        + '<div style="background:#f3ebfa;padding:8px 10px;border-radius:8px;margin-bottom:10px;"><strong>Our Vision:</strong> To walk in step with the Spirit—building a God-honoring home, thriving in excellence, and leaving a lasting legacy.</div>'
+        + '<div style="margin-bottom:8px;"><strong style="color:#4a1d6e;">1. Led by the Spirit — How We Decide &amp; Relate</strong><br>'
+        + '<em>The Plan:</em> Never run our life on impulse—seek God first, align as husband and wife, and let the Spirit set our pace.'
+        + '<ul style="margin:4px 0 0 16px;padding:0;">'
+        + '<li><strong>Seek Before Moving:</strong> Anchor every day in personal Scripture &amp; prayer, and pray together before major financial, business, farming, or ministry commitments.</li>'
+        + '<li><strong>Guard the Covenant:</strong> Protect our marriage above all earthly assignments through daily prayer, uninterrupted evening connection, honest vulnerability, gentle words, and regular rest.</li>'
+        + '<li><strong>Live in Overflow:</strong> Keep our household open-handed—honoring our parents, nurturing our children, and setting aside resources to bless and mentor others.</li>'
+        + '</ul></div>'
+        + '<div style="margin-bottom:8px;"><strong style="color:#4a1d6e;">2. Marked by Excellence — How We Work &amp; Serve</strong><br>'
+        + '<em>The Plan:</em> Treat every assignment as direct worship to God—prepare ahead, protect our tools, and raise the standard wherever we stand.'
+        + '<ul style="margin:4px 0 0 16px;padding:0;">'
+        + '<li><strong>Lead Through Preparation:</strong> Whether at the poultry farm and hatchery, on the piano and bass in worship, or in seasonal farming, prepare before the rush so our service is reliable, smooth, and indispensable.</li>'
+        + '<li><strong>Build High-Trust Enterprises:</strong> Run our tailoring hub and agricultural ventures with clean presentation, quality materials, protected equipment, and continuous skill growth so people trust our name.</li>'
+        + '<li><strong>Maintain Dignity &amp; Order:</strong> Keep our home, health, and personal presentation neat and disciplined as a reflection of the God we serve.</li>'
+        + '</ul></div>'
+        + '<div><strong style="color:#4a1d6e;">3. Faithful in Every Assignment — How We Steward &amp; Build</strong><br>'
+        + '<em>The Plan:</em> Be trustworthy with little so God can entrust us with much—track everything, finish what we start, and build without shortcuts.'
+        + '<ul style="margin:4px 0 0 16px;padding:0;">'
+        + '<li><strong>Ring-Fence Every Shilling:</strong> Keep business capital, household expenses, and long-term asset savings strictly separate, recording every transaction and funding upgrades in cash without debt.</li>'
+        + '<li><strong>Verify Before Building:</strong> Never rush into land, construction, or major investments without thorough legal and practical verification.</li>'
+        + '<li><strong>Endure Through the Seasons:</strong> Stay consistent in quiet daily habits—record-keeping, saving, planting, and showing up—knowing that faithfulness over time produces lasting ownership and generational legacy.</li>'
+        + '</ul></div>';
+      t4.appendChild(cCard);
+    }
     if(t4 && !document.getElementById("ashula2027HabitsCard")){
       var hCard = document.createElement("div");
       hCard.id = "ashula2027HabitsCard";
