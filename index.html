@@ -2631,17 +2631,58 @@ body .wrap div#t0.tab.active .pulse-row {
   function renderAshula2027(){
     var c = gc();
     var t2 = document.getElementById("t2");
-    if(t2 && !document.getElementById("ashula2027StewardCard")){
-      var sCard = document.createElement("div");
-      sCard.id = "ashula2027StewardCard";
-      sCard.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #d4af37;color:#2b1b3d;font-size:12px;";
-      sCard.innerHTML = '<div style="font-weight:700;font-size:14px;color:#4a1d6e;margin-bottom:6px;">💰 2027 House of Ashula Savings &amp; Turnover Targets</div>'
-        + '<div style="line-height:1.5;">'
-        + '<div>&bull; <strong>Naomi’s Tailoring Hub:</strong> Sustain at least <strong>KES 10,000 / week</strong> turnover (daily bookkeeping).</div>'
-        + '<div>&bull; <strong>Weekly Allocations:</strong> Machine Fund (overlock, extra motor, button machine, solar backup) + Own Home Fund.</div>'
-        + '<div>&bull; <strong>Monthly Allocation:</strong> Overflow Blessing Fund to bless parents &amp; others.</div>'
-        + '</div>';
-      t2.appendChild(sCard);
+    if(t2){
+      Array.from(t2.children).forEach(function(el){
+        if(el.id !== "simpleStewardRoot") el.style.display = "none";
+      });
+      var sRoot = document.getElementById("simpleStewardRoot");
+      if(!sRoot){
+        sRoot = document.createElement("div");
+        sRoot.id = "simpleStewardRoot";
+        sRoot.style.cssText = "padding:10px 0;font-size:13px;color:#2b1b3d;";
+        t2.appendChild(sRoot);
+      }
+      var sk = "ashula_steward_v1";
+      var st = {inTotal:0, outTotal:0, logs:[]};
+      try{ var p = JSON.parse(localStorage.getItem(sk)||"null"); if(p && Array.isArray(p.logs)) st = p; }catch(e){}
+      function saveSt(){ try{ localStorage.setItem(sk, JSON.stringify(st)); }catch(e){} renderAshula2027(); }
+      var net = st.inTotal - st.outTotal;
+      var lHtml = st.logs.slice(0,8).map(function(lg){
+        var col = lg.t === "in" ? "#1e6b3a" : "#9e2a2b";
+        var sgn = lg.t === "in" ? "+" : "-";
+        return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed #eee;">'
+          + '<span>'+lg.note+' <em style="color:#777;font-size:11px;">('+lg.dt+')</em></span>'
+          + '<strong style="color:'+col+';">'+sgn+'KES '+lg.amt.toLocaleString()+'</strong></div>';
+      }).join("") || '<div style="font-size:12px;color:#777;padding:6px 0;">No entries yet. Start small—every shilling recorded builds faithfulness.</div>';
+      sRoot.innerHTML = ''
+        + '<div style="background:#fffdf7;border:1px solid #d4af37;border-radius:14px;padding:13px;">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
+        + '<strong style="font-size:14px;color:#4a1d6e;">📒 Simple Daily Shillings Ledger</strong>'
+        + '<button type="button" id="resetWeekShopBtn" style="background:none;border:1px solid #ccc;border-radius:6px;padding:2px 7px;font-size:11px;color:#555;">Clear</button></div>'
+        + '<div style="display:flex;justify-content:space-between;background:#f8f3e6;padding:8px 10px;border-radius:9px;margin-bottom:10px;font-size:12px;">'
+        + '<span>In: <strong style="color:#1e6b3a;">KES '+st.inTotal.toLocaleString()+'</strong></span>'
+        + '<span>Out: <strong style="color:#9e2a2b;">KES '+st.outTotal.toLocaleString()+'</strong></span>'
+        + '<span>Left: <strong style="color:#4a1d6e;">KES '+net.toLocaleString()+'</strong></span></div>'
+        + '<div style="display:flex;gap:6px;margin-bottom:6px;">'
+        + '<input id="shopAmtInp" type="number" placeholder="KES amount" style="width:38%;padding:8px;border:1px solid #cbb3e6;border-radius:8px;font-size:12px;">'
+        + '<input id="shopNoteInp" type="text" placeholder="What for? (e.g. Repair, Thread)" style="width:62%;padding:8px;border:1px solid #cbb3e6;border-radius:8px;font-size:12px;"></div>'
+        + '<div style="display:flex;gap:8px;margin-bottom:10px;">'
+        + '<button type="button" id="shopInBtn" style="flex:1;background:#1e6b3a;color:#fff;border:none;border-radius:8px;padding:8px;font-size:12px;font-weight:700;">+ Shillings In</button>'
+        + '<button type="button" id="shopOutBtn" style="flex:1;background:#9e2a2b;color:#fff;border:none;border-radius:8px;padding:8px;font-size:12px;font-weight:700;">- Shillings Out</button></div>'
+        + '<div style="font-weight:700;font-size:12px;color:#4a1d6e;margin-bottom:2px;">Recent Entries</div>'
+        + lHtml + '</div>';
+      function addShop(type){
+        var a = parseFloat((document.getElementById("shopAmtInp")||{}).value);
+        var n = ((document.getElementById("shopNoteInp")||{}).value || "").trim() || (type==="in"?"Shillings in":"Shillings out");
+        if(!a || a <= 0) return;
+        if(type === "in") st.inTotal += a; else st.outTotal += a;
+        st.logs.unshift({t:type, amt:a, note:n, dt:new Date().toLocaleDateString("en-CA")});
+        saveSt();
+      }
+      var ib = document.getElementById("shopInBtn"), ob = document.getElementById("shopOutBtn"), rb = document.getElementById("resetWeekShopBtn");
+      if(ib) ib.onclick = function(){ addShop("in"); };
+      if(ob) ob.onclick = function(){ addShop("out"); };
+      if(rb) rb.onclick = function(){ st.inTotal = 0; st.outTotal = 0; st.logs = []; saveSt(); };
     }
     var t3 = document.getElementById("t3");
     if(t3){
