@@ -1,4 +1,4 @@
-// build 1798788958
+// build 1798789004
 const C="fl-1796144633";
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))).then(()=>clients.claim()))});

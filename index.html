@@ -2506,7 +2506,21 @@ body .wrap div#t0.tab.active .pulse-row {
         var ab=Array.from(t1.querySelectorAll("button")).find(function(b){return /Add to Notes/i.test(b.textContent);});
         if(ab&&ab.parentElement) ab.parentElement.insertAdjacentElement("afterend",box);
       }
-      if(box) box.innerHTML='<div style="font-weight:700;color:#4a1d6e;margin-bottom:4px;">📘 '+bo.name+' ('+bo.ch+' Ch • Starts Ch 1) — Offline AI Guide</div><div><strong>Intro:</strong> '+bo.intro+'</div><ul style="margin:5px 0 0 16px;padding:0;"><li>'+bo.keys.join('</li><li>')+'</li></ul>';
+      if(box) box.innerHTML='<div style="font-weight:700;color:#4a1d6e;margin-bottom:4px;">📘 '+bo.name+' ('+bo.ch+' Ch • Starts Ch 1) — Offline AI Guide</div><div><strong>Intro:</strong> '+bo.intro+'</div><ul style="margin:5px 0 0 16px;padding:0;"><li>'+bo.keys.join('</li><li>')+'</li></ul><div style="margin-top:8px;text-align:right;"><button type="button" id="appendBookIntroNoteBtn" style="background:#4a1d6e;color:#fff;border:none;border-radius:7px;padding:5px 10px;font-size:11px;font-weight:600;">+ Add Intro to Study Notes</button></div>';
+        var nb=document.getElementById("appendBookIntroNoteBtn");
+        if(nb){
+          nb.onclick=function(){
+            var ta=document.querySelector("#t1 textarea");
+            if(ta){
+              var block="📘 "+bo.name+" — Book Overview\nIntro: "+bo.intro+"\nKey Points:\n• "+bo.keys.join("\n• ");
+              ta.value=(ta.value.trim()?ta.value.trim()+"\n\n":"")+block;
+              ta.dispatchEvent(new Event("input",{bubbles:true}));
+              ta.scrollIntoView({behavior:"smooth",block:"center"});
+              nb.textContent="✓ Added to Notes";
+              setTimeout(function(){nb.textContent="+ Add Intro to Study Notes";},1800);
+            }
+          };
+        }
     }
   }
   function init(){
