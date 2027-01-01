@@ -2645,30 +2645,72 @@ body .wrap div#t0.tab.active .pulse-row {
     }
     var t3 = document.getElementById("t3");
     if(t3){
-      var aCard = document.getElementById("ashula2027GoalsCard");
-      if(!aCard){
-        aCard = document.createElement("div");
-        aCard.id = "ashula2027GoalsCard";
-        aCard.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:#fffdf7;border:1px solid #d4af37;color:#2b1b3d;font-size:12px;";
-        t3.appendChild(aCard);
-      }
-      var total = 0, done = 0, body = "";
-      D.goals.forEach(function(g, gi){
-        body += '<div style="font-weight:700;color:#4a1d6e;margin:8px 0 4px;">' + g.cat + '</div>';
-        g.items.forEach(function(it, ii){
-          var k = gi + "_" + ii; total++;
-          if(c[k]) done++;
-          body += '<label style="display:flex;align-items:flex-start;gap:8px;padding:4px 0;cursor:pointer;">'
-            + '<input type="checkbox" data-ak="' + k + '" ' + (c[k] ? "checked" : "") + ' style="margin-top:2px;accent-color:#4a1d6e;">'
-            + '<span style="' + (c[k] ? "text-decoration:line-through;opacity:0.65;" : "") + '">' + it + '</span></label>';
-        });
+      Array.from(t3.children).forEach(function(el){
+        if(el.id !== "simpleAssetsRoot") el.style.display = "none";
       });
-      aCard.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">'
-        + '<strong style="font-size:14px;color:#4a1d6e;">🏡 2027 House of Ashula Goals &amp; Solar</strong>'
-        + '<span style="background:#f3ebfa;color:#4a1d6e;font-weight:700;padding:3px 8px;border-radius:8px;">' + done + '/' + total + '</span>'
-        + '</div>' + body;
-      aCard.querySelectorAll("input[data-ak]").forEach(function(cb){
-        cb.onchange = function(){ var cur = gc(); cur[cb.dataset.ak] = cb.checked; sc(cur); renderAshula2027(); };
+      var root = document.getElementById("simpleAssetsRoot");
+      if(!root){
+        root = document.createElement("div");
+        root.id = "simpleAssetsRoot";
+        root.style.cssText = "padding:10px 0;font-size:13px;color:#2b1b3d;";
+        t3.appendChild(root);
+      }
+      var tools = [
+        "Sewing Machines (Clean, oil & check tension)",
+        "Voltage Guards & Power Strips (Check protection)",
+        "Solar Backup System (Panel, battery & inverter check)"
+      ];
+      var steps = [
+        "Voltage guards on all electric machines + manual backup",
+        "Extra mosquito net & bedside cupboard",
+        "Sewing rulers, extra motor & neat fabric display",
+        "Solar backup system (panel, battery & inverter)",
+        "Overlock machine & button machine (cash only)",
+        "4-burner standing gas cooker, 13kg cylinder & dishes",
+        "Children's double-decker bed, living room carpet & curtains"
+      ];
+      var farm = [
+        "Prepare land early before Endebess rains",
+        "Plant beans (home food + small surplus)",
+        "Plant minji (garden peas) for quick cash harvest",
+        "Own Home: Verify land title/papers legally before paying"
+      ];
+      var nextIdx = steps.findIndex(function(_, i){ return !c["st_"+i]; });
+      var tHtml = tools.map(function(t, i){
+        var dt = c["tl_"+i] || "Not checked yet";
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #eee;">'
+          + '<div><div style="font-weight:600;">'+t+'</div><div style="font-size:11px;color:#6b4c8c;">Last checked: '+dt+'</div></div>'
+          + '<button type="button" data-tl="'+i+'" style="background:#f3ebfa;color:#4a1d6e;border:1px solid #cbb3e6;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;white-space:nowrap;">✓ Checked</button></div>';
+      }).join("");
+      var fHtml = farm.map(function(f, i){
+        var chk = !!c["fm_"+i];
+        return '<label style="display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer;">'
+          + '<input type="checkbox" data-fm="'+i+'" '+(chk?"checked":"")+' style="accent-color:#4a1d6e;">'
+          + '<span style="'+(chk?"text-decoration:line-through;opacity:0.6;":"")+'">'+f+'</span></label>';
+      }).join("");
+      var nextCard = nextIdx === -1
+        ? '<div style="color:#1e6b3a;font-weight:700;">🎉 All 2027 equipment &amp; home steps completed in cash!</div>'
+        : '<div style="background:#f8f3e6;padding:10px;border-radius:10px;border-left:3px solid #d4af37;margin-bottom:6px;">'
+          + '<div style="font-size:11px;color:#6b4c8c;font-weight:700;">STEP '+(nextIdx+1)+' OF '+steps.length+' (BUY IN CASH WHEN READY)</div>'
+          + '<div style="font-weight:700;font-size:14px;margin:4px 0 8px;">'+steps[nextIdx]+'</div>'
+          + '<button type="button" id="markNextStepDone" style="background:#4a1d6e;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;">✓ Mark Bought (Cash)</button></div>';
+      root.innerHTML = ''
+        + '<div style="background:#fffdf7;border:1px solid #d4af37;border-radius:14px;padding:13px;margin-bottom:12px;">'
+        + '<div style="font-weight:700;font-size:14px;color:#4a1d6e;margin-bottom:6px;">🎯 Next Small Step (One At A Time)</div>'
+        + nextCard + '</div>'
+        + '<div style="background:#fffdf7;border:1px solid #cbb3e6;border-radius:14px;padding:13px;margin-bottom:12px;">'
+        + '<div style="font-weight:700;font-size:14px;color:#4a1d6e;margin-bottom:4px;">🔧 Protect What We Have (Tool &amp; Solar Care)</div>'
+        + tHtml + '</div>'
+        + '<div style="background:#fffdf7;border:1px solid #cbb3e6;border-radius:14px;padding:13px;">'
+        + '<div style="font-weight:700;font-size:14px;color:#4a1d6e;margin-bottom:4px;">🌱 Seasonal Farming &amp; Land Prep</div>'
+        + fHtml + '</div>';
+      var nb = document.getElementById("markNextStepDone");
+      if(nb) nb.onclick = function(){ var cur = gc(); cur["st_"+nextIdx] = true; sc(cur); renderAshula2027(); };
+      root.querySelectorAll("button[data-tl]").forEach(function(b){
+        b.onclick = function(){ var cur = gc(); cur["tl_"+b.dataset.tl] = new Date().toLocaleDateString("en-CA"); sc(cur); renderAshula2027(); };
+      });
+      root.querySelectorAll("input[data-fm]").forEach(function(cb){
+        cb.onchange = function(){ var cur = gc(); cur["fm_"+cb.dataset.fm] = cb.checked; sc(cur); renderAshula2027(); };
       });
     }
     var t4 = document.getElementById("t4");
